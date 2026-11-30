@@ -1,0 +1,123 @@
+# Vista de desarrollo: hexágono, puertos y adaptadores
+
+> **Estado: borrador para revisión del equipo.** Muestra el estilo propuesto en [ADR-001](../adr/ADR-001-estilo-arquitectonico.md). Diagrama: [03-desarrollo.puml](../diagramas/03-desarrollo.puml). Para programadores.
+
+## 1. Presentación principal
+
+```text
+src/
+├── hexagono/                     ← núcleo
+│   ├── dominio/                  ← entidades y reglas de negocio
+│   ├── aplicacion/               ← servicios: un caso de uso por clase
+│   ├── puertos/
+│   │   ├── entrada/              ← lo que el núcleo ofrece, con sus DTO
+│   │   └── salida/               ← lo que el núcleo necesita
+│   └── errores/                  ← errores del núcleo
+├── adaptadores/
+│   ├── entrada/
+│   │   ├── web/                  ← FastAPI y plantillas Jinja2
+│   │   └── periodico/            ← vencimientos y reintentos
+│   └── salida/
+│       ├── persistencia/         ← PostgreSQL
+│       ├── pagos/
+│       ├── mensajeria/
+│       ├── sia/
+│       ├── reloj/
+│       ├── codigos/
+│       ├── qr/
+│       └── claves/
+├── configuracion/                ← lee el entorno y carga adaptadores
+├── datos/                        ← esquema SQL y datos de demostración
+└── main.py                       ← composición
+```
+
+Diagrama: [diagramas/03-desarrollo.puml](../diagramas/03-desarrollo.puml)
+
+### Regla de dependencia
+
+| Carpeta | Puede importar |
+|---------|----------------|
+| `hexagono/dominio/` | Solo la biblioteca estándar y `hexagono/errores/` |
+| `hexagono/puertos/` | `hexagono/dominio/` |
+| `hexagono/aplicacion/` | `hexagono/dominio/`, `hexagono/puertos/` y `hexagono/errores/` |
+| `adaptadores/` | `hexagono/` y sus bibliotecas; un adaptador no importa a otro de distinto puerto |
+| `configuracion/` | `hexagono/puertos/`; carga los adaptadores por su ruta |
+| `main.py` | Todo: es el único que conoce el conjunto |
+
+En el núcleo tampoco se lee la hora del sistema, ni se generan códigos aleatorios: se usan los puertos `Reloj` y `GeneradorCodigos`.
+
+Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos simples.
+
+## 2. Catálogo de elementos
+
+### Puertos de entrada y casos de uso
+
+| Puerto de entrada | Caso de uso | Puertos de salida que usa |
+|-------------------|-------------|---------------------------|
+| `RegistrarEvento` | CU-01 | `RepositorioEventos`, `UnidadDeTrabajo`, `GeneradorCodigos`, `Reloj` |
+| `PublicarEvento` | CU-02 | `RepositorioEventos`, `UnidadDeTrabajo`, `Reloj` |
+| `ConsultarCartelera` | CU-03 | `RepositorioEventos`, `RepositorioReservas`, `Reloj` |
+| `ReservarBoletas` | CU-04 | `RepositorioEventos`, `RepositorioReservas`, `ConsultaSia`, `UnidadDeTrabajo`, `GeneradorCodigos`, `Reloj` |
+| `PagarReserva` | CU-05 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `PasarelaPago`, `UnidadDeTrabajo`, `GeneradorCodigos`, `Reloj` |
+| `ProcesarResultadoPago` | CU-06 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioNotificaciones`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
+| `EntregarBoletas` | CU-07 | `RepositorioBoletas`, `RepositorioNotificaciones`, `GeneradorCodigos`, `GeneradorQr`, `ServicioMensajeria`, `UnidadDeTrabajo` |
+| `VencerReservas` | CU-08 | `RepositorioReservas`, `UnidadDeTrabajo`, `Reloj` |
+| `CancelarEvento` | CU-09 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
+| `EditarEvento` | CU-10 | `RepositorioEventos`, `UnidadDeTrabajo` |
+| `ConsultarReserva` | CU-11 | `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `Reloj` |
+| `IngresarOrganizador` | CU-12 | `RepositorioOrganizadores`, `VerificadorClave` |
+
+### Puertos de salida y adaptadores
+
+| Puerto de salida | Adaptadores | ADR |
+|------------------|-------------|-----|
+| `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `RepositorioOrganizadores` | Un repositorio PostgreSQL por puerto | ADR-004, ADR-005 |
+| `UnidadDeTrabajo` | `UnidadDeTrabajoPostgresql` | ADR-005 |
+| `PasarelaPago` | `PasarelaInmediata`, `PasarelaDiferida`, `EnrutadorPasarelas` | ADR-006 |
+| `ServicioMensajeria` | `MensajeriaConsola`, `MensajeriaArchivo` | ADR-007, ADR-010 |
+| `ConsultaSia` | `SiaSimulado` | ADR-007 |
+| `Reloj` | `RelojSistema`, `RelojControlable` | ADR-008 |
+| `GeneradorCodigos` | `GeneradorCodigosSeguro` | ADR-007 |
+| `GeneradorQr` | `GeneradorQrImagen` | ADR-007 |
+| `VerificadorClave` | `VerificadorClaveScrypt` | ADR-009 |
+
+### Adaptadores de entrada y composición
+
+| Componente | Responsabilidad | ADR |
+|------------|-----------------|-----|
+| Web del organizador | Pantallas de administración, con sesión | ADR-002, ADR-003, ADR-009 |
+| Web del comprador | Cartelera, reserva, pago y estado | ADR-002, ADR-003 |
+| Web de confirmaciones | Recibe resultados de la pasarela | ADR-006 |
+| Web de demostración | Adelanta el reloj controlable, que recibe ya creado desde `main.py` | ADR-008 |
+| Tarea periódica | Vence reservas y reintenta envíos y reembolsos | ADR-008, ADR-010 |
+| `configuracion/` | Lee el entorno, carga y valida adaptadores | ADR-007 |
+| `datos/` | Esquema SQL y script de datos de demostración | ADR-011 |
+| `main.py` | Conecta servicios, puertos y adaptadores | ADR-001 |
+
+## 3. Justificación
+
+- RT-01 y ADR-001: un solo límite y dependencias hacia el núcleo.
+- EAC-01, EAC-02 y RT-04: pasarela y mensajería son adaptadores elegidos por configuración.
+- EAC-03 y ADR-005: el bloqueo está en la persistencia y lo dirige `UnidadDeTrabajo`.
+- RT-03, EAC-05 y ADR-008: la hora solo llega por `Reloj`.
+- RT-05: las dos partes web usan los mismos puertos de entrada.
+
+## 4. Comportamiento
+
+Pendiente: diagramas de secuencia ESC-01 a ESC-06 (iteración 1).
+
+## 5. Vistas relacionadas
+
+- [Lógica](01-logica.md): las entidades de `dominio/`.
+
+## Comprobación
+
+Desde `src/`, estas búsquedas no deben devolver nada:
+
+```powershell
+git grep -nE "adaptadores|configuracion|fastapi|sqlalchemy|jinja2|psycopg|qrcode" -- hexagono
+```
+
+```powershell
+git grep -nE "datetime\.now|date\.today|time\.time|secrets|random|uuid" -- hexagono
+```
