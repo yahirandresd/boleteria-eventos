@@ -1,0 +1,25 @@
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias y compilados
+node_modules/
+dist/
+build/
+target/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Bases de datos locales y registros
+*.db
+*.sqlite3
+*.log
+
+# IDE y sistema operativo
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
