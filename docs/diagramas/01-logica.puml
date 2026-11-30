@@ -1,0 +1,63 @@
+@startuml 01-logica
+title Vista lógica: modelo de dominio
+hide methods
+hide circle
+
+class Evento {
+  nombre
+  fecha
+  hora de inicio
+  lugar
+  estado
+}
+class Localidad {
+  nombre
+  aforo
+  precio
+}
+class Comprador {
+  documento
+  correo
+  celular
+}
+class Reserva {
+  cantidad
+  creación
+  vencimiento
+  estado
+  valor
+  contacto
+}
+class Tarifa {
+  tipo de público
+  porcentaje
+}
+class Pago {
+  referencia
+  valor
+  estado
+}
+class Boleta {
+  código
+  valor
+  estado
+}
+class Notificacion {
+  destinatario
+  tipo
+  estado
+  intentos
+}
+class Organizador {
+  usuario
+}
+
+Organizador "1" -- "0..*" Evento : administra
+Evento "1" *-- "1..*" Localidad : tiene
+Localidad "1" -- "0..*" Reserva : se aparta en
+Comprador "1" -- "0..*" Reserva : hace
+Reserva "0..*" -- "1" Tarifa : aplica
+Reserva "1" *-- "0..*" Pago : se paga con
+Reserva "1" *-- "0..4" Boleta : emite
+Comprador "1" -- "0..*" Notificacion : recibe
+@enduml
