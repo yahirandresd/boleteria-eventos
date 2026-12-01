@@ -64,5 +64,5 @@ El seguimiento diario responde tres preguntas: qué se hizo, qué se hará y qu�
 | Integrante | Usuario de GitHub | Acepta | Fecha |
 |------------|-------------------|--------|-------|
 | Yahir Andres Rangel Dueñas | yahirandresd | Sí | 2026-12-1 |
-| Jesus David Milian Saza | jesucr1st0 | Pendiente | |
+| Jesus David Milian Saza | jesucr1st0 | Si | 2026-12-1 | 
 | Carlos David Soto Betancourt | SotoCarlos12 | Sí | 2026-12-1 |
