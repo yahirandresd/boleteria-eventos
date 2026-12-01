@@ -1,21 +1,21 @@
 # Normas del equipo
 
-> **Propuesta sin acordar.** Los tres integrantes la discuten, ajustan lo marcado como `<pendiente>` y firman al final con la fecha del acuerdo.
+> **Acordadas en la reunión del 2026-12-01.** Pendientes de firma: cada integrante completa su fila al final con su propia cuenta.
 
 ## 1. Comunicación
 
-- Canal oficial: `<pendiente: nombre del grupo>`.
-- Respuesta máxima: `<pendiente; propuesta: 4 horas, de 8:00 a. m. a 8:00 p. m.>`.
+- Canal oficial: grupo de WhatsApp del equipo.
+- Respuesta máxima: 2 horas, de 8:00 a. m. a 8:00 p. m.
 - Las decisiones que afectan al proyecto se registran en un issue, un pull request o un acta.
 
 ## 2. Reuniones
 
 | Reunión | Día y hora | Duración máxima | Modalidad |
 |---------|------------|-----------------|-----------|
-| Planeación | `<pendiente>` | 60 min | `<pendiente>` |
-| Seguimiento diario | Cada día, antes de `<pendiente>` | 15 min | Escrito en `<pendiente: Discussions o comentarios en issues>` |
+| Planeación de la iteración 2 | 2026-12-04, después de la retrospectiva | 60 min | Presencial |
+| Seguimiento diario | Cada día, antes de las 8:00 p. m. | 15 min | Escrito, en un issue de seguimiento por iteración |
 | Revisión | Según la clase | 30 min | Presencial |
-| Retrospectiva | Después de la revisión | 30 min | `<pendiente>` |
+| Retrospectiva | Después de la revisión | 30 min | Presencial |
 
 Asisten los tres integrantes y cada uno tiene el mismo tiempo para participar.
 
@@ -29,9 +29,9 @@ El seguimiento diario responde tres preguntas: qué se hizo, qué se hará y qu�
 
 ## 4. Cumplimiento
 
-- Un imprevisto se avisa apenas se conoce y como mínimo `<pendiente; propuesta: 24 horas>` antes del plazo.
+- Un imprevisto se avisa apenas se conoce y como mínimo 12 horas antes del plazo.
 - Una tarea bloqueada se comunica el mismo día.
-- Si alguien incumple sin avisar: `<pendiente: consecuencia acordada>`.
+- Si alguien incumple sin avisar: se registra en la retrospectiva y se reasigna la tarea. Si se repite, el líder informa al docente.
 
 ## 5. Respeto y desacuerdos
 
@@ -44,7 +44,7 @@ El seguimiento diario responde tres preguntas: qué se hizo, qué se hará y qu�
 - Nadie sube cambios directo a `main`: todo llega por pull request.
 - Una rama por cambio: `docs/...`, `feat/...` o `fix/...`.
 - Todo pull request lo revisa un integrante distinto del autor y su descripción incluye `Closes #N`.
-- Respuesta a una solicitud de revisión: `<pendiente; propuesta: 12 horas>`.
+- Respuesta a una solicitud de revisión: 6 horas.
 - Cada tarea termina en un commit con su ID: `T-xx título (CU-xx)`.
 - Cada integrante hace commit con su propia cuenta.
 - Todo lo que produce el agente de IA se lee y se entiende antes del commit. Lo corregido a mano se anota en `docs/USO_IA.md`.
