@@ -65,4 +65,4 @@ El seguimiento diario responde tres preguntas: qué se hizo, qué se hará y qu�
 |------------|-------------------|--------|-------|
 | Yahir Andres Rangel Dueñas | yahirandresd | Sí | 2026-12-1 |
 | Jesus David Milian Saza | jesucr1st0 | Pendiente | |
-| Carlos David Soto Betancourt | SotoCarlos12 | Pendiente | |
+| Carlos David Soto Betancourt | SotoCarlos12 | Sí | 2026-12-1 |
