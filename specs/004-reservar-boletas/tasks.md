@@ -110,7 +110,7 @@
       Escenarios: 9, 11, 13, 14
       Depende de: T-14, T-21
 
-- [ ] T-23 Consultar y guardar reservas en PostgreSQL
+- [x] T-23 Consultar y guardar reservas en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_reservas_postgresql.py`
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-15, T-21
