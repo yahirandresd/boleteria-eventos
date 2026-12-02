@@ -5,7 +5,7 @@
       Escenarios: 13, 14
       Depende de: ninguna
 
-- [ ] T-02 Representar la localidad y sus datos de venta
+- [x] T-02 Representar la localidad y sus datos de venta
       Archivos: `src/hexagono/dominio/localidad.py`
       Escenarios: 1, 10, 11
       Depende de: ninguna
