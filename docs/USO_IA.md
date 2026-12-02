@@ -2,11 +2,17 @@
 
 > Registro inicial. Se actualiza al final de cada iteración con lo que el equipo corrigió a mano.
 
-## Agente usado
+## Agentes usados
 
-- **Agentes:** OpenCode (modelo Big Pickle) en la planeación inicial; Antigravity en la revisión y corrección de proceso (2026-12-01).
-- **Sesión:** trabajo del gerente de planeación y calidad (`SotoCarlos12`).
+| Integrante | Agente | Uso principal |
+|---|---|---|
+| `SotoCarlos12` | OpenCode (modelo Big Pickle) en la planeación inicial; Antigravity en la revisión y corrección de proceso (2026-12-01) | Backlog, acta, plan y tareas de CU-05 |
+| `yahirandresd` | Claude Code (Anthropic) | Documentación de arquitectura de la semana 0, especificaciones, planes y tareas de CU-01 y CU-02, y proceso en GitHub |
+| `jesucr1st0` | Pendiente de declarar | |
+
 - **Fuentes cargadas manualmente:** `AGENTS.md`, `prompts/`, `docs/`, `specs/` y el enunciado del proyecto.
+
+Las secciones «Fases en que se usó», «Revisión humana» y «Correcciones hechas a mano» describen el trabajo de `SotoCarlos12`. El de cada otro integrante va en su propia sección.
 
 ## Fases en que se usó
 
@@ -37,6 +43,37 @@
 - Se corrigió la fecha de cierre de la iteración 1 en `docs/ceremonias/iteracion-01/acta-planeacion.md` (`2026-11-04` → `2026-12-04`) y se aclaró que los 25 sub-issues de CU-05 quedan sujetos a la aprobación previa de su `plan.md`.
 - Se retiró de `specs/005-pagar-reserva/plan.md` la mención a un componente fuera de `docs/vistas/03-desarrollo.md` (*registro de tiempos de espera*) y se anotó en `## Decisiones pendientes` la alineación entre `ADR-006` (`ProcesarResultadoPago`) y la vista de desarrollo.
 - Se separaron las entregas en ramas `docs/...` conforme a `docs/equipo/normas.md`, reteniendo `specs/005-pagar-reserva/tasks.md` hasta que el gerente de desarrollo apruebe `plan.md`.
+
+## Uso de Claude Code (`yahirandresd`)
+
+### Fases en que se usó
+
+| Fase SDD / proceso | Uso | Salida revisada |
+|---|---|---|
+| Semana 0: arquitectura | Redacción de la visión (supuestos S-01 a S-17), los drivers (CU-01 a CU-12, EAC-01 a EAC-07 y matriz de priorización), los 11 ADR en estado propuesto, las vistas lógica y de desarrollo con sus fuentes PlantUML y `docs/arquitectura.md` | PR #1 |
+| Semana 0: equipo | Propuesta de `docs/equipo/roles.md` y `normas.md`; después, `normas.md` completado con lo que acordó el equipo | PR #1 y PR #80 |
+| Plantilla SDD | `AGENTS.md` completado con la arquitectura y las convenciones del proyecto | PR #1 |
+| Fase 1: especificar | `spec.md` de CU-01 a CU-05 | PR #1 |
+| Fase 2: planear | `plan.md` de CU-01 y CU-02, cada uno en una sesión aparte | PR #82 y PR #108 |
+| Fase 3: descomponer | `tasks.md` de CU-01 | PR #103 |
+| Proceso | Creación del tablero de GitHub Projects y carga de los issues; revisión de PR y de los planes y tareas de CU-04; publicación en los PR de las decisiones que tomó el equipo | Tablero, issue #5 y PR #86, #105, #108, #121 y #122 |
+
+### Decisiones que tomó el equipo, no el agente
+
+- El estilo hexagonal, FastAPI y PostgreSQL. El agente presentó comparaciones (por ejemplo, FastAPI frente a Django, NestJS y .NET) y el equipo eligió.
+- Cuáles de las aclaraciones que el agente propuso para las especificaciones se aceptaban.
+- Los valores de las normas: canal, plazos, reuniones y consecuencia por incumplir.
+- El alcance y el reparto de la iteración 1.
+- Que `PagarReserva` aplique el resultado inmediato mediante `ProcesarResultadoPago`, como dice ADR-006 (PR #105).
+- Ampliar DT-08 para que registrar y publicar eventos funcionen sin sesión en la iteración 1, y posponer a CU-10 el escenario 2 de CU-02 (PR #108).
+
+### Correcciones hechas a mano o en revisión
+
+- Plan de CU-01: en la revisión, `jesucr1st0` pidió decidir el acceso sin sesión y separar las dependencias por etapa. Se corrigió antes de aprobarlo (PR #82).
+- Plan de CU-02: las tres decisiones pendientes que dejó el agente las resolvió el equipo, y la del escenario 2 se ajustó en la revisión (PR #108).
+- La vista de desarrollo que redactó el agente no mostraba que `PagarReserva` usa `ProcesarResultadoPago`, como dice ADR-006. Lo detectó `SotoCarlos12` y el equipo decidió seguir el ADR.
+- El agente estimó que CU-01 a CU-05 cabían en 21 h. El equipo los estimó en 51 h.
+- Dos afirmaciones del agente sobre el enunciado se corrigieron al compararlas con el PDF: la revisión de la iteración 1 es en clase, y las dos pasarelas son una sugerencia, no una exigencia.
 
 ## Pendiente
 
