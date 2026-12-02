@@ -27,10 +27,11 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1–7
       Depende de: CU-04 T-14
 
-- [ ] T-06 Agregar la lectura de reservas para el cálculo del cupo
+- [x] T-06 Agregar la lectura de reservas para el cálculo del cupo
       Archivos: `src/hexagono/puertos/salida/repositorio_reservas.py`
       Escenarios: 2, 3, 4
       Depende de: CU-04 T-15
+      Nota: reutiliza `listar_por_evento`, integrado en CU-04 T-15. Devuelve las reservas del evento con los datos que usa el dominio para calcular el cupo.
 
 - [ ] T-07 Consultar cartelera y detalle con cupo y cierre de venta
       Archivos: `src/hexagono/aplicacion/servicio_consultar_cartelera.py`
