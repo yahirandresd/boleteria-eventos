@@ -92,7 +92,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-26 Definir el puerto de entrada ProcesarResultadoPago
+- [x] T-26 Definir el puerto de entrada ProcesarResultadoPago
       Archivos: `src/hexagono/puertos/entrada/procesar_resultado_pago.py`
       Escenarios: 1, 2, 5
       Depende de: T-01
