@@ -35,8 +35,13 @@ class ServicioReservarBoletas(ReservarBoletas):
         documento = (solicitud.documento or "").strip()
         correo = (solicitud.correo or "").strip()
         celular = (solicitud.celular or "").strip()
-        if not documento or not correo or not celular:
-            raise ErrorReserva("Indique el documento, el correo y el celular.")
+        faltantes = [
+            campo
+            for campo, valor in (("documento", documento), ("correo", correo), ("celular", celular))
+            if not valor
+        ]
+        if faltantes:
+            raise ErrorReserva(f"Datos faltantes: {', '.join(faltantes)}.")
 
         try:
             tipo_publico = self._consulta_sia.clasificar(documento)
