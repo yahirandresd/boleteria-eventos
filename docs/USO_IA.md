@@ -6,7 +6,7 @@
 
 | Integrante | Agente | Uso principal |
 |---|---|---|
-| `SotoCarlos12` | OpenCode (modelo Big Pickle) en la planeación inicial; Antigravity en la revisión y corrección de proceso (2026-12-01) | Backlog, acta, plan y tareas de CU-05 |
+| `SotoCarlos12` | OpenCode (modelo Big Pickle), Antigravity y Codex (OpenAI) | OpenCode para la planeación inicial, Antigravity para la revisión del proceso y Codex para especificación, planeación, descomposición e implementación. |
 | `yahirandresd` | Claude Code (Anthropic) | Documentación de arquitectura de la semana 0, especificaciones, planes y tareas de CU-01 y CU-02, y proceso en GitHub |
 | `jesucr1st0` | Pendiente de declarar | |
 
@@ -26,7 +26,7 @@ Las secciones «Fases en que se usó», «Revisión humana» y «Correcciones he
 ## Revisión humana
 
 - Las decisiones de arquitectura no fueron tomadas por el agente: se tomaron de los ADR existentes.
-- El agente no escribió código de producción.
+- La planeación inicial con OpenCode y la revisión del proceso con Antigravity se centraron en documentación y backlog. La implementación asistida por Codex se detalla en «Uso de Codex».
 - Antes del commit, el gerente de planeación y calidad revisó:
   - que los 12 IDs coincidan con `docs/drivers.md`;
   - que las estimaciones de los ítems superen las 4 h solo en el issue padre, nunca en los sub-issues;
@@ -74,6 +74,25 @@ Las secciones «Fases en que se usó», «Revisión humana» y «Correcciones he
 - La vista de desarrollo que redactó el agente no mostraba que `PagarReserva` usa `ProcesarResultadoPago`, como dice ADR-006. Lo detectó `SotoCarlos12` y el equipo decidió seguir el ADR.
 - El agente estimó que CU-01 a CU-05 cabían en 21 h. El equipo los estimó en 51 h.
 - Dos afirmaciones del agente sobre el enunciado se corrigieron al compararlas con el PDF: la revisión de la iteración 1 es en clase, y las dos pasarelas son una sugerencia, no una exigencia.
+
+## Uso de Codex (`SotoCarlos12`)
+
+**Agente:** Codex de OpenAI. Se usó el enunciado, `AGENTS.md`, los prompts de SDD y los documentos de arquitectura y especificación del repositorio.
+
+| Fase SDD o actividad | Uso de Codex | Evidencia |
+|---|---|---|
+| Fase 1, especificar | Redactó los cuatro escenarios de CU-08 sobre el vencimiento, el pago pendiente, la reserva pagada y la demostración con el reloj. | PR #84 |
+| Fase 2, planear | Preparó los planes de Cartelera (CU-03) y Vencer reservas (CU-08), y actualizó el plan de Pago (CU-05) con lo que acordó el equipo y con el caso de una aprobación recibida tras el vencimiento. | PR #81, #102 y #105 |
+| Fase 3, descomponer | Preparó `tasks.md` de CU-03 y CU-08. Tras su aprobación, registró los sub-issues en GitHub con sus estimaciones y dependencias. | PR #87 y #109, issues padre #4 y #9 |
+| Fase 4, implementar | Preparó los DTO, el puerto y las pantallas de Cartelera, el puerto y el adaptador periódico de Vencer reservas, y la plantilla de Reserva. Se registró un commit por tarea. | PR #104, #106, #111, #118, #123 y #124 |
+| Planeación y calidad | Ayudó a detectar issues duplicados, equilibrar las asignaciones, actualizar el acta y revisar cambios en GitHub. | Issues #77 y #78, PR #83 y #85 |
+
+### Revisión humana y correcciones del equipo
+
+- En CU-03, Jesús pidió que el cálculo del cupo quedara en el dominio para que Cartelera y Reserva compartieran la regla. Se incorporó a la descomposición y se registró la dependencia entre ambas tareas (PR #81 y #87, issues #88 y #33).
+- En CU-08, Jesús observó que el vencimiento periódico podía coincidir con una confirmación de pago. El plan se ajustó para que la actualización compruebe que la reserva siga vigente y que haya alcanzado su vencimiento en la misma escritura (PR #84 y #102).
+- En CU-05, el equipo confirmó que `PagarReserva` delega el resultado inmediato a `ProcesarResultadoPago`, conforme al ADR-006. El plan quedó en revisión con la pregunta sobre el alcance de la iteración cuando la reserva vence durante el cobro (PR #105).
+- Antes de publicar la web de Cartelera, Carlos pidió agrupar el listado, el detalle y la conexión web en un solo PR. Se conservaron los tres commits individuales (PR #124).
 
 ## Pendiente
 
