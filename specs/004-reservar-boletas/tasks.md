@@ -100,7 +100,7 @@
       Escenarios: 1–18
       Depende de: T-06, T-08, T-09, T-10, T-13, T-16, T-17, T-18, T-19
 
-- [ ] T-21 Definir el esquema SQL para eventos, localidades y reservas
+- [x] T-21 Definir el esquema SQL para eventos, localidades y reservas
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1, 7, 9, 11, 18
       Depende de: ninguna
