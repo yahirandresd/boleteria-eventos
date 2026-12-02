@@ -17,7 +17,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1–7
       Depende de: ninguna
 
-- [ ] T-04 Definir el puerto de entrada ConsultarCartelera
+- [x] T-04 Definir el puerto de entrada ConsultarCartelera
       Archivos: `src/hexagono/puertos/entrada/consultar_cartelera.py`
       Escenarios: 1–7
       Depende de: T-02, T-03
