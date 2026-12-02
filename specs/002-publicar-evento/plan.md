@@ -37,7 +37,7 @@ Rutas relativas a la estructura de la [vista de desarrollo](../../docs/vistas/03
 |---|---|---|
 | Entrada del núcleo | `src/hexagono/puertos/entrada/publicar_evento.py`: puerto ABC `PublicarEvento`. `solicitud_publicacion_evento.py`: DTO con el identificador del evento. `resultado_publicacion_evento.py`: DTO con el identificador, el nombre y el estado del evento después de publicar. Todos `dataclass` de tipos simples, una clase por archivo. | 1, 3–6 |
 | Aplicación | `src/hexagono/aplicacion/servicio_publicar_evento.py`: `ServicioPublicarEvento`. Abre la unidad de trabajo, lee el evento bloqueado, pide la hora a `Reloj`, le pide al evento que se publique y guarda el cambio de estado. | 1, 3–6 |
-| Errores | `src/hexagono/errores/error_publicacion_evento.py`: `ErrorPublicacionEvento`, que indica el motivo del rechazo: el evento ya está publicado, está cancelado, ya llegó su hora de inicio o no existe. También el motivo «las localidades de un evento publicado no se modifican», que usa la regla de `Evento` del escenario 2. | 2–6 |
+| Errores | `src/hexagono/errores/error_publicacion_evento.py`: `ErrorPublicacionEvento`, que indica el motivo del rechazo: el evento ya está publicado, está cancelado, ya llegó su hora de inicio o no existe. | 3–6 |
 | Web del organizador | `src/adaptadores/entrada/web/plantillas/publicacion_evento.html`: resultado de la publicación o mensaje del rechazo. `src/adaptadores/entrada/web/publicacion_evento.py`: recibe el identificador, lo traduce al DTO, llama a `PublicarEvento` y presenta el resultado o el mensaje del error. La ruta no exige sesión en la iteración 1 (DT-08). | 1, 3–6 |
 
 ### Piezas de CU-04 que se reutilizan
@@ -47,7 +47,7 @@ CU-02 no vuelve a crear ninguna de estas piezas. La columna «Cambio de CU-02» 
 | Tarea de CU-04 | Qué hace en CU-04 | Cambio de CU-02 | Escenarios de CU-02 |
 |---|---|---|---|
 | T-01 `EstadoEvento` (`dominio/estado_evento.py`) | Estados del evento | Ninguno. Usa `borrador`, `publicado` y `cancelado` del ciclo de vida de la [vista lógica](../../docs/vistas/01-logica.md). | 1, 3–5 |
-| T-03 `Evento` (`dominio/evento.py`) | Comprueba que el evento esté a la venta | Agrega la operación de publicar: recibe la hora actual como dato y pasa de `borrador` a `publicado` solo si la hora es anterior al inicio. Rechaza si el evento ya está publicado, si está cancelado o si ya llegó su hora de inicio. El estado se revisa antes que la hora. Agrega también la regla de que las localidades de un evento publicado no se modifican: la operación que cambia el aforo de una localidad del evento rechaza el cambio si el evento está publicado. En la iteración 1 ningún puerto de entrada la llama; la usará `EditarEvento` (CU-10). | 1–5 |
+| T-03 `Evento` (`dominio/evento.py`) | Comprueba que el evento esté a la venta | Agrega la operación de publicar: recibe la hora actual como dato y pasa de `borrador` a `publicado` solo si la hora es anterior al inicio. Rechaza si el evento ya está publicado, si está cancelado o si ya llegó su hora de inicio. El estado se revisa antes que la hora. No agrega la regla de las localidades de un evento publicado: llega con CU-10 en la iteración 2. | 1, 3–5 |
 | T-14 `RepositorioEventos` (`puertos/salida/repositorio_eventos.py`) | Leer y bloquear el evento | Agrega una operación para guardar el nuevo estado de un evento que ya existe. La lectura con bloqueo debe poder indicar que el evento no existe; si T-14 no lo contempla, CU-02 lo agrega. | 1, 6 |
 | T-16 `UnidadDeTrabajo` (`puertos/salida/unidad_de_trabajo.py`) | Agrupar los repositorios en una transacción | Ninguno. CU-02 la abre, lee con bloqueo, guarda y confirma; si algo falla, revierte. | 1, 3–6 |
 | T-18 `Reloj` (`puertos/salida/reloj.py`) | Entregar la hora | Ninguno. | 1, 5 |
@@ -79,7 +79,7 @@ Igual que en CU-01, lo que CU-02 agrega a T-03, T-14, T-22 y T-35 de CU-04 llega
 | 1. Núcleo | Operación de publicar en `Evento`, operación para guardar el estado en el puerto, error, DTO, puerto de entrada y servicio. Solo dominio y puertos, sin adaptadores. | CU-04 T-01, T-03, T-14, T-16 y T-18. También CU-04 T-15, porque T-16 depende de él. |
 | 2. Persistencia | Guardar el estado en PostgreSQL. Sin cambios en el esquema. | CU-04 T-21, T-22 y T-24. También CU-04 T-23, porque T-24 depende de él. |
 | 3. Web y composición | Plantilla y ruta de publicación, botón en el resultado del registro y conexión en `main.py`. La plantilla y la ruta se pueden escribir desde la etapa 1; el botón espera a CU-01 T-12 y la conexión a CU-04 T-27, T-34 y T-35. | CU-01 T-12; CU-04 T-27, T-34 y T-35. |
-| 4. Validación | Recorrer los escenarios en `validacion.md`. | CU-04 T-28 y T-33 (reloj controlable), CU-04 T-30 (evento cancelado), CU-01 T-14 (evento en borrador) y CU-03 T-13 (cartelera). El escenario 2 se valida cuando exista `EditarEvento` (CU-10, iteración 2), y así se anota en `validacion.md`. |
+| 4. Validación | Recorrer los escenarios en `validacion.md`. | CU-04 T-28 y T-33 (reloj controlable), CU-04 T-30 (evento cancelado), CU-01 T-14 (evento en borrador) y CU-03 T-13 (cartelera). El escenario 2 se valida en la iteración 2, cuando CU-10 agregue la regla y `EditarEvento`, y así se anota en `validacion.md`. |
 
 Algunos archivos los cambian también tareas de CU-01 y CU-03: `evento.py` (CU-01 T-03), `repositorio_eventos.py` (CU-01 T-04, CU-03 T-05), `repositorio_eventos_postgresql.py` (CU-01 T-11, CU-03 T-08), `registro_evento.html` (CU-01 T-12) y `main.py` (CU-01 T-14, CU-03 T-13). No dependen entre sí, salvo el botón del registro, pero conviene no tenerlas abiertas a la vez para evitar conflictos.
 
@@ -88,7 +88,7 @@ Algunos archivos los cambian también tareas de CU-01 y CU-03: `evento.py` (CU-0
 | Escenario | Dónde se cumple |
 |---|---|
 | 1. Publicar un evento en borrador | `ServicioPublicarEvento` lee el evento con bloqueo (T-14, T-22) dentro de la unidad de trabajo (T-16, T-24), pide la hora a `Reloj` (T-18, T-27) y `Evento` (T-03, cambio de CU-02) pasa a `publicado`; el nuevo estado se guarda (T-14, T-22, cambio de CU-02) y se muestra en `publicacion_evento.html`. Que aparezca en la cartelera y se pueda reservar lo garantizan el estado `publicado`, CU-03 y la regla de `Evento` de CU-04 (T-03). |
-| 2. Las localidades no se modifican después de publicar | Regla de `Evento` (T-03, cambio de CU-02), según la [vista lógica](../../docs/vistas/01-logica.md) («publicado, sus localidades no cambian»): rechaza el cambio de aforo con `ErrorPublicacionEvento` y el aforo sigue en 100. En la iteración 1 ningún puerto de entrada cambia localidades; el escenario se valida cuando exista `EditarEvento` (CU-10, iteración 2), y así se anota en `validacion.md`. |
+| 2. Las localidades no se modifican después de publicar | Se pospone a la iteración 2. La regla es de `Evento`, según la [vista lógica](../../docs/vistas/01-logica.md) («publicado, sus localidades no cambian»), pero en la iteración 1 ningún puerto de entrada cambia localidades. CU-10 agrega la regla junto con `EditarEvento`, que es quien la usa, y el escenario se valida entonces; así se anota en `validacion.md`. CU-02 no cambia localidades, así que publicar deja el aforo de «General» en 100. |
 | 3. El evento ya está publicado | Regla de `Evento` (T-03, cambio de CU-02); `ErrorPublicacionEvento`. No se guarda nada y el estado sigue `publicado`. |
 | 4. El evento está cancelado | Regla de `Evento` (T-03, cambio de CU-02); `ErrorPublicacionEvento`. El estado sigue `cancelado`, y CU-03 no lo muestra en la cartelera porque solo lista publicados. |
 | 5. Ya llegó la hora de inicio | `Reloj.ahora()` (T-18, T-27; T-28 en la validación) y regla de `Evento` (T-03, cambio de CU-02); `ErrorPublicacionEvento`. El estado sigue `borrador`. |
@@ -111,17 +111,17 @@ No hay diagrama de secuencia para CU-02: los escenarios ESC-01 a ESC-06 de [driv
 
 - `Evento`: identificador, nombre, inicio (en hora de Colombia) y estado. CU-02 solo cambia el estado. Lo crea T-03 de CU-04; CU-02 le agrega la operación de publicar.
 - `EstadoEvento`: `borrador`, `publicado` y `cancelado`. CU-02 hace la transición `borrador` → `publicado` del ciclo de vida.
-- `Localidad`: nombre, aforo y precio. CU-02 no la cambia; `Evento` impide cambiar sus localidades una vez publicado, y el escenario 2 comprueba que su aforo sigue igual.
+- `Localidad`: nombre, aforo y precio. CU-02 no la cambia. La regla que impide cambiar las localidades de un evento publicado llega con CU-10.
 
 ## Fuera de alcance
 
 - Registrar el evento (CU-01) y mostrarlo en la cartelera (CU-03).
 - Cancelar un evento (CU-09) o volverlo a borrador: el ciclo de vida no tiene la transición `publicado` → `borrador`.
-- Editar el evento o sus localidades mientras está en borrador (CU-10). CU-02 solo deja en `Evento` la regla que impide cambiar las localidades de un evento publicado.
+- Editar el evento o sus localidades mientras está en borrador (CU-10), y la regla que impide cambiar las localidades de un evento publicado (escenario 2), que llega con CU-10 en la iteración 2.
 - Iniciar sesión como organizador (CU-12).
 - Reservar boletas (CU-04).
 - Una pantalla con la lista de eventos del organizador: no está en la spec; se publica desde el resultado del registro.
 
 ## Decisiones pendientes
 
-Ninguna. Las tres que dejó la primera versión de este plan (acceso a la pantalla de publicación, escenario 2 y cambios en archivos de CU-04) las resolvió el equipo el 2026-12-01 en el [PR 108](https://github.com/yahirandresd/boleteria-eventos/pull/108#issuecomment-7334080317) y quedan aplicadas arriba.
+Ninguna. Las tres que dejó la primera versión de este plan (acceso a la pantalla de publicación, escenario 2 y cambios en archivos de CU-04) las resolvió el equipo el 2026-12-01 en el [PR 108](https://github.com/yahirandresd/boleteria-eventos/pull/108#issuecomment-7334080317) y quedan aplicadas arriba. En la revisión de este PR se ajustó la decisión 2: la regla de las localidades de un evento publicado no entra en la iteración 1, sino con CU-10 en la iteración 2.
