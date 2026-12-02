@@ -35,7 +35,7 @@
       Escenarios: 1–3
       Depende de: ninguna
 
-- [ ] T-08 Calcular la tarifa de una boleta con redondeo al peso
+- [x] T-08 Calcular la tarifa de una boleta con redondeo al peso
       Archivos: `src/hexagono/dominio/tarifa.py`
       Escenarios: 1–5
       Depende de: T-07
