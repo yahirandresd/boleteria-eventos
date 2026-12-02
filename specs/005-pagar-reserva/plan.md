@@ -24,7 +24,8 @@ Rutas relativas a la [vista de desarrollo](../../docs/vistas/03-desarrollo.md).
 |---|---|---|
 | Entrada del núcleo | `src/hexagono/puertos/entrada/solicitud_pago.py`, `resultado_pago.py` y `pagar_reserva.py`: puerto ABC `PagarReserva` con DTO de solicitud y resultado. | 1–13 |
 | Dominio | `src/hexagono/dominio/estado_pago.py` y `pago.py`: estados pendiente, aprobado, rechazado, reembolso pendiente y reembolsado; entidad `Pago` con referencia, monto, estado y tiempos. | 1–6, 9, 11 |
-| Aplicación | `src/hexagono/aplicacion/servicio_pagar_reserva.py`: valida documento, vigencia y cierre; bloquea el intento pendiente; guarda el pago antes de cobrar y aplica el resultado por referencia. | 1–13 |
+| Aplicación | `src/hexagono/aplicacion/servicio_pagar_reserva.py` valida documento, vigencia y cierre, impide un segundo intento pendiente, guarda el pago antes de cobrar y delega el resultado inmediato a `ProcesarResultadoPago`. | 1–13 |
+| Procesamiento inmediato | `src/hexagono/puertos/entrada/procesar_resultado_pago.py` define el puerto `ProcesarResultadoPago`. `src/hexagono/aplicacion/servicio_procesar_resultado_pago.py` aplica el resultado inmediato aprobado o rechazado de forma idempotente. Ambos se adelantan de CU-06 para la iteración 1. | 1, 2, 5 |
 | Errores | `src/hexagono/errores/error_pago.py`: rechazo del núcleo para intentos inválidos o pagos simultáneos. | 4, 5, 7–10 |
 | Puertos de salida | En `src/hexagono/puertos/salida/`: `RepositorioPagos` y `PasarelaPago`. Se reutilizan `RepositorioEventos`, `RepositorioReservas`, `UnidadDeTrabajo`, `GeneradorCodigos` y `Reloj` definidos en CU-04. | 1–13 |
 | Persistencia | `src/datos/esquema.sql` agrega `pagos` con índice único parcial de un pago pendiente por reserva; `src/adaptadores/salida/persistencia/repositorio_pagos_postgresql.py` traduce filas a `Pago`. | 1–6, 9, 11 |
@@ -39,9 +40,9 @@ Los diagramas de secuencia ESC-02 siguen pendientes (iteración 1). Este flujo s
 2. Leer la reserva y el evento. Rechazar si el documento no coincide, si la reserva no está vigente según `Reloj`, si ya está pagada, vencida o anulada, o si la venta cerró a la hora de inicio.
 3. Rechazar si ya existe un pago pendiente para la reserva; no se envía otro cobro.
 4. Generar la referencia por `GeneradorCodigos`, guardar el pago como pendiente y confirmar la unidad de trabajo antes de llamar a la pasarela. El índice único parcial impide dos intentos pendientes simultáneos.
-5. Llamar a `PasarelaPago.cobrar` fuera de la transacción con el monto en pesos enteros. Si no responde en el tiempo configurado, conservar el pago pendiente y pedir espera.
-6. Si el resultado es pendiente, conservar el estado y mostrar el mensaje de espera. Para un resultado inmediato aprobado o rechazado, el ADR-006 indica delegar su aplicación a `ProcesarResultadoPago`. La aprobación cambia la reserva a pagada y el rechazo deja que siga vigente hasta su vencimiento. La integración de esta dependencia queda pendiente de confirmación.
-7. Mostrar el resultado al comprador. Las confirmaciones posteriores, tardías o repetidas se dejan a CU-06; el reembolso automático y la entrega de boletas no son parte de este caso de uso.
+5. Llamar a `PasarelaPago.cobrar` fuera de la transacción con el monto en pesos enteros. Si la pasarela no responde en 10 segundos o devuelve pendiente, conservar el pago pendiente y mostrar el mensaje de espera.
+6. Para un resultado inmediato aprobado o rechazado, `PagarReserva` invoca `ProcesarResultadoPago`. Este obtiene el pago por referencia y, dentro de la unidad de trabajo que bloquea el evento, comprueba si el resultado ya se aplicó. Si ya se aplicó, la repetición queda sin efecto. La aprobación marca el pago como aprobado y la reserva como pagada. El rechazo marca el pago como rechazado y conserva el plazo original de la reserva.
+7. Mostrar al comprador el resultado aplicado. La web de confirmaciones, los resultados tardíos, los reembolsos y los avisos quedan para CU-06 en la iteración 2.
 
 ## Datos
 
@@ -53,13 +54,9 @@ Los diagramas de secuencia ESC-02 siguen pendientes (iteración 1). Este flujo s
 
 ## Fuera de alcance
 
-- Procesar confirmaciones posteriores, tardías o repetidas (CU-06), incluidos reembolsos automáticos y notificaciones al comprador.
+- Recibir confirmaciones por web y procesar resultados tardíos, reembolsos automáticos y avisos al comprador (CU-06, iteración 2).
 - Emitir boletas, generar QR o entregarlas por mensajería (CU-07).
 - Marcar reservas vencidas de forma periódica (CU-08).
 - Cancelar eventos o reembolsar por cancelación (CU-09).
 - Consultar el estado de la reserva después del pago (CU-11).
 - Integrar un proveedor real. El escenario 13 se demuestra agregando y seleccionando otro adaptador del puerto de pago, con cero archivos del núcleo modificados.
-
-## Decisiones pendientes
-
-- **Dependencia entre CU-05 y CU-06.** El [ADR-006](../../docs/adr/ADR-006-integracion-pasarelas.md) indica que `PagarReserva` usa `ProcesarResultadoPago` para el resultado inmediato. La [vista de desarrollo](../../docs/vistas/03-desarrollo.md) aún no muestra ese vínculo y CU-06 está previsto para la iteración 2. El equipo debe decidir con el gerente de desarrollo qué parte de CU-06 queda disponible para la integración de CU-05 y alinear la documentación y la planeación. Si cambia la decisión del ADR-006, el equipo debe registrarlo en un ADR nuevo. El plan queda pendiente de aprobación hasta que se resuelva esta dependencia.
