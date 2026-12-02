@@ -5,37 +5,37 @@
       Escenarios: 13, 14
       Depende de: ninguna
 
-- [ ] T-02 Representar la localidad y sus datos de venta
+- [x] T-02 Representar la localidad y sus datos de venta
       Archivos: `src/hexagono/dominio/localidad.py`
       Escenarios: 1, 10, 11
       Depende de: ninguna
 
-- [ ] T-03 Comprobar que el evento esté a la venta
+- [x] T-03 Comprobar que el evento esté a la venta
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 1, 13, 14
       Depende de: T-01, T-02
 
-- [ ] T-04 Representar el documento y los datos de contacto del comprador
+- [x] T-04 Representar el documento y los datos de contacto del comprador
       Archivos: `src/hexagono/dominio/comprador.py`
       Escenarios: 16–18
       Depende de: ninguna
 
-- [ ] T-05 Representar el estado de la reserva
+- [x] T-05 Representar el estado de la reserva
       Archivos: `src/hexagono/dominio/estado_reserva.py`
       Escenarios: 1, 5, 7, 8, 12
       Depende de: ninguna
 
-- [ ] T-06 Registrar los datos de la reserva y calcular su vigencia
+- [x] T-06 Registrar los datos de la reserva y calcular su vigencia
       Archivos: `src/hexagono/dominio/reserva.py`
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-02, T-03, T-04, T-05
 
-- [ ] T-07 Representar el tipo de público informado por el SIA
+- [x] T-07 Representar el tipo de público informado por el SIA
       Archivos: `src/hexagono/dominio/tipo_publico.py`
       Escenarios: 1–3
       Depende de: ninguna
 
-- [ ] T-08 Calcular la tarifa de una boleta con redondeo al peso
+- [x] T-08 Calcular la tarifa de una boleta con redondeo al peso
       Archivos: `src/hexagono/dominio/tarifa.py`
       Escenarios: 1–5
       Depende de: T-07
@@ -65,22 +65,22 @@
       Escenarios: 1–18
       Depende de: T-11, T-12
 
-- [ ] T-14 Definir el puerto para leer y bloquear el evento
+- [x] T-14 Definir el puerto para leer y bloquear el evento
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 9, 11, 13, 14
       Depende de: T-03
 
-- [ ] T-15 Definir el puerto para consultar y guardar reservas
+- [x] T-15 Definir el puerto para consultar y guardar reservas
       Archivos: `src/hexagono/puertos/salida/repositorio_reservas.py`
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-06
 
-- [ ] T-16 Definir el puerto UnidadDeTrabajo
+- [x] T-16 Definir el puerto UnidadDeTrabajo
       Archivos: `src/hexagono/puertos/salida/unidad_de_trabajo.py`
       Escenarios: 1, 9–11
       Depende de: T-14, T-15
 
-- [ ] T-17 Definir el puerto ConsultaSia
+- [x] T-17 Definir el puerto ConsultaSia
       Archivos: `src/hexagono/puertos/salida/consulta_sia.py`
       Escenarios: 1–5, 15
       Depende de: T-07, T-09
@@ -100,7 +100,7 @@
       Escenarios: 1–18
       Depende de: T-06, T-08, T-09, T-10, T-13, T-16, T-17, T-18, T-19
 
-- [ ] T-21 Definir el esquema SQL para eventos, localidades y reservas
+- [x] T-21 Definir el esquema SQL para eventos, localidades y reservas
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1, 7, 9, 11, 18
       Depende de: ninguna
@@ -160,7 +160,7 @@
       Escenarios: 1–18
       Depende de: T-13, T-20, T-31
 
-- [ ] T-33 Exponer el avance del reloj en la pantalla de demostración
+- [x] T-33 Exponer el avance del reloj en la pantalla de demostración
       Archivos: `src/adaptadores/entrada/web/demostracion.py`
       Escenarios: 12, 13
       Depende de: T-28
@@ -179,3 +179,8 @@
       Archivos: `specs/004-reservar-boletas/validacion.md`
       Escenarios: 1–18
       Depende de: T-30, T-35
+
+- [x] T-37 Crear la plantilla del reloj de demostración
+      Archivos: `src/adaptadores/entrada/web/plantillas/reloj_demostracion.html`
+      Escenarios: 12, 13
+      Depende de: T-33

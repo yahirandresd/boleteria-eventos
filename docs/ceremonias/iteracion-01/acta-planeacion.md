@@ -54,7 +54,7 @@ Fuente: `docs/drivers.md`, secciones 1 y 5. El ID, el caso de uso y la prioridad
 | CU-03 | 5 h | `SotoCarlos12` | Escenarios de `specs/003-consultar-cartelera/spec.md` |
 | CU-04 | 22 h | `jesucr1st0` | Escenarios 1–18 de `specs/004-reservar-boletas/spec.md` |
 | CU-05 | 16 h | `jesucr1st0` | Escenarios 1–13 de `specs/005-pagar-reserva/spec.md` |
-| CU-08 | 8 h | `SotoCarlos12` | Escenarios de su `spec.md`, pendiente de escribir |
+| CU-08 | 8 h | `SotoCarlos12` | Escenarios de `specs/008-vencer-reservas/spec.md` |
 | **Total** | **59 h** | | Dentro de la capacidad de 60 h |
 
 Quedan para la iteración 2: CU-06, CU-07, CU-09, CU-10, CU-11 y CU-12, con 47 h estimadas.
@@ -100,9 +100,13 @@ La columna **Real** se completa en la revisión del 4 de diciembre con base en l
 2. Un commit por tarea, con formato `T-xx <título> (CU-xx)`.
 3. La revisión de PR usa la lista de `docs/equipo/normas.md`, incluida la regla de dependencia del núcleo.
 4. Las acciones de la retrospectiva se crean como issues con etiqueta `mejora` y se verifican en la iteración 2.
-5. **Pendiente:** crear el tablero GitHub Projects. El token disponible no tiene el permiso `project`, por lo que no se pudo crear desde la automatización; los 73 issues del catálogo y de tareas ya están creados y etiquetados, más el issue de proceso [#75](https://github.com/yahirandresd/boleteria-eventos/issues/75), para agregarlos al tablero.
+5. El tablero de GitHub Projects [«Boletería de eventos»](https://github.com/users/yahirandresd/projects/1) se creó el 1 de diciembre. Al 2 de diciembre tiene 101 de los 115 issues del repositorio. **Pendiente:** agregar los 12 que faltan: 11 sub-issues de CU-01 (#136 a #141, #143, #144, #146, #147 y #149) y [#161](https://github.com/yahirandresd/boleteria-eventos/issues/161) de CU-04. Los otros dos, #77 y #78, están cerrados como no planeados.
 6. Las normas y las firmas de los tres integrantes se integraron en el [PR #80](https://github.com/yahirandresd/boleteria-eventos/pull/80).
-7. **Pendiente:** aprobar `specs/005-pagar-reserva/plan.md` antes de cerrar `tasks.md` de CU-05, completar `plan.md`/`tasks.md` de CU-01 a CU-03, escribir `spec.md`/`plan.md`/`tasks.md` de CU-08 y completar los `spec.md` de CU-06, CU-07 y CU-09 a CU-12 antes de implementarlos.
+7. **Pendiente:** completar los `spec.md` de CU-06, CU-07 y CU-09 a CU-12 antes de implementarlos. Estado de los demás documentos de la iteración 1, verificado en GitHub el 2 de diciembre:
+   - CU-01 y CU-03: plan y tareas integrados. CU-01 en los [PR #82](https://github.com/yahirandresd/boleteria-eventos/pull/82) y [#103](https://github.com/yahirandresd/boleteria-eventos/pull/103); CU-03 en los [PR #81](https://github.com/yahirandresd/boleteria-eventos/pull/81) y [#87](https://github.com/yahirandresd/boleteria-eventos/pull/87).
+   - CU-02: plan integrado en el [PR #108](https://github.com/yahirandresd/boleteria-eventos/pull/108). **Pendiente:** completar sus tareas, en revisión en el [PR #160](https://github.com/yahirandresd/boleteria-eventos/pull/160).
+   - CU-05: plan aprobado e integrado en el [PR #105](https://github.com/yahirandresd/boleteria-eventos/pull/105). **Pendiente:** revisar la descomposición del [PR #156](https://github.com/yahirandresd/boleteria-eventos/pull/156).
+8. CU-08 ya tiene `spec.md`, `plan.md` y `tasks.md` en `main` ([PR #84](https://github.com/yahirandresd/boleteria-eventos/pull/84), [#102](https://github.com/yahirandresd/boleteria-eventos/pull/102) y [#109](https://github.com/yahirandresd/boleteria-eventos/pull/109)) y sus 7 sub-issues, de [#112](https://github.com/yahirandresd/boleteria-eventos/issues/112) a [#117](https://github.com/yahirandresd/boleteria-eventos/issues/117) y [#119](https://github.com/yahirandresd/boleteria-eventos/issues/119), verificado en GitHub el 2 de diciembre.
 
 ## Firma
 
