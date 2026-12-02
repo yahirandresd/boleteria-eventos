@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pagar reserva</title>
+</head>
+<body>
+    <main>
+        <h1>Pagar reserva</h1>
+
+        {% if error is defined and error %}
+        <p role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% set estado = resultado.estado if resultado is defined and resultado is not none else none %}
+        {% if estado == 'aprobado' %}
+        <p role="status">Pago aprobado.</p>
+        {% elif estado == 'rechazado' %}
+        <p role="status">Pago rechazado.</p>
+        {% elif estado == 'pendiente' %}
+        <p role="status">Pago pendiente.</p>
+        {% endif %}
+
+        {% if estado is none or estado == 'rechazado' %}
+        {% set datos = solicitud | default({}) %}
+        <form method="post">
+            <p>
+                <label for="identificador_reserva">Identificador de la reserva</label>
+                <input id="identificador_reserva" name="identificador_reserva"
+                       value="{{ datos.identificador_reserva | default('', true) }}" required>
+            </p>
+            <p>
+                <label for="documento">Documento del comprador</label>
+                <input id="documento" name="documento"
+                       value="{{ datos.documento | default('', true) }}" required>
+            </p>
+            <button type="submit">Pagar reserva</button>
+        </form>
+        {% endif %}
+    </main>
+</body>
+</html>

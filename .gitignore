@@ -23,3 +23,6 @@ venv/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Binario de la skill impeccable (el lanzador lo descarga y verifica)
+.claude/skills/impeccable/scripts/bin/
