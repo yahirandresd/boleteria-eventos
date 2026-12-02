@@ -110,4 +110,4 @@ La columna **Real** se completa en la revisión del 4 de diciembre con base en l
 |---|---|---|
 | Gerente de planeación | Carlos David Soto Betancourt | Propuesta registrada 2026-11-30 |
 | Líder de equipo | Yahir Andres Rangel Dueñas | Aprobada 2026-12-01 |
-| Gerente de desarrollo | Jesus David Milian Saza | Pendiente |
+| Gerente de desarrollo | Jesus David Milian Saza | Aprobada 2026-12-01 |
