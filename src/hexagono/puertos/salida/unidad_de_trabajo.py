@@ -1,0 +1,34 @@
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from types import TracebackType
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from hexagono.puertos.salida.repositorio_eventos import RepositorioEventos
+    from hexagono.puertos.salida.repositorio_reservas import RepositorioReservas
+
+
+class UnidadDeTrabajo(ABC):
+    eventos: RepositorioEventos
+    reservas: RepositorioReservas
+
+    @abstractmethod
+    def __enter__(self) -> UnidadDeTrabajo:
+        """Abre la transaccion y prepara los repositorios que la comparten."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def __exit__(
+        self,
+        tipo_error: type[BaseException] | None,
+        error: BaseException | None,
+        traza: TracebackType | None,
+    ) -> None:
+        """Revierte si no se confirmo y libera los recursos de la transaccion."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def confirmar(self) -> None:
+        """Confirma los cambios de ambos repositorios en la misma transaccion."""
+        raise NotImplementedError

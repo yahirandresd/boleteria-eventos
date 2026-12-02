@@ -1,0 +1,49 @@
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+
+from hexagono.dominio.comprador import Comprador
+from hexagono.dominio.estado_reserva import EstadoReserva
+from hexagono.dominio.evento import Evento
+from hexagono.dominio.localidad import Localidad
+
+
+@dataclass
+class Reserva:
+    identificador: str
+    evento: Evento
+    localidad: Localidad
+    comprador: Comprador
+    cantidad: int
+    creacion: datetime
+    vencimiento: datetime
+    estado: EstadoReserva
+    valor: int
+    descuento_aplicado: bool
+
+    @classmethod
+    def crear(
+        cls,
+        identificador: str,
+        evento: Evento,
+        localidad: Localidad,
+        comprador: Comprador,
+        cantidad: int,
+        ahora: datetime,
+        valor: int,
+        descuento_aplicado: bool,
+    ) -> "Reserva":
+        return cls(
+            identificador=identificador,
+            evento=evento,
+            localidad=localidad,
+            comprador=comprador,
+            cantidad=cantidad,
+            creacion=ahora,
+            vencimiento=ahora + timedelta(minutes=10),
+            estado=EstadoReserva.VIGENTE,
+            valor=valor,
+            descuento_aplicado=descuento_aplicado,
+        )
+
+    def esta_vigente(self, ahora: datetime) -> bool:
+        return self.estado == EstadoReserva.VIGENTE and ahora < self.vencimiento

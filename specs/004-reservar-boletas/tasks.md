@@ -25,7 +25,7 @@
       Escenarios: 1, 5, 7, 8, 12
       Depende de: ninguna
 
-- [ ] T-06 Registrar los datos de la reserva y calcular su vigencia
+- [x] T-06 Registrar los datos de la reserva y calcular su vigencia
       Archivos: `src/hexagono/dominio/reserva.py`
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-02, T-03, T-04, T-05
@@ -70,12 +70,12 @@
       Escenarios: 9, 11, 13, 14
       Depende de: T-03
 
-- [ ] T-15 Definir el puerto para consultar y guardar reservas
+- [x] T-15 Definir el puerto para consultar y guardar reservas
       Archivos: `src/hexagono/puertos/salida/repositorio_reservas.py`
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-06
 
-- [ ] T-16 Definir el puerto UnidadDeTrabajo
+- [x] T-16 Definir el puerto UnidadDeTrabajo
       Archivos: `src/hexagono/puertos/salida/unidad_de_trabajo.py`
       Escenarios: 1, 9–11
       Depende de: T-14, T-15
