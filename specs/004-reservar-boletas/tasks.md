@@ -65,7 +65,7 @@
       Escenarios: 1–18
       Depende de: T-11, T-12
 
-- [ ] T-14 Definir el puerto para leer y bloquear el evento
+- [x] T-14 Definir el puerto para leer y bloquear el evento
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 9, 11, 13, 14
       Depende de: T-03
