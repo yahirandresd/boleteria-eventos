@@ -6,12 +6,14 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from hexagono.puertos.salida.repositorio_eventos import RepositorioEventos
+    from hexagono.puertos.salida.repositorio_pagos import RepositorioPagos
     from hexagono.puertos.salida.repositorio_reservas import RepositorioReservas
 
 
 class UnidadDeTrabajo(ABC):
     eventos: RepositorioEventos
     reservas: RepositorioReservas
+    pagos: RepositorioPagos
 
     @abstractmethod
     def __enter__(self) -> UnidadDeTrabajo:
@@ -30,5 +32,5 @@ class UnidadDeTrabajo(ABC):
 
     @abstractmethod
     def confirmar(self) -> None:
-        """Confirma los cambios de ambos repositorios en la misma transaccion."""
+        """Confirma los cambios de los repositorios en la misma transaccion."""
         raise NotImplementedError
