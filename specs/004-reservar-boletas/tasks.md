@@ -15,7 +15,7 @@
       Escenarios: 1, 13, 14
       Depende de: T-01, T-02
 
-- [ ] T-04 Representar el documento y los datos de contacto del comprador
+- [x] T-04 Representar el documento y los datos de contacto del comprador
       Archivos: `src/hexagono/dominio/comprador.py`
       Escenarios: 16–18
       Depende de: ninguna
