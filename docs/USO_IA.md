@@ -42,3 +42,18 @@
 
 - Registrar al cierre de la iteración 1 los cambios que el equipo haya corregido manualmente al código o a los documentos generados por el agente.
 - Confirmar que cada integrante puede explicar y modificar el código que aparece a su nombre.
+
+## Uso de Codex (`jesucr1st0`)
+
+| Fase SDD / proceso | Uso | Evidencia |
+|---|---|---|
+| Planeación y descomposición | Revisión de la arquitectura y del reparto de CU-04 para identificar tareas y dependencias. | Issue #5 y `specs/004-reservar-boletas/tasks.md` |
+| Implementación | Preparación de los DTO, el puerto de entrada y los errores de reserva. También se prepararon los puertos de reloj y generación de códigos. | PR #110, #120, #121, #122, #125, #128 y #129 |
+| Documentación | Renderizado de los diagramas PlantUML y actualización de las vistas lógica y de desarrollo. | PR #86 |
+| Revisión | Comparación de planes y cambios con la especificación, los ADR y el alcance de cada tarea. | PR #82, #102, #103 y #124 |
+
+### Revisión y ajustes
+
+- Las decisiones de arquitectura y el alcance de la iteración se tomaron en equipo. Se aplazó el trabajo de dominio y el borrador de `Localidad` se conservó localmente.
+- En la revisión de CU-01 se pidió separar las dependencias del núcleo de las de composición y dejar por escrito el acuerdo sobre el acceso del organizador. El autor ajustó el plan en el PR #82.
+- Para los DTO, puertos y excepciones se hicieron comprobaciones puntuales de importación y del contrato de cada pieza. La validación integral de los escenarios de CU-04 queda pendiente.
