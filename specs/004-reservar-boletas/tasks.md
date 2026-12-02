@@ -105,7 +105,7 @@
       Escenarios: 1, 7, 9, 11, 18
       Depende de: ninguna
 
-- [ ] T-22 Leer y bloquear el evento en PostgreSQL
+- [x] T-22 Leer y bloquear el evento en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 9, 11, 13, 14
       Depende de: T-14, T-21
