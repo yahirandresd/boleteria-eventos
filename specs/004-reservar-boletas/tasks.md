@@ -95,7 +95,7 @@
       Escenarios: 1, 18
       Depende de: ninguna
 
-- [ ] T-20 Orquestar la reserva y proteger el cupo, el límite y el descuento por documento
+- [x] T-20 Orquestar la reserva y proteger el cupo, el límite y el descuento por documento
       Archivos: `src/hexagono/aplicacion/servicio_reservar_boletas.py`
       Escenarios: 1–18
       Depende de: T-06, T-08, T-09, T-10, T-13, T-16, T-17, T-18, T-19
