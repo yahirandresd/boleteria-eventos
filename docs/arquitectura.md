@@ -117,7 +117,7 @@ Los riesgos R-01 a R-06 están en [vision.md](vision.md#6-supuestos-y-riesgos-in
 | DT-05 | Una notificación que agota sus intentos requiere atención manual | ADR-010 | El comprador no recibe el mensaje | Puede ver sus boletas al consultar la reserva (CU-11) |
 | DT-06 | El esquema no tiene migraciones | ADR-011 | Cambiarlo obliga a recrear la base | Se acepta durante el proyecto |
 | DT-07 | El reloj controlable no se conserva al reiniciar | ADR-008 | Solo afecta la demostración | Se acepta |
-| DT-08 | La pantalla de registro de eventos funciona sin sesión en la iteración 1 | ADR-009, [plan de CU-01](../specs/001-registrar-evento/plan.md) | Cualquiera puede registrar eventos en borrador, que no salen a la venta sin publicarse | Se paga en la iteración 2 con CU-12 |
+| DT-08 | Las pantallas de registrar y publicar eventos funcionan sin sesión en la iteración 1 | ADR-009, [plan de CU-01](../specs/001-registrar-evento/plan.md), [plan de CU-02](../specs/002-publicar-evento/plan.md) | Cualquiera podría registrar un evento y ponerlo a la venta | Se paga en la iteración 2 con CU-12 |
 
 ## 10. Glosario
 
