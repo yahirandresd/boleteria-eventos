@@ -40,7 +40,7 @@
       Escenarios: 1–5
       Depende de: T-07
 
-- [ ] T-09 Definir el error del núcleo para fallas del SIA
+- [x] T-09 Definir el error del núcleo para fallas del SIA
       Archivos: `src/hexagono/errores/error_consulta_sia.py`
       Escenarios: 15
       Depende de: ninguna
