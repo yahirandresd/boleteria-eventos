@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cartelera</title>
+</head>
+<body>
+    <main>
+        <h1>Cartelera</h1>
+        {% if resultado.eventos %}
+        <ul>
+            {% for identificador, nombre, fecha, hora_inicio, lugar, venta_abierta in resultado.eventos %}
+            <li>
+                <a href="{{ url_for('detalle_evento', identificador_evento=identificador) }}">{{ nombre }}</a>
+                <p>{{ fecha }} a las {{ hora_inicio }} · {{ lugar }}</p>
+                {% if not venta_abierta %}
+                <p>Venta cerrada</p>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No hay eventos disponibles.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

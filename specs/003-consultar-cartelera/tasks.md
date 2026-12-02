@@ -47,7 +47,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 2, 3, 4
       Depende de: T-06, CU-04 T-23
 
-- [ ] T-10 Crear la plantilla del listado de cartelera
+- [x] T-10 Crear la plantilla del listado de cartelera
       Archivos: `src/adaptadores/entrada/web/plantillas/cartelera.html`
       Escenarios: 1, 5, 7
       Depende de: T-03
