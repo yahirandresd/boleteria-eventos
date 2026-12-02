@@ -47,17 +47,17 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 2, 3, 4
       Depende de: T-06, CU-04 T-23
 
-- [ ] T-10 Crear la plantilla del listado de cartelera
+- [x] T-10 Crear la plantilla del listado de cartelera
       Archivos: `src/adaptadores/entrada/web/plantillas/cartelera.html`
       Escenarios: 1, 5, 7
       Depende de: T-03
 
-- [ ] T-11 Crear la plantilla del detalle y del evento no disponible
+- [x] T-11 Crear la plantilla del detalle y del evento no disponible
       Archivos: `src/adaptadores/entrada/web/plantillas/detalle_evento.html`
       Escenarios: 2, 3, 4, 6
       Depende de: T-03
 
-- [ ] T-12 Conectar las consultas web con el puerto de cartelera
+- [x] T-12 Conectar las consultas web con el puerto de cartelera
       Archivos: `src/adaptadores/entrada/web/cartelera.py`
       Escenarios: 1–7
       Depende de: T-04, T-10, T-11
