@@ -42,3 +42,22 @@
 
 - Registrar al cierre de la iteración 1 los cambios que el equipo haya corregido manualmente al código o a los documentos generados por el agente.
 - Confirmar que cada integrante puede explicar y modificar el código que aparece a su nombre.
+
+## Uso de Codex (`SotoCarlos12`)
+
+**Agente:** Codex de OpenAI. Se usó el enunciado, `AGENTS.md`, los prompts de SDD y los documentos de arquitectura y especificación del repositorio.
+
+| Fase SDD o actividad | Uso de Codex | Evidencia |
+|---|---|---|
+| Fase 1, especificar | Redactó los cuatro escenarios de CU-08 sobre el vencimiento, el pago pendiente, la reserva pagada y la demostración con el reloj. | PR #84 |
+| Fase 2, planear | Preparó los planes de Cartelera (CU-03) y Vencer reservas (CU-08), y actualizó el plan de Pago (CU-05) con lo que acordó el equipo y con el caso de una aprobación recibida tras el vencimiento. | PR #81, #102 y #105 |
+| Fase 3, descomponer | Preparó `tasks.md` de CU-03 y CU-08. Tras su aprobación, registró los sub-issues en GitHub con sus estimaciones y dependencias. | PR #87 y #109, issues padre #4 y #9 |
+| Fase 4, implementar | Preparó los DTO, el puerto y las pantallas de Cartelera, el puerto y el adaptador periódico de Vencer reservas, y la plantilla de Reserva. Se registró un commit por tarea. | PR #104, #106, #111, #118, #123 y #124 |
+| Planeación y calidad | Ayudó a detectar issues duplicados, equilibrar las asignaciones, actualizar el acta y revisar cambios en GitHub. | Issues #77 y #78, PR #83 y #85 |
+
+### Revisión humana y correcciones del equipo
+
+- En CU-03, Jesús pidió que el cálculo del cupo quedara en el dominio para que Cartelera y Reserva compartieran la regla. Se incorporó a la descomposición y se registró la dependencia entre ambas tareas (PR #81 y #87, issues #88 y #33).
+- En CU-08, Jesús observó que el vencimiento periódico podía coincidir con una confirmación de pago. El plan se ajustó para que la actualización compruebe que la reserva siga vigente y que haya alcanzado su vencimiento en la misma escritura (PR #84 y #102).
+- En CU-05, el equipo confirmó que `PagarReserva` delega el resultado inmediato a `ProcesarResultadoPago`, conforme al ADR-006. El plan quedó en revisión con la pregunta sobre el alcance de la iteración cuando la reserva vence durante el cobro (PR #105).
+- Antes de publicar la web de Cartelera, Carlos pidió agrupar el listado, el detalle y la conexión web en un solo PR. Se conservaron los tres commits individuales (PR #124).
