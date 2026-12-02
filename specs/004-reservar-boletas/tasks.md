@@ -80,7 +80,7 @@
       Escenarios: 1, 9–11
       Depende de: T-14, T-15
 
-- [ ] T-17 Definir el puerto ConsultaSia
+- [x] T-17 Definir el puerto ConsultaSia
       Archivos: `src/hexagono/puertos/salida/consulta_sia.py`
       Escenarios: 1–5, 15
       Depende de: T-07, T-09
