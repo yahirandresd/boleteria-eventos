@@ -22,6 +22,27 @@ El reparto de las 59 h estimadas, verificado en GitHub el 1 de diciembre, combin
 
 Queda **1 h de margen total** antes de contar el tiempo de revisión, gestión y preparación de la demostración. El equipo debe confirmar la disponibilidad restante y ajustar el alcance si esas actividades superan el margen.
 
+### Ajuste tras la descomposición (2 de diciembre)
+
+Al escribir los `tasks.md`, las estimaciones de cuatro casos subieron y la iteración pasó de 59 h a **64,5 h**, 4,5 h por encima de la capacidad de 60 h. Las cifras salen de los sub-issues en GitHub y, para CU-05, de `specs/005-pagar-reserva/tasks.md`, verificados el 2 de diciembre.
+
+| Caso | Acta | Con las tareas | Diferencia | Motivo |
+|---|---:|---:|---:|---|
+| CU-01 | 5 h | 5,25 h | +0,25 h | Descomposición en 15 tareas |
+| CU-02 | 3 h | 3,75 h | +0,75 h | Descomposición en 13 tareas |
+| CU-04 | 22 h | 22,25 h | +0,25 h | T-37, plantilla del reloj de demostración ([#161](https://github.com/yahirandresd/boleteria-eventos/issues/161)) |
+| CU-05 | 16 h | 20,25 h | +4,25 h | T-26 y T-27, adelantadas de CU-06 (2,5 h), y T-28 a T-32, para la reserva pagada y la unidad de trabajo (1,75 h), en el [PR #156](https://github.com/yahirandresd/boleteria-eventos/pull/156) |
+| **Total** | **59 h** | **64,5 h** | **+5,5 h** | CU-03 (5 h) y CU-08 (8 h) no cambian |
+
+| Integrante | CU-01, CU-02, CU-03 y CU-08 | CU-04 | CU-05 | Carga estimada | Margen |
+|---|---:|---:|---:|---:|---:|
+| Carlos (`SotoCarlos12`) | 13 h | 3 h | 3,75 h | 19,75 h | 0,25 h |
+| Jesús (`jesucr1st0`) | 0 h | 12,25 h | 10,75 h | 23 h | −3 h |
+| Yahir (`yahirandresd`) | 9 h | 7 h | 5,75 h | 21,75 h | −1,75 h |
+| **Total** | **22 h** | **22,25 h** | **20,25 h** | **64,5 h** | **−4,5 h** |
+
+**Decisión:** se acepta el exceso y no se pasa alcance a la iteración 2. Jesús y Yahir trabajan por encima de las 20 h supuestas. En la revisión del 4 de diciembre, lo real se compara con estas 64,5 h, y la diferencia con las 59 h planeadas se presenta como desviación de la planeación.
+
 La estimación de un caso de uso puede superar 4 horas. Cada tarea se registró como sub-issue de **≤ 4 h**, con estimación, responsable e iteración.
 
 ## 2. Backlog prioritario completo
@@ -56,6 +77,8 @@ Fuente: `docs/drivers.md`, secciones 1 y 5. El ID, el caso de uso y la prioridad
 | CU-05 | 16 h | `jesucr1st0` | Escenarios 1–13 de `specs/005-pagar-reserva/spec.md` |
 | CU-08 | 8 h | `SotoCarlos12` | Escenarios de `specs/008-vencer-reservas/spec.md` |
 | **Total** | **59 h** | | Dentro de la capacidad de 60 h |
+
+Tras la descomposición, la selección suma 64,5 h, por encima de la capacidad; véase el ajuste de la sección 1.
 
 Quedan para la iteración 2: CU-06, CU-07, CU-09, CU-10, CU-11 y CU-12, con 47 h estimadas.
 
@@ -104,9 +127,10 @@ La columna **Real** se completa en la revisión del 4 de diciembre con base en l
 6. Las normas y las firmas de los tres integrantes se integraron en el [PR #80](https://github.com/yahirandresd/boleteria-eventos/pull/80).
 7. **Pendiente:** completar los `spec.md` de CU-06, CU-07 y CU-09 a CU-12 antes de implementarlos. Estado de los demás documentos de la iteración 1, verificado en GitHub el 2 de diciembre:
    - CU-01 y CU-03: plan y tareas integrados. CU-01 en los [PR #82](https://github.com/yahirandresd/boleteria-eventos/pull/82) y [#103](https://github.com/yahirandresd/boleteria-eventos/pull/103); CU-03 en los [PR #81](https://github.com/yahirandresd/boleteria-eventos/pull/81) y [#87](https://github.com/yahirandresd/boleteria-eventos/pull/87).
-   - CU-02: plan integrado en el [PR #108](https://github.com/yahirandresd/boleteria-eventos/pull/108). **Pendiente:** completar sus tareas, en revisión en el [PR #160](https://github.com/yahirandresd/boleteria-eventos/pull/160).
+   - CU-02: plan y tareas integrados en los [PR #108](https://github.com/yahirandresd/boleteria-eventos/pull/108) y [#160](https://github.com/yahirandresd/boleteria-eventos/pull/160).
    - CU-05: plan aprobado e integrado en el [PR #105](https://github.com/yahirandresd/boleteria-eventos/pull/105). **Pendiente:** revisar la descomposición del [PR #156](https://github.com/yahirandresd/boleteria-eventos/pull/156).
 8. CU-08 ya tiene `spec.md`, `plan.md` y `tasks.md` en `main` ([PR #84](https://github.com/yahirandresd/boleteria-eventos/pull/84), [#102](https://github.com/yahirandresd/boleteria-eventos/pull/102) y [#109](https://github.com/yahirandresd/boleteria-eventos/pull/109)) y sus 7 sub-issues, de [#112](https://github.com/yahirandresd/boleteria-eventos/issues/112) a [#117](https://github.com/yahirandresd/boleteria-eventos/issues/117) y [#119](https://github.com/yahirandresd/boleteria-eventos/issues/119), verificado en GitHub el 2 de diciembre.
+9. La descomposición subió la iteración a 64,5 h frente a 60 h de capacidad. Se acepta el exceso sin pasar alcance a la iteración 2 (véase el ajuste de la sección 1).
 
 ## Firma
 
