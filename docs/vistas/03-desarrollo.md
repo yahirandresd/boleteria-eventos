@@ -1,6 +1,6 @@
 # Vista de desarrollo: hexágono, puertos y adaptadores
 
-> **Estado: borrador para revisión del equipo.** Muestra el estilo propuesto en [ADR-001](../adr/ADR-001-estilo-arquitectonico.md). Diagrama: [03-desarrollo.puml](../diagramas/03-desarrollo.puml). Para programadores.
+> **Estado: borrador para revisión del equipo.** Muestra el estilo propuesto en [ADR-001](../adr/ADR-001-estilo-arquitectonico.md). Para programadores.
 
 ## 1. Presentación principal
 
@@ -31,7 +31,9 @@ src/
 └── main.py                       ← composición
 ```
 
-Diagrama: [diagramas/03-desarrollo.puml](../diagramas/03-desarrollo.puml)
+![Diagrama de componentes y dependencias](../diagramas/03-desarrollo.svg)
+
+[Fuente PlantUML](../diagramas/03-desarrollo.puml)
 
 ### Regla de dependencia
 
@@ -88,7 +90,7 @@ Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos sim
 | Web del organizador | Pantallas de administración, con sesión | ADR-002, ADR-003, ADR-009 |
 | Web del comprador | Cartelera, reserva, pago y estado | ADR-002, ADR-003 |
 | Web de confirmaciones | Recibe resultados de la pasarela | ADR-006 |
-| Web de demostración | Adelanta el reloj controlable, que recibe ya creado desde `main.py` | ADR-008 |
+| Web de demostración | Se habilita con `RelojControlable`. `main.py` inyecta la misma instancia que usan los casos de uso | ADR-008 |
 | Tarea periódica | Vence reservas y reintenta envíos y reembolsos | ADR-008, ADR-010 |
 | `configuracion/` | Lee el entorno, carga y valida adaptadores | ADR-007 |
 | `datos/` | Esquema SQL y script de datos de demostración | ADR-011 |
@@ -100,7 +102,7 @@ Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos sim
 - EAC-01, EAC-02 y RT-04: pasarela y mensajería son adaptadores elegidos por configuración.
 - EAC-03 y ADR-005: el bloqueo está en la persistencia y lo dirige `UnidadDeTrabajo`.
 - RT-03, EAC-05 y ADR-008: la hora solo llega por `Reloj`.
-- RT-05: las dos partes web usan los mismos puertos de entrada.
+- RT-05: las dos partes web invocan los puertos de entrada de sus casos de uso en el mismo núcleo.
 
 ## 4. Comportamiento
 
