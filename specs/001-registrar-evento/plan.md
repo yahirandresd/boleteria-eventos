@@ -11,11 +11,19 @@ El plan toma como base la [especificación de CU-01](spec.md) integrada en `main
 | ADR-004, ADR-005 | El evento y sus localidades se guardan en PostgreSQL con SQLAlchemy Core, dentro de una `UnidadDeTrabajo`: se guardan juntos o no se guarda nada. Registrar no compite por cupo, así que no bloquea la fila del evento (ADR-005 solo bloquea al reservar, aplicar un pago, publicar y cancelar). El nombre de la localidad no se repite dentro de un evento (S-13) y el esquema lo expresa como restricción única, como pide ADR-004 para las reglas de unicidad. Precios en pesos enteros. |
 | ADR-007 | `GeneradorCodigos` entrega el identificador del evento. `Reloj` y `GeneradorCodigos` se cargan por configuración con los mismos adaptadores que CU-04. |
 | ADR-008 | `Reloj.ahora()` da la fecha y hora actuales, en hora de Colombia, para rechazar un inicio que no sea posterior (S-14). El núcleo no lee la hora del sistema. |
-| ADR-009 | La pantalla pertenece a la administración, que según el ADR va con sesión. La sesión se especifica en CU-12; ver «Decisiones pendientes». |
+| ADR-009 | La pantalla pertenece a la administración, que según el ADR va con sesión. La sesión llega con CU-12, en la iteración 2; mientras tanto se aplica el acuerdo de abajo. |
 | ADR-010 | Los rechazos son errores del núcleo; el adaptador web los convierte en el mensaje que ve el organizador. |
 | ADR-011 | El esquema SQL versionado guarda eventos y localidades. Si CU-01 cambia `esquema.sql` después de T-21, la base se recrea (DT-06). |
 
 ADR-006 no aplica: CU-01 no usa pasarelas.
+
+### Acuerdo para la iteración 1: acceso a la pantalla de registro
+
+En la iteración 1, la pantalla de registro funciona sin sesión, porque CU-12 está planeado para la iteración 2. Es deuda técnica y queda registrada como DT-08 en [arquitectura.md](../../docs/arquitectura.md#9-riesgos-y-deuda-técnica):
+
+- **Riesgo:** quien llegue a la pantalla puede registrar eventos. El daño es limitado: un evento en borrador no aparece en la cartelera ni se puede reservar.
+- **Cómo se paga:** en la iteración 2, CU-12 pone la sesión en la web del organizador. El núcleo de CU-01 no cambia, porque el control de acceso vive en el adaptador web (ADR-009).
+- **Quién la acepta:** la propone el líder de equipo y queda aceptada cuando el gerente de desarrollo apruebe este plan.
 
 ## Componentes
 
@@ -51,12 +59,16 @@ CU-01 no vuelve a crear ninguna de estas piezas. La columna «Cambio de CU-01» 
 
 Para componer la aplicación, CU-01 también toca dos piezas de CU-04 fuera de la lista anterior: usa sin cambios `src/configuracion/adaptadores.py` (T-34) y agrega en `src/main.py` (T-35) el servicio `ServicioRegistrarEvento` y la ruta de la web del organizador.
 
-### Dependencias
+### Dependencias por etapa
 
-- **Para escribir el código de CU-01:** T-01, T-02 y T-03 (dominio); T-14, T-16, T-18 y T-19 (puertos); T-21, T-22, T-24, T-27 y T-29 (adaptadores y esquema); T-34 y T-35 (composición).
-- **Dependencias indirectas:** T-16 depende de T-15, y T-24 de T-23. Por eso la unidad de trabajo de CU-01 no queda lista hasta que existan también el puerto y el repositorio PostgreSQL de reservas.
-- **Para validar los antecedentes:** la fecha actual de la spec es 2026-12-10 10:00, así que se necesitan `RelojControlable` (T-28) y la pantalla de demostración que lo adelanta (T-33).
-- **Para validar el escenario 1 completo:** «no aparece en la cartelera» se comprueba con CU-03 y «no se pueden reservar boletas» con CU-04.
+CU-01 no espera a que CU-04 esté conectado para empezar: cada etapa necesita solo las tareas de su fila.
+
+| Etapa de CU-01 | Qué se puede hacer | Tareas de CU-04 que necesita |
+|---|---|---|
+| 1. Núcleo | Cambios en `Localidad` y `Evento`, operación `agregar` en el puerto, DTO, error, puerto de entrada y servicio. Solo dominio y puertos, sin adaptadores. | T-01, T-02, T-03, T-14, T-16, T-18 y T-19. También T-15, porque T-16 depende de él. |
+| 2. Persistencia y adaptadores | Esquema, `agregar` en PostgreSQL y uso de la unidad de trabajo, el reloj y el generador reales. | T-21, T-22, T-24, T-27 y T-29. También T-23, porque T-24 depende de él. |
+| 3. Web y composición | Pantalla de registro y conexión en `main.py`. La plantilla y su ruta se pueden escribir desde la etapa 1; solo la conexión espera a T-34 y T-35. | T-34 y T-35. |
+| 4. Validación | Recorrer los escenarios en `validacion.md`. | T-28 y T-33, porque la spec supone que la fecha actual es 2026-12-10 10:00 y hay que adelantar el reloj controlable. Para el escenario 1 completo, también CU-03 («no aparece en la cartelera») y CU-04 («no se pueden reservar boletas»). |
 
 ### Cobertura de escenarios
 
@@ -99,5 +111,4 @@ No hay diagrama de secuencia para CU-01: los escenarios ESC-01 a ESC-06 de [driv
 
 ## Decisiones pendientes
 
-- **Acceso a la pantalla de registro en la iteración 1.** ADR-009 y la vista de desarrollo dicen que la web del organizador va con sesión, y la spec deja esa sesión a CU-12. CU-12 no está en la iteración 1 y no tiene spec. Hay que decidir si en la iteración 1 la pantalla de registro funciona sin sesión hasta que llegue CU-12, o si CU-12 entra antes. Lo decide el equipo; este plan no lo resuelve.
 - **Cambios en archivos de CU-04.** CU-01 agrega reglas a `Localidad` (T-02) y a `Evento` (T-03), la operación `agregar` a `RepositorioEventos` (T-14) y su implementación (T-22), columnas y una restricción a `esquema.sql` (T-21), y una ruta a `main.py` (T-35). Las tareas T-21 a T-30 son de quien escribe este plan; las demás no. Antes de pasar a `tasks.md` hay que acordar con quienes hacen T-02, T-03, T-14 y T-35 que esos cambios llegan en tareas de CU-01, después de las suyas, y no dentro de ellas.
