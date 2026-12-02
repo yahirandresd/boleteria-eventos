@@ -38,7 +38,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1–7
       Depende de: T-01, T-04, T-05, T-06, CU-04 T-03, CU-04 T-18
 
-- [ ] T-08 Leer los eventos de cartelera en PostgreSQL
+- [x] T-08 Leer los eventos de cartelera en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1–7
       Depende de: T-05, CU-04 T-22
