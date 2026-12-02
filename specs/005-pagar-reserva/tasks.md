@@ -60,7 +60,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-09 Definir el puerto de salida RepositorioPagos
+- [x] T-09 Definir el puerto de salida RepositorioPagos
       Archivos: `src/hexagono/puertos/salida/repositorio_pagos.py`
       Escenarios: 1–6, 9, 11
       Depende de: T-02

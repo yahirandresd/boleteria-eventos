@@ -1,0 +1,25 @@
+from abc import ABC, abstractmethod
+
+from hexagono.dominio.pago import Pago
+
+
+class RepositorioPagos(ABC):
+    @abstractmethod
+    def obtener_pendiente(self, identificador_reserva: str) -> Pago | None:
+        """Busca el intento pendiente de la reserva, si existe."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def obtener_por_referencia(self, referencia: str) -> Pago | None:
+        """Busca el pago asociado a la referencia, si existe."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def agregar(self, pago: Pago) -> None:
+        """Registra un intento de pago en la unidad de trabajo actual."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def actualizar(self, pago: Pago) -> None:
+        """Guarda el resultado de un pago existente en la unidad de trabajo actual."""
+        raise NotImplementedError
