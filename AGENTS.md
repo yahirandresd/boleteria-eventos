@@ -34,6 +34,16 @@
 - Sin pruebas automatizadas: se valida escenario por escenario en `validacion.md`.
 - Nombres de clases, atributos y métodos según el glosario (sección 10 de `docs/arquitectura.md`).
 
+## Estilos de las vistas
+
+- El estilo de las plantillas de `src/adaptadores/entrada/web/plantillas/` se trabaja con la skill `impeccable`,
+  guardada en `.claude/skills/impeccable/` (versión 4.8.2, licencia Apache 2.0).
+- La skill se aplica dentro de las decisiones del proyecto: HTML de Jinja2 con CSS propio (ADR-002, ADR-003).
+  No agrega frameworks, librerías de JavaScript, CSS de terceros ni pasos de compilación que no estén en un ADR.
+- La plantilla solo presenta el DTO de salida y el mensaje del error: la skill cambia la presentación, no las reglas.
+- El motor de la skill no se sube al repositorio: su lanzador lo descarga la primera vez y lo verifica
+  con `scripts/engine-checksums.txt`.
+
 ## Forma de trabajar
 
 - Una fase o una tarea por sesión.
