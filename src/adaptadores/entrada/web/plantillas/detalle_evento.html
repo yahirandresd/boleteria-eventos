@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalle del evento</title>
+</head>
+<body>
+    <main>
+        {% if resultado.evento is not none %}
+        {% set identificador, nombre, fecha, hora_inicio, lugar, venta_abierta = resultado.evento %}
+        <h1>{{ nombre }}</h1>
+        <p>{{ fecha }} a las {{ hora_inicio }} · {{ lugar }}</p>
+        {% if not venta_abierta %}
+        <p>Venta cerrada</p>
+        {% endif %}
+        <h2>Localidades</h2>
+        <ul>
+            {% for nombre_localidad, precio, cupo_disponible in resultado.localidades %}
+            <li>
+                <h3>{{ nombre_localidad }}</h3>
+                <p>Precio: {{ precio }} pesos</p>
+                <p>Cupo disponible: {{ cupo_disponible }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <h1>Evento no disponible</h1>
+        {% endif %}
+    </main>
+</body>
+</html>

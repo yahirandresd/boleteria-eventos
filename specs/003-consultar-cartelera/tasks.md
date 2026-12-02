@@ -52,7 +52,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1, 5, 7
       Depende de: T-03
 
-- [ ] T-11 Crear la plantilla del detalle y del evento no disponible
+- [x] T-11 Crear la plantilla del detalle y del evento no disponible
       Archivos: `src/adaptadores/entrada/web/plantillas/detalle_evento.html`
       Escenarios: 2, 3, 4, 6
       Depende de: T-03
