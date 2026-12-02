@@ -130,7 +130,7 @@
       Escenarios: 1–5
       Depende de: T-25
 
-- [ ] T-27 Obtener la hora de Colombia mediante el reloj de sistema
+- [x] T-27 Obtener la hora de Colombia mediante el reloj de sistema
       Archivos: `src/adaptadores/salida/reloj/reloj_sistema.py`
       Escenarios: 1, 12, 13
       Depende de: T-18
