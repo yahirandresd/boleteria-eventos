@@ -1,0 +1,37 @@
+﻿# Validación manual de CU-04 · Reservar boletas
+
+Pendiente de ejecución. T-30 debe aportar los datos de demostración y T-35 debe conectar la aplicación. Los resultados esperados corresponden a los 18 escenarios de [spec.md](spec.md).
+
+## Preparación
+
+- Iniciar la aplicación conectada a PostgreSQL de demostración con el SIA simulado y el reloj controlable. Usar únicamente datos ficticios.
+- Partir de los antecedentes de la especificación. Usar la hora de Colombia y restaurar los datos y el reloj entre escenarios y entre filas de ejemplos. Reiniciar el reloj de demostración cuando se necesite volver a una hora anterior.
+- En los rechazos, comprobar el mensaje y que no se haya creado una reserva. Verificar el cupo con los datos persistidos y la hora de corte del escenario.
+- En los escenarios simultáneos, preparar todas las solicitudes antes de enviarlas y comparar las respuestas con el estado final en PostgreSQL.
+
+## Escenarios
+
+| N.º | Acción | Resultado esperado |
+|---|---|---|
+| 1 | Como público general, reservar 4 boletas de General a las 10:00. | Reserva vigente, valor 160000, vencimiento a las 10:10 y cupo restante 96. |
+| 2 | Ejecutar por separado las seis filas de clasificación, cantidad y localidad de la spec. | Valores 20000, 100000, 56000, 136000, 60000 y 80000 respectivamente. El descuento se aplica a una boleta. |
+| 3 | Reservar una boleta de Palco de 33333 pesos como egresado y como estudiante, por separado. | Valores 23333 y 16667 respectivamente. |
+| 4 | Con una reserva estudiantil vigente que ya usó el descuento, reservar otra boleta de General. | Nueva reserva vigente por 40000. |
+| 5 | Con una única reserva estudiantil con descuento ya vencida, reservar una boleta de General. | Nueva reserva vigente por 20000. |
+| 6 | Intentar reservar 0, -1 y 5 boletas de General. | Los tres intentos se rechazan con el rango permitido de 1 a 4. Cupo restante 100. |
+| 7 | Ejecutar las cuatro filas de boletas pagadas, vigentes y solicitadas de la spec. | Se acepta únicamente 2 pagadas + 1 vigente + 1 solicitada. |
+| 8 | Con una única reserva vencida de 4 boletas, solicitar 4 de General. | Se crea la nueva reserva vigente por 4 boletas. |
+| 9 | Enviar a la vez solicitudes de 3 boletas de General y 3 de Preferencial con el mismo documento. | Una reserva creada y un rechazo por superar el máximo de 4 en el evento. |
+| 10 | Dejar un cupo libre en Preferencial y solicitar 2 boletas. | Rechazo por falta de cupo. Sigue quedando un cupo. |
+| 11 | Dejar cinco cupos en Preferencial y enviar a la vez 20 solicitudes de una boleta con documentos diferentes. | Cinco reservas creadas, quince rechazos por falta de cupo y cero boletas por encima del aforo. |
+| 12 | Reservar 2 boletas de General a las 10:00 y adelantar el reloj hasta las 10:10. Medir la demostración. | Se recuperan los dos cupos en el instante límite. Menos de un minuto de demostración y cero archivos de código modificados. |
+| 13 | Solicitar 1 boleta de General a las 18:59:59 y a las 19:00:00 del día de inicio, con datos independientes. | La primera se crea y la segunda se rechaza. |
+| 14 | Solicitar 1 boleta de General usando un evento en borrador y luego uno cancelado. | Ambos intentos se rechazan e indican que el evento no está disponible. |
+| 15 | Configurar el SIA simulado para que no responda en cinco segundos y solicitar 1 boleta. | Mensaje para reintentar, ninguna reserva creada y cupo de General en 100. |
+| 16 | Omitir por separado documento, correo y celular al solicitar 1 boleta. | Cada intento se rechaza y el mensaje identifica el dato faltante. |
+| 17 | Con 4 boletas vigentes para un documento, pedir 1 más cambiando el correo. | Rechazo por superar 4 boletas del mismo documento en el evento. |
+| 18 | Reservar dos veces con el mismo documento y cambiar el correo y el celular en la segunda solicitud. | Se crea la segunda reserva y se conservan los datos de contacto de cada solicitud. |
+
+## Registro de ejecución
+
+Registrar la fecha, el commit y la configuración utilizados. Por cada escenario o fila de ejemplos, anotar el resultado observado, si cumplió y la evidencia correspondiente. Para los escenarios 9 y 11, conservar el recuento de respuestas y reservas persistidas. Para el escenario 12, registrar la duración y el cupo antes y después.
