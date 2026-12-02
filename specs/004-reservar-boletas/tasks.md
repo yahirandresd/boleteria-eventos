@@ -25,7 +25,7 @@
       Escenarios: 1, 5, 7, 8, 12
       Depende de: ninguna
 
-- [ ] T-06 Registrar los datos de la reserva y calcular su vigencia
+- [x] T-06 Registrar los datos de la reserva y calcular su vigencia
       Archivos: `src/hexagono/dominio/reserva.py`
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-02, T-03, T-04, T-05
