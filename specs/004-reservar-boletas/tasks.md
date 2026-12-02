@@ -75,7 +75,7 @@
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-06
 
-- [ ] T-16 Definir el puerto UnidadDeTrabajo
+- [x] T-16 Definir el puerto UnidadDeTrabajo
       Archivos: `src/hexagono/puertos/salida/unidad_de_trabajo.py`
       Escenarios: 1, 9–11
       Depende de: T-14, T-15
