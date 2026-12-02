@@ -22,7 +22,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1–7
       Depende de: T-02, T-03
 
-- [ ] T-05 Agregar las lecturas de listado y detalle al puerto de eventos
+- [x] T-05 Agregar las lecturas de listado y detalle al puerto de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1–7
       Depende de: CU-04 T-14
