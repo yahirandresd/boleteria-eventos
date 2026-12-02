@@ -85,7 +85,7 @@
       Escenarios: 1–5, 15
       Depende de: T-07, T-09
 
-- [ ] T-18 Definir el puerto Reloj
+- [x] T-18 Definir el puerto Reloj
       Archivos: `src/hexagono/puertos/salida/reloj.py`
       Escenarios: 1, 5, 8, 12, 13
       Depende de: ninguna
