@@ -47,3 +47,8 @@ class Reserva:
 
     def esta_vigente(self, ahora: datetime) -> bool:
         return self.estado == EstadoReserva.VIGENTE and ahora < self.vencimiento
+
+    def marcar_pagada(self, ahora: datetime) -> None:
+        if not self.esta_vigente(ahora) or ahora >= self.evento.inicio:
+            raise ValueError("La reserva ya no se puede marcar como pagada.")
+        self.estado = EstadoReserva.PAGADA

@@ -20,7 +20,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-28 Agregar la transición a pagada a la reserva
+- [x] T-28 Agregar la transición a pagada a la reserva
       Archivos: `src/hexagono/dominio/reserva.py`
       Escenarios: 1, 2
       Depende de: CU-04 T-06
