@@ -5,11 +5,22 @@
 - **Fecha de la planeación:** 2026-11-30
 - **Iteración:** 1 (2026-11-28 al 2026-12-04)
 - **Participantes propuestos:** Yahir Andres Rangel Dueñas, Jesus David Milian Saza, Carlos David Soto Betancourt
-- **Canal de seguimiento diario:** pendiente de acordar en `docs/equipo/normas.md`
+- **Canal de seguimiento diario:** issue de seguimiento de la iteración, antes de las 8:00 p. m., según `docs/equipo/normas.md`.
 
 ## 1. Capacidad
 
 Para esta propuesta se usa una capacidad conservadora de **3 integrantes × 20 h = 60 h** para la iteración. Si el docente confirma otro reparto o disponibilidad, se ajusta esta acta antes de la revisión del 4 de diciembre.
+
+El reparto de las 59 h estimadas, verificado en GitHub el 1 de diciembre, combina las estimaciones de CU-01, CU-02, CU-03 y CU-08 con las de los sub-issues de CU-04 y CU-05.
+
+| Integrante | Casos a cargo sin sub-issues | Sub-issues de CU-04 | Sub-issues de CU-05 | Carga estimada | Margen |
+|---|---:|---:|---:|---:|---:|
+| Carlos (`SotoCarlos12`) | 13 h | 3 h | 3,75 h | 19,75 h | 0,25 h |
+| Jesús (`jesucr1st0`) | 0 h | 12 h | 7,50 h | 19,50 h | 0,50 h |
+| Yahir (`yahirandresd`) | 8 h | 7 h | 4,75 h | 19,75 h | 0,25 h |
+| **Total** | **21 h** | **22 h** | **16 h** | **59 h** | **1 h** |
+
+Queda **1 h de margen total** antes de contar el tiempo de revisión, gestión y preparación de la demostración. El equipo debe confirmar la disponibilidad restante y ajustar el alcance si esas actividades superan el margen.
 
 La estimación de un caso de uso puede superar 4 horas. Cada tarea se registró como sub-issue de **≤ 4 h**, con estimación, responsable e iteración.
 
@@ -36,7 +47,7 @@ Fuente: `docs/drivers.md`, secciones 1 y 5. El ID, el caso de uso y la prioridad
 
 ## 3. Selección de la iteración 1
 
-| ID | Estimación | Responsable | Criterios de aceptación |
+| ID | Estimación | Responsable del caso | Criterios de aceptación |
 |---|---:|---|---|
 | CU-01 | 5 h | `yahirandresd` | Escenarios de `specs/001-registrar-evento/spec.md` |
 | CU-02 | 3 h | `yahirandresd` | Escenarios de `specs/002-publicar-evento/spec.md` |
@@ -57,6 +68,11 @@ Quedan para la iteración 2: CU-06, CU-07, CU-09, CU-10, CU-11 y CU-12, con 47 h
 | **Total** | | **61** | **38 h** |
 
 Cada sub-issue tiene estimación individual ≤ 4 h, responsable e iteración. La tarjeta del caso de uso correspondiente es su issue padre. Los 25 sub-issues de CU-05 quedan sujetos a la aprobación previa de `specs/005-pagar-reserva/plan.md` por parte del gerente de desarrollo; los sub-issues de CU-01, CU-02, CU-03 y CU-08 se crean al aprobar sus respectivos planes y descomposiciones.
+
+Jesús coordina [CU-04 (#5)](https://github.com/yahirandresd/boleteria-eventos/issues/5) y [CU-05 (#6)](https://github.com/yahirandresd/boleteria-eventos/issues/6). En GitHub se reasignaron 23 sub-issues para distribuir la ejecución:
+
+- Carlos asumió 5 h en #44, #45, #47, #48, #68, #69 y #71. También conserva #73 y #74, que suman 1,75 h de verificación de CU-05.
+- Yahir asumió 11,75 h en #34 a #43 y #61 a #66.
 
 ## 5. Etiquetas e hitos creados
 
@@ -85,7 +101,7 @@ La columna **Real** se completa en la revisión del 4 de diciembre con base en l
 3. La revisión de PR usa la lista de `docs/equipo/normas.md`, incluida la regla de dependencia del núcleo.
 4. Las acciones de la retrospectiva se crean como issues con etiqueta `mejora` y se verifican en la iteración 2.
 5. **Pendiente:** crear el tablero GitHub Projects. El token disponible no tiene el permiso `project`, por lo que no se pudo crear desde la automatización; los 73 issues del catálogo y de tareas ya están creados y etiquetados, más el issue de proceso [#75](https://github.com/yahirandresd/boleteria-eventos/issues/75), para agregarlos al tablero.
-6. **Pendiente:** completar los campos `<pendiente>` de `docs/equipo/normas.md` y las firmas de acuerdo.
+6. Las normas y las firmas de los tres integrantes se integraron en el [PR #80](https://github.com/yahirandresd/boleteria-eventos/pull/80).
 7. **Pendiente:** aprobar `specs/005-pagar-reserva/plan.md` antes de cerrar `tasks.md` de CU-05, completar `plan.md`/`tasks.md` de CU-01 a CU-03, escribir `spec.md`/`plan.md`/`tasks.md` de CU-08 y completar los `spec.md` de CU-06, CU-07 y CU-09 a CU-12 antes de implementarlos.
 
 ## Firma
