@@ -12,7 +12,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1–7
       Depende de: ninguna
 
-- [ ] T-03 Definir el DTO de resultado de cartelera
+- [x] T-03 Definir el DTO de resultado de cartelera
       Archivos: `src/hexagono/puertos/entrada/resultado_cartelera.py`
       Escenarios: 1–7
       Depende de: ninguna
