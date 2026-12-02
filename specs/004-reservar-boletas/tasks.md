@@ -125,7 +125,7 @@
       Escenarios: 1–5, 15
       Depende de: T-17
 
-- [ ] T-26 Cargar las clasificaciones ficticias del SIA
+- [x] T-26 Cargar las clasificaciones ficticias del SIA
       Archivos: `src/adaptadores/salida/sia/datos_sia.json`
       Escenarios: 1–5
       Depende de: T-25
