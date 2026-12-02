@@ -150,7 +150,7 @@
       Escenarios: 1–18
       Depende de: T-21, T-26
 
-- [ ] T-31 Crear la plantilla del formulario y del resultado de reserva
+- [x] T-31 Crear la plantilla del formulario y del resultado de reserva
       Archivos: `src/adaptadores/entrada/web/plantillas/reserva.html`
       Escenarios: 1, 6, 10, 13–16, 18
       Depende de: ninguna
