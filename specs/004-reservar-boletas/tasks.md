@@ -1,6 +1,6 @@
 # Tareas: 004 Reservar boletas
 
-- [ ] T-01 Representar el estado del evento
+- [x] T-01 Representar el estado del evento
       Archivos: `src/hexagono/dominio/estado_evento.py`
       Escenarios: 13, 14
       Depende de: ninguna
