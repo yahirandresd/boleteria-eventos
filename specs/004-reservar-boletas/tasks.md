@@ -115,7 +115,7 @@
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-15, T-21
 
-- [ ] T-24 Confirmar o revertir la transacción de los repositorios
+- [x] T-24 Confirmar o revertir la transacción de los repositorios
       Archivos: `src/adaptadores/salida/persistencia/unidad_de_trabajo_postgresql.py`
       Escenarios: 1, 9–11
       Depende de: T-16, T-22, T-23
