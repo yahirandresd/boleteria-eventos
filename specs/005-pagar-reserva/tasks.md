@@ -52,7 +52,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-08 Definir el puerto de salida PasarelaPago
+- [x] T-08 Definir el puerto de salida PasarelaPago
       Archivos: `src/hexagono/puertos/salida/pasarela_pago.py`
       Escenarios: 1–3, 5, 11–13
       Depende de: T-01, T-02
