@@ -55,7 +55,7 @@
       Escenarios: 1, 6, 16–18
       Depende de: ninguna
 
-- [ ] T-12 Definir el DTO de resultado
+- [x] T-12 Definir el DTO de resultado
       Archivos: `src/hexagono/puertos/entrada/resultado_reserva.py`
       Escenarios: 1–5, 18
       Depende de: ninguna
