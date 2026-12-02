@@ -42,26 +42,22 @@ Los diagramas de secuencia ESC-02 siguen pendientes (iteración 1). Este flujo s
 4. Generar la referencia por `GeneradorCodigos`, guardar el pago como pendiente y confirmar la unidad de trabajo antes de llamar a la pasarela. El índice único parcial impide dos intentos pendientes simultáneos.
 5. Llamar a `PasarelaPago.cobrar` fuera de la transacción con el monto en pesos enteros. Si la pasarela no responde en 10 segundos o devuelve pendiente, conservar el pago pendiente y mostrar el mensaje de espera.
 6. Para un resultado inmediato aprobado o rechazado, `PagarReserva` invoca `ProcesarResultadoPago`. Dentro de la unidad de trabajo que bloquea el evento, el servicio comprueba por referencia si el resultado ya se aplicó. Si ya se aplicó, la repetición queda sin efecto. El rechazo marca el pago como rechazado y conserva el vencimiento original de la reserva.
-7. Para una aprobación, volver a comprobar con `Reloj` la vigencia y la hora de inicio dentro de esa unidad de trabajo. Si el evento ya inició, corresponde reembolsar y notificar al comprador. Si el evento aún no inició y la reserva sigue vigente, el pago queda aprobado y la reserva queda pagada. Si ya se alcanzó el vencimiento, la aprobación se trata como tardía aunque haya llegado dentro de los 10 segundos de espera. Se aplican las reglas de CU-06, incluida la comprobación del cupo bajo el bloqueo del evento. Si falta cupo, se reembolsa y se notifica al comprador. La asignación de esta rama a una iteración queda pendiente de acuerdo.
-8. Mostrar el resultado del procesamiento al comprador. La web de confirmaciones posteriores se mantiene en CU-06, iteración 2.
+7. Para una aprobación, comprobar de nuevo con `Reloj` la vigencia de la reserva y la hora de inicio dentro de esa unidad de trabajo. Si la reserva sigue vigente y el evento aún no inició, registrar el pago como aprobado y la reserva como pagada. Si ya se alcanzó el vencimiento o la hora de inicio, en la iteración 1 el pago permanece pendiente y la reserva conserva su estado. Esto también aplica si la pasarela respondió dentro de los 10 segundos de espera. CU-06 resolverá ese resultado en la iteración 2 según el cupo y la hora de inicio, con reembolso y aviso cuando corresponda. Véase [DT-01](../../docs/arquitectura.md#9-riesgos-y-deuda-técnica).
+8. Mostrar al comprador el estado resultante del pago. Si permanece pendiente, indicar que debe esperar. La web de confirmaciones posteriores se mantiene en CU-06, iteración 2.
 
 ## Datos
 
 - `Pago`: identificador, reserva, referencia, monto, estado, creación y respuesta de la pasarela.
 - `EstadoPago`: pendiente, aprobado, rechazado, reembolso pendiente o reembolsado. El último par se usa en CU-06 y CU-09.
-- `Reserva`: se reutiliza la entidad de CU-04. Una aprobación cambia su estado a pagada al aplicar el resultado.
+- `Reserva`: se reutiliza la entidad de CU-04. En la iteración 1, cambia a pagada al aplicar una aprobación mientras la reserva sigue vigente y el evento aún no ha iniciado.
 - `Evento`: se reutiliza para comprobar el cierre de venta.
 - Montos en pesos enteros, sin decimales, de acuerdo con `AGENTS.md`.
 
 ## Fuera de alcance
 
-- Recibir confirmaciones por web (CU-06, iteración 2). El alcance de la iteración 1 para un resultado recibido durante el cobro que cruza el vencimiento se indica en «Decisiones pendientes».
+- Recibir confirmaciones por web y resolver aprobaciones que llegan al vencer la reserva o al iniciar el evento, incluidos el reembolso y el aviso cuando corresponda (CU-06, iteración 2).
 - Emitir boletas, generar QR o entregarlas por mensajería (CU-07).
 - Marcar reservas vencidas de forma periódica (CU-08).
 - Cancelar eventos o reembolsar por cancelación (CU-09).
 - Consultar el estado de la reserva después del pago (CU-11).
 - Integrar un proveedor real. El escenario 13 se demuestra agregando y seleccionando otro adaptador del puerto de pago, con cero archivos del núcleo modificados.
-
-## Decisiones pendientes
-
-- **Alcance de la iteración 1 para un resultado que cruza el vencimiento o el inicio del evento.** Por ejemplo, si el cobro empieza a las 10:09:59, la reserva vence a las 10:10:00 y la pasarela aprueba a las 10:10:01, se aplica la regla de confirmación tardía del paso 7. Se propone adelantar a la iteración 1 esa rama de `ProcesarResultadoPago`, junto con el reembolso y el aviso cuando correspondan, y mantener la web de confirmaciones en la iteración 2. El equipo debe confirmar ese ajuste de alcance y capacidad o replanificar la entrega de CU-05 antes de aprobar el plan.

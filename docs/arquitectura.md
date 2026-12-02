@@ -110,7 +110,7 @@ Los riesgos R-01 a R-06 están en [vision.md](vision.md#6-supuestos-y-riesgos-in
 
 | ID | Deuda | Origen | Impacto | Respuesta |
 |----|-------|--------|---------|-----------|
-| DT-01 | Si el proceso cae entre cobrar y guardar el resultado, el pago queda pendiente | ADR-006 | La reserva puede vencer | Se resuelve con la confirmación tardía; sin conciliación automática |
+| DT-01 | El pago queda pendiente si el proceso cae entre el cobro y el registro del resultado. En la iteración 1 también queda pendiente si la aprobación llega cuando la reserva ya venció o el evento ya inició. En ese caso la reserva conserva su estado. | ADR-006 y acuerdo de iteración en PR #105 | Puede quedar un cobro aprobado en la pasarela mientras el sistema muestra el pago como pendiente. | CU-06 resolverá las confirmaciones tardías en la iteración 2, comprobando cupo e inicio y aplicando el reembolso y el aviso cuando corresponda. La conciliación automática queda fuera del alcance. |
 | DT-02 | Las confirmaciones simuladas no están firmadas | ADR-006 | Alguien podría enviar una falsa | Se acepta con simuladas; obligatorio con una pasarela real |
 | DT-03 | No hay recuperación de contraseña del organizador | ADR-009 | Se restablece con el script | Se acepta en esta etapa |
 | DT-04 | El comprador no demuestra ser titular del documento | Enunciado, ADR-009 | Uso indebido de un descuento | La impone el enunciado |
