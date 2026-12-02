@@ -68,7 +68,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-29 Agregar al puerto la actualización del estado de una reserva existente
+- [x] T-29 Agregar al puerto la actualización del estado de una reserva existente
       Archivos: `src/hexagono/puertos/salida/repositorio_reservas.py`
       Escenarios: 1, 2
       Depende de: T-28, CU-04 T-15

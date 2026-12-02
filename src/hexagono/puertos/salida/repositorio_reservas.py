@@ -13,3 +13,8 @@ class RepositorioReservas(ABC):
     def agregar(self, reserva: Reserva) -> None:
         """Registra una nueva reserva en la unidad de trabajo actual."""
         raise NotImplementedError
+
+    @abstractmethod
+    def actualizar_estado(self, reserva: Reserva) -> None:
+        """Guarda el estado de una reserva existente en la transaccion actual."""
+        raise NotImplementedError
