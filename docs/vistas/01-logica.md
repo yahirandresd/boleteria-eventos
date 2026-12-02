@@ -1,12 +1,14 @@
 # Vista lógica: modelo de dominio
 
-> **Estado: borrador para revisión del equipo.** Las abstracciones clave del sistema de boletería. Diagrama: [01-logica.puml](../diagramas/01-logica.puml). Para usuarios finales y analistas. Notación: UML.
+> **Estado: borrador para revisión del equipo.** Las abstracciones clave del sistema de boletería. Para usuarios finales y analistas. Notación: UML.
 
 ## 1. Presentación principal
 
 Muestra los conceptos del negocio y cómo se relacionan, sin métodos ni elementos técnicos. Estas abstracciones viven en `src/hexagono/dominio/` (ADR-001).
 
-Diagrama: [diagramas/01-logica.puml](../diagramas/01-logica.puml)
+![Diagrama del modelo de dominio](../diagramas/01-logica.svg)
+
+[Fuente PlantUML](../diagramas/01-logica.puml)
 
 ## 2. Catálogo de elementos
 
