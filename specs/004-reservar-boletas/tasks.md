@@ -20,7 +20,7 @@
       Escenarios: 16–18
       Depende de: ninguna
 
-- [ ] T-05 Representar el estado de la reserva
+- [x] T-05 Representar el estado de la reserva
       Archivos: `src/hexagono/dominio/estado_reserva.py`
       Escenarios: 1, 5, 7, 8, 12
       Depende de: ninguna
