@@ -84,7 +84,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-10 Definir el puerto de entrada PagarReserva
+- [x] T-10 Definir el puerto de entrada PagarReserva
       Archivos: `src/hexagono/puertos/entrada/pagar_reserva.py`
       Escenarios: 1–13
       Depende de: T-03, T-04
