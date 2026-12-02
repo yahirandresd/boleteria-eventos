@@ -29,9 +29,15 @@ class UnidadDeTrabajoPostgresql(UnidadDeTrabajo):
         # esperar el bloqueo del evento, cada consulta ve las reservas que confirmó la
         # transacción anterior, y así el cupo y el límite se cuentan con datos al día.
         self._conexion = self._motor.connect()
-        self._transaccion = self._conexion.begin()
-        self.eventos = RepositorioEventosPostgresql(self._conexion)
-        self.reservas = RepositorioReservasPostgresql(self._conexion)
+        try:
+            self._transaccion = self._conexion.begin()
+            self.eventos = RepositorioEventosPostgresql(self._conexion)
+            self.reservas = RepositorioReservasPostgresql(self._conexion)
+        except BaseException:
+            # Si la preparación falla, Python no llama a __exit__: se devuelve aquí la
+            # conexión al pool y la excepción original sigue su camino.
+            self._liberar()
+            raise
         return self
 
     def __exit__(
@@ -46,12 +52,17 @@ class UnidadDeTrabajoPostgresql(UnidadDeTrabajo):
             if self._transaccion is not None and self._transaccion.is_active:
                 self._transaccion.rollback()
         finally:
-            if self._conexion is not None:
-                self._conexion.close()
-            self._conexion = None
-            self._transaccion = None
+            self._liberar()
 
     def confirmar(self) -> None:
         if self._transaccion is None:
             raise RuntimeError("La unidad de trabajo no está abierta.")
         self._transaccion.commit()
+
+    def _liberar(self) -> None:
+        # Cerrar la conexión revierte lo que no se haya confirmado y la devuelve al pool.
+        conexion = self._conexion
+        self._conexion = None
+        self._transaccion = None
+        if conexion is not None:
+            conexion.close()
