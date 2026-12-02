@@ -50,7 +50,7 @@
       Escenarios: 6, 7, 9, 10, 13, 14, 16, 17
       Depende de: ninguna
 
-- [ ] T-11 Definir el DTO de solicitud
+- [x] T-11 Definir el DTO de solicitud
       Archivos: `src/hexagono/puertos/entrada/solicitud_reserva.py`
       Escenarios: 1, 6, 16–18
       Depende de: ninguna
