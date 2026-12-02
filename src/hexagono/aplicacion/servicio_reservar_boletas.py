@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 from hexagono.dominio.comprador import Comprador
 from hexagono.dominio.estado_reserva import EstadoReserva
 from hexagono.dominio.reserva import Reserva
@@ -17,12 +19,12 @@ from hexagono.puertos.salida.unidad_de_trabajo import UnidadDeTrabajo
 class ServicioReservarBoletas(ReservarBoletas):
     def __init__(
         self,
-        unidad_de_trabajo: UnidadDeTrabajo,
+        crear_unidad_de_trabajo: Callable[[], UnidadDeTrabajo],
         consulta_sia: ConsultaSia,
         reloj: Reloj,
         generador_codigos: GeneradorCodigos,
     ) -> None:
-        self._unidad_de_trabajo = unidad_de_trabajo
+        self._crear_unidad_de_trabajo = crear_unidad_de_trabajo
         self._consulta_sia = consulta_sia
         self._reloj = reloj
         self._generador_codigos = generador_codigos
@@ -48,7 +50,7 @@ class ServicioReservarBoletas(ReservarBoletas):
         except ErrorConsultaSia as error:
             raise ErrorReserva("No se pudo consultar el SIA. Intente de nuevo.") from error
 
-        with self._unidad_de_trabajo as unidad:
+        with self._crear_unidad_de_trabajo() as unidad:
             evento = unidad.eventos.obtener_con_bloqueo(solicitud.identificador_evento)
             ahora = self._reloj.ahora()
             if evento is None or not evento.esta_a_la_venta(ahora):
