@@ -45,7 +45,7 @@
       Escenarios: 15
       Depende de: ninguna
 
-- [ ] T-10 Definir el rechazo de una solicitud de reserva
+- [x] T-10 Definir el rechazo de una solicitud de reserva
       Archivos: `src/hexagono/errores/error_reserva.py`
       Escenarios: 6, 7, 9, 10, 13, 14, 16, 17
       Depende de: ninguna
