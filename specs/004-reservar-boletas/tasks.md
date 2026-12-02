@@ -135,7 +135,7 @@
       Escenarios: 1, 12, 13
       Depende de: T-18
 
-- [ ] T-28 Implementar el reloj controlable de demostración
+- [x] T-28 Implementar el reloj controlable de demostración
       Archivos: `src/adaptadores/salida/reloj/reloj_controlable.py`
       Escenarios: 12, 13
       Depende de: T-18
