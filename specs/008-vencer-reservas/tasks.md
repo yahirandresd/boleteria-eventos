@@ -2,7 +2,7 @@
 
 Las dependencias con prefijo CU-03 y CU-04 remiten a las tareas de [Cartelera](../003-consultar-cartelera/tasks.md) y [Reserva](../004-reservar-boletas/tasks.md).
 
-- [ ] T-01 Definir el puerto de entrada VencerReservas
+- [x] T-01 Definir el puerto de entrada VencerReservas
       Archivos: `src/hexagono/puertos/entrada/vencer_reservas.py`
       Escenarios: 1–3
       Depende de: ninguna
@@ -22,7 +22,7 @@ Las dependencias con prefijo CU-03 y CU-04 remiten a las tareas de [Cartelera](.
       Escenarios: 1–3
       Depende de: T-02, CU-04 T-23, CU-03 T-09
 
-- [ ] T-05 Invocar VencerReservas desde el adaptador periódico
+- [x] T-05 Invocar VencerReservas desde el adaptador periódico
       Archivos: `src/adaptadores/entrada/periodico/vencer_reservas.py`
       Escenarios: 1–3
       Depende de: T-01
