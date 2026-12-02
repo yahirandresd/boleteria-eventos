@@ -20,7 +20,7 @@
 ## Revisión humana
 
 - Las decisiones de arquitectura no fueron tomadas por el agente: se tomaron de los ADR existentes.
-- El agente no escribió código de producción.
+- OpenCode se usó en la planeación inicial y Antigravity en la revisión del proceso. Codex se usó después en las fases de SDD, incluida la implementación de las tareas documentadas en «Uso de Codex».
 - Antes del commit, el gerente de planeación y calidad revisó:
   - que los 12 IDs coincidan con `docs/drivers.md`;
   - que las estimaciones de los ítems superen las 4 h solo en el issue padre, nunca en los sub-issues;
