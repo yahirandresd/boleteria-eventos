@@ -4,7 +4,7 @@ La numeración T-01 a T-25 conserva la trazabilidad con los sub-issues existente
 
 Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. Las 4,25 h adicionales y los responsables propuestos de las tareas nuevas quedan pendientes del acuerdo de capacidad del equipo antes de aprobar la descomposición y actualizar el backlog.
 
-- [ ] T-01 Definir el estado del pago
+- [x] T-01 Definir el estado del pago
       Archivos: `src/hexagono/dominio/estado_pago.py`
       Escenarios: 1, 3, 4, 6, 11
       Depende de: ninguna
