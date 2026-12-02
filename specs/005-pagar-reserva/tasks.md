@@ -36,7 +36,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-03 Definir el DTO de solicitud de pago
+- [x] T-03 Definir el DTO de solicitud de pago
       Archivos: `src/hexagono/puertos/entrada/solicitud_pago.py`
       Escenarios: 1, 4, 10
       Depende de: ninguna
