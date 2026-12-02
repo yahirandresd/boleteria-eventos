@@ -54,7 +54,7 @@ Fuente: `docs/drivers.md`, secciones 1 y 5. El ID, el caso de uso y la prioridad
 | CU-03 | 5 h | `SotoCarlos12` | Escenarios de `specs/003-consultar-cartelera/spec.md` |
 | CU-04 | 22 h | `jesucr1st0` | Escenarios 1–18 de `specs/004-reservar-boletas/spec.md` |
 | CU-05 | 16 h | `jesucr1st0` | Escenarios 1–13 de `specs/005-pagar-reserva/spec.md` |
-| CU-08 | 8 h | `SotoCarlos12` | Escenarios de su `spec.md`, pendiente de escribir |
+| CU-08 | 8 h | `SotoCarlos12` | Escenarios de `specs/008-vencer-reservas/spec.md` |
 | **Total** | **59 h** | | Dentro de la capacidad de 60 h |
 
 Quedan para la iteración 2: CU-06, CU-07, CU-09, CU-10, CU-11 y CU-12, con 47 h estimadas.
@@ -102,7 +102,8 @@ La columna **Real** se completa en la revisión del 4 de diciembre con base en l
 4. Las acciones de la retrospectiva se crean como issues con etiqueta `mejora` y se verifican en la iteración 2.
 5. **Pendiente:** crear el tablero GitHub Projects. El token disponible no tiene el permiso `project`, por lo que no se pudo crear desde la automatización; los 73 issues del catálogo y de tareas ya están creados y etiquetados, más el issue de proceso [#75](https://github.com/yahirandresd/boleteria-eventos/issues/75), para agregarlos al tablero.
 6. Las normas y las firmas de los tres integrantes se integraron en el [PR #80](https://github.com/yahirandresd/boleteria-eventos/pull/80).
-7. **Pendiente:** aprobar `specs/005-pagar-reserva/plan.md` antes de cerrar `tasks.md` de CU-05, completar `plan.md`/`tasks.md` de CU-01 a CU-03, escribir `spec.md`/`plan.md`/`tasks.md` de CU-08 y completar los `spec.md` de CU-06, CU-07 y CU-09 a CU-12 antes de implementarlos.
+7. **Pendiente:** aprobar `specs/005-pagar-reserva/plan.md` antes de cerrar `tasks.md` de CU-05, completar `plan.md`/`tasks.md` de CU-01 a CU-03 y completar los `spec.md` de CU-06, CU-07 y CU-09 a CU-12 antes de implementarlos.
+8. CU-08 ya tiene `spec.md`, `plan.md` y `tasks.md` en `main` ([PR #84](https://github.com/yahirandresd/boleteria-eventos/pull/84), [#102](https://github.com/yahirandresd/boleteria-eventos/pull/102) y [#109](https://github.com/yahirandresd/boleteria-eventos/pull/109)) y sus 7 sub-issues, de [#112](https://github.com/yahirandresd/boleteria-eventos/issues/112) a [#117](https://github.com/yahirandresd/boleteria-eventos/issues/117) y [#119](https://github.com/yahirandresd/boleteria-eventos/issues/119), verificado en GitHub el 2 de diciembre.
 
 ## Firma
 
