@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Reloj de demostraci&oacute;n</title>
+</head>
+<body>
+<main>
+    <h1>Reloj de demostraci&oacute;n</h1>
+    <p>Hora de Colombia: <time datetime="{{ hora.isoformat() }}">{{ hora.strftime('%Y-%m-%d %H:%M:%S') }}</time></p>
+    {% if aviso %}
+    <p role="alert">{{ aviso }}</p>
+    {% endif %}
+    <form method="post">
+        <label for="momento">Adelantar hasta</label>
+        <input id="momento" name="momento" type="datetime-local" step="1"
+               value="{{ hora.strftime('%Y-%m-%dT%H:%M:%S') }}" required>
+        <button type="submit">Adelantar reloj</button>
+    </form>
+</main>
+</body>
+</html>

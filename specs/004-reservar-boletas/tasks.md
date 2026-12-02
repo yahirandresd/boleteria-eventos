@@ -75,7 +75,7 @@
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-06
 
-- [ ] T-16 Definir el puerto UnidadDeTrabajo
+- [x] T-16 Definir el puerto UnidadDeTrabajo
       Archivos: `src/hexagono/puertos/salida/unidad_de_trabajo.py`
       Escenarios: 1, 9–11
       Depende de: T-14, T-15
@@ -95,12 +95,12 @@
       Escenarios: 1, 18
       Depende de: ninguna
 
-- [ ] T-20 Orquestar la reserva y proteger el cupo, el límite y el descuento por documento
+- [x] T-20 Orquestar la reserva y proteger el cupo, el límite y el descuento por documento
       Archivos: `src/hexagono/aplicacion/servicio_reservar_boletas.py`
       Escenarios: 1–18
       Depende de: T-06, T-08, T-09, T-10, T-13, T-16, T-17, T-18, T-19
 
-- [ ] T-21 Definir el esquema SQL para eventos, localidades y reservas
+- [x] T-21 Definir el esquema SQL para eventos, localidades y reservas
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1, 7, 9, 11, 18
       Depende de: ninguna
@@ -160,7 +160,7 @@
       Escenarios: 1–18
       Depende de: T-13, T-20, T-31
 
-- [ ] T-33 Exponer el avance del reloj en la pantalla de demostración
+- [x] T-33 Exponer el avance del reloj en la pantalla de demostración
       Archivos: `src/adaptadores/entrada/web/demostracion.py`
       Escenarios: 12, 13
       Depende de: T-28
@@ -179,3 +179,8 @@
       Archivos: `specs/004-reservar-boletas/validacion.md`
       Escenarios: 1–18
       Depende de: T-30, T-35
+
+- [x] T-37 Crear la plantilla del reloj de demostración
+      Archivos: `src/adaptadores/entrada/web/plantillas/reloj_demostracion.html`
+      Escenarios: 12, 13
+      Depende de: T-33

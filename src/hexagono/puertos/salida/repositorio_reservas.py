@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from datetime import datetime
 
 from hexagono.dominio.reserva import Reserva
 
@@ -12,6 +13,16 @@ class RepositorioReservas(ABC):
     @abstractmethod
     def agregar(self, reserva: Reserva) -> None:
         """Registra una nueva reserva en la unidad de trabajo actual."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def marcar_vencidas(self, ahora: datetime) -> None:
+        """Marca como vencidas las reservas vigentes cuyo plazo ya terminó.
+
+        La escritura debe comprobar que el estado siga siendo vigente y que el
+        vencimiento sea menor o igual a ahora. La unidad de trabajo confirma el
+        cambio de estado.
+        """
         raise NotImplementedError
 
     @abstractmethod
