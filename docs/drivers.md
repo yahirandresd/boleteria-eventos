@@ -13,7 +13,7 @@
 | **CU-05** | Pagar reserva | Comprador | Sí | Integración externa con riesgo técnico; pasarela intercambiable (EAC-01) | [specs/005](../specs/005-pagar-reserva/spec.md) |
 | **CU-06** | Procesar resultado del pago | Pasarela de pago | Sí | Complejidad: confirmaciones tardías, repetidas y reembolsos (EAC-04) | Pendiente |
 | **CU-07** | Emitir y entregar boletas | Sistema | Sí | Integración con mensajería intercambiable (EAC-02) y códigos seguros (EAC-06) | Pendiente |
-| **CU-08** | Vencer reservas | Sistema (tiempo) | Sí | Depende del reloj como puerto (EAC-05) y libera cupo | Pendiente |
+| **CU-08** | Vencer reservas | Sistema (tiempo) | Sí | Depende del reloj como puerto (EAC-05) y libera cupo | [specs/008](../specs/008-vencer-reservas/spec.md) |
 | **CU-09** | Cancelar evento | Organizador | Sí | Afecta reservas, reembolsos y notificaciones a la vez | Pendiente |
 | **CU-10** | Editar evento en borrador | Organizador | No | CRUD con una regla: solo en borrador | Pendiente |
 | **CU-11** | Consultar estado de la reserva | Comprador | No | Consulta; permite saber si el pago sigue pendiente | Pendiente |
