@@ -7,7 +7,7 @@ Las dependencias con prefijo CU-03 y CU-04 remiten a las tareas de [Cartelera](.
       Escenarios: 1–3
       Depende de: ninguna
 
-- [ ] T-02 Agregar la operación de vencimiento al puerto RepositorioReservas
+- [x] T-02 Agregar la operación de vencimiento al puerto RepositorioReservas
       Archivos: `src/hexagono/puertos/salida/repositorio_reservas.py`
       Escenarios: 1–3
       Depende de: CU-04 T-15, CU-03 T-06

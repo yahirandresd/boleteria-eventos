@@ -8,3 +8,13 @@ class RepositorioEventos(ABC):
     def obtener_con_bloqueo(self, identificador: str) -> Evento | None:
         """Lee el evento y mantiene el bloqueo hasta el fin de la transaccion."""
         raise NotImplementedError
+
+    @abstractmethod
+    def listar_publicados(self) -> list[Evento]:
+        """Lee los eventos publicados sin adquirir un bloqueo de escritura."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def obtener(self, identificador: str) -> Evento | None:
+        """Lee un evento con sus localidades, sin bloqueo de escritura."""
+        raise NotImplementedError
