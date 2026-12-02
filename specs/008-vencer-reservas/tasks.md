@@ -12,7 +12,7 @@ Las dependencias con prefijo CU-03 y CU-04 remiten a las tareas de [Cartelera](.
       Escenarios: 1–3
       Depende de: CU-04 T-15, CU-03 T-06
 
-- [ ] T-03 Orquestar el vencimiento con el reloj y la unidad de trabajo
+- [x] T-03 Orquestar el vencimiento con el reloj y la unidad de trabajo
       Archivos: `src/hexagono/aplicacion/servicio_vencer_reservas.py`
       Escenarios: 1–3
       Depende de: T-01, T-02, CU-04 T-16, CU-04 T-18
