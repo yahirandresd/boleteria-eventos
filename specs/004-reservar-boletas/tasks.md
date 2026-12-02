@@ -10,7 +10,7 @@
       Escenarios: 1, 10, 11
       Depende de: ninguna
 
-- [ ] T-03 Comprobar que el evento esté a la venta
+- [x] T-03 Comprobar que el evento esté a la venta
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 1, 13, 14
       Depende de: T-01, T-02
