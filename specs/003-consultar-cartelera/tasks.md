@@ -7,7 +7,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 2, 3, 4
       Depende de: CU-04 T-02, CU-04 T-06
 
-- [ ] T-02 Definir el DTO de solicitud de cartelera
+- [x] T-02 Definir el DTO de solicitud de cartelera
       Archivos: `src/hexagono/puertos/entrada/solicitud_cartelera.py`
       Escenarios: 1–7
       Depende de: ninguna
