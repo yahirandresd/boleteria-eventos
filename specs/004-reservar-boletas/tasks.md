@@ -120,7 +120,7 @@
       Escenarios: 1, 9–11
       Depende de: T-16, T-22, T-23
 
-- [ ] T-25 Simular la clasificación y traducir el tiempo de espera en error
+- [x] T-25 Simular la clasificación y traducir el tiempo de espera en error
       Archivos: `src/adaptadores/salida/sia/sia_simulado.py`
       Escenarios: 1–5, 15
       Depende de: T-17
