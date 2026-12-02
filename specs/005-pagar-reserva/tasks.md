@@ -209,7 +209,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-19 Crear la plantilla del formulario y del resultado de pago
+- [x] T-19 Crear la plantilla del formulario y del resultado de pago
       Archivos: `src/adaptadores/entrada/web/plantillas/pago.html`
       Escenarios: 1, 3, 4, 7, 8, 10, 11
       Depende de: ninguna
