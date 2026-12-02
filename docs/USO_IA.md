@@ -7,7 +7,7 @@
 | Integrante | Agente | Uso principal |
 |---|---|---|
 | `SotoCarlos12` | OpenCode (modelo Big Pickle), Antigravity y Codex (OpenAI) | OpenCode para la planeación inicial, Antigravity para la revisión del proceso y Codex para especificación, planeación, descomposición e implementación. |
-| `yahirandresd` | Claude Code (Anthropic) | Documentación de arquitectura de la semana 0, especificaciones, planes y tareas de CU-01 y CU-02, y proceso en GitHub |
+| `yahirandresd` | Claude Code (Anthropic) desde la semana 0. Codex (OpenAI) desde el 2026-12-02, solo para revisar PR | Claude Code para la documentación de arquitectura de la semana 0, las especificaciones, los planes y tareas de CU-01 y CU-02, la implementación y el proceso en GitHub. Codex para revisar los PR de los compañeros. |
 | `jesucr1st0` | Pendiente de declarar | |
 
 - **Fuentes cargadas manualmente:** `AGENTS.md`, `prompts/`, `docs/`, `specs/` y el enunciado del proyecto.
@@ -55,8 +55,9 @@ Las secciones «Fases en que se usó», «Revisión humana» y «Correcciones he
 | Plantilla SDD | `AGENTS.md` completado con la arquitectura y las convenciones del proyecto | PR #1 |
 | Fase 1: especificar | `spec.md` de CU-01 a CU-05 | PR #1 |
 | Fase 2: planear | `plan.md` de CU-01 y CU-02, cada uno en una sesión aparte | PR #82 y PR #108 |
-| Fase 3: descomponer | `tasks.md` de CU-01 | PR #103 |
-| Proceso | Creación del tablero de GitHub Projects y carga de los issues; revisión de PR y de los planes y tareas de CU-04; publicación en los PR de las decisiones que tomó el equipo | Tablero, issue #5 y PR #86, #105, #108, #121 y #122 |
+| Fase 3: descomponer | `tasks.md` de CU-01 y CU-02 | PR #103 y PR #160 |
+| Fase 4: implementar | CU-04: T-28 reloj controlable, T-21 esquema SQL y T-22 repositorio de eventos en PostgreSQL, una sesión por tarea | PR #133, #198 y #205 |
+| Proceso | Creación del tablero de GitHub Projects y carga de los issues; revisión de PR y de los planes y tareas de CU-04 y CU-05; publicación en los PR de las decisiones que tomó el equipo; skill `impeccable` para el estilo de las vistas; ajustes del acta de planeación | Tablero, issue #5 y PR #86, #105, #108, #121, #122, #156, #159, #163 y #182 |
 
 ### Decisiones que tomó el equipo, no el agente
 
@@ -74,6 +75,10 @@ Las secciones «Fases en que se usó», «Revisión humana» y «Correcciones he
 - La vista de desarrollo que redactó el agente no mostraba que `PagarReserva` usa `ProcesarResultadoPago`, como dice ADR-006. Lo detectó `SotoCarlos12` y el equipo decidió seguir el ADR.
 - El agente estimó que CU-01 a CU-05 cabían en 21 h. El equipo los estimó en 51 h.
 - Dos afirmaciones del agente sobre el enunciado se corrigieron al compararlas con el PDF: la revisión de la iteración 1 es en clase, y las dos pasarelas son una sugerencia, no una exigencia.
+
+## Uso de Codex (`yahirandresd`)
+
+Desde el 2026-12-02, `yahirandresd` usa Codex (OpenAI) para revisar los PR de `jesucr1st0` y `SotoCarlos12`. Claude Code se sigue usando para la implementación y el resto del trabajo. Codex compara cada PR con su `spec.md`, `plan.md` y `tasks.md`, los ADR, la vista de desarrollo y la regla de dependencia; `yahirandresd` lee sus observaciones y decide qué se publica como revisión y si se aprueba o se piden cambios. Los PR revisados con Codex y lo que se corrigió se registran aquí al cierre de la iteración 1.
 
 ## Uso de Codex (`SotoCarlos12`)
 
