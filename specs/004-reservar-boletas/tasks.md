@@ -30,7 +30,7 @@
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-02, T-03, T-04, T-05
 
-- [ ] T-07 Representar el tipo de público informado por el SIA
+- [x] T-07 Representar el tipo de público informado por el SIA
       Archivos: `src/hexagono/dominio/tipo_publico.py`
       Escenarios: 1–3
       Depende de: ninguna
