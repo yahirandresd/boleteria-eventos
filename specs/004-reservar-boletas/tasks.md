@@ -70,7 +70,7 @@
       Escenarios: 9, 11, 13, 14
       Depende de: T-03
 
-- [ ] T-15 Definir el puerto para consultar y guardar reservas
+- [x] T-15 Definir el puerto para consultar y guardar reservas
       Archivos: `src/hexagono/puertos/salida/repositorio_reservas.py`
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-06
