@@ -60,7 +60,7 @@
       Escenarios: 1–5, 18
       Depende de: ninguna
 
-- [ ] T-13 Definir el puerto de entrada ReservarBoletas
+- [x] T-13 Definir el puerto de entrada ReservarBoletas
       Archivos: `src/hexagono/puertos/entrada/reservar_boletas.py`
       Escenarios: 1–18
       Depende de: T-11, T-12
