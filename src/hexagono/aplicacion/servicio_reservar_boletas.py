@@ -66,12 +66,7 @@ class ServicioReservarBoletas(ReservarBoletas):
                 for reserva in unidad.reservas.listar_por_evento(evento.identificador)
                 if reserva.estado == EstadoReserva.PAGADA or reserva.esta_vigente(ahora)
             ]
-            ocupadas = sum(
-                reserva.cantidad
-                for reserva in activas
-                if reserva.localidad.nombre == localidad.nombre
-            )
-            if ocupadas + cantidad > localidad.aforo:
+            if cantidad > localidad.cupo_disponible(activas, ahora):
                 raise ErrorReserva("No hay cupo suficiente en la localidad.")
 
             del_comprador = [
