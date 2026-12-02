@@ -90,7 +90,7 @@
       Escenarios: 1, 5, 8, 12, 13
       Depende de: ninguna
 
-- [ ] T-19 Definir el puerto GeneradorCodigos
+- [x] T-19 Definir el puerto GeneradorCodigos
       Archivos: `src/hexagono/puertos/salida/generador_codigos.py`
       Escenarios: 1, 18
       Depende de: ninguna
