@@ -179,3 +179,8 @@
       Archivos: `specs/004-reservar-boletas/validacion.md`
       Escenarios: 1–18
       Depende de: T-30, T-35
+
+- [x] T-37 Crear la plantilla del reloj de demostración
+      Archivos: `src/adaptadores/entrada/web/plantillas/reloj_demostracion.html`
+      Escenarios: 12, 13
+      Depende de: T-33
