@@ -140,7 +140,7 @@
       Escenarios: 12, 13
       Depende de: T-18
 
-- [ ] T-29 Generar el identificador aleatorio de reserva
+- [x] T-29 Generar el identificador aleatorio de reserva
       Archivos: `src/adaptadores/salida/codigos/generador_codigos_seguro.py`
       Escenarios: 1, 18
       Depende de: T-19
