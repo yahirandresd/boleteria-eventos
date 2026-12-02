@@ -34,6 +34,25 @@
 - Sin pruebas automatizadas: se valida escenario por escenario en `validacion.md`.
 - Nombres de clases, atributos y métodos según el glosario (sección 10 de `docs/arquitectura.md`).
 
+## Estilos de las vistas
+
+- El estilo de las plantillas de `src/adaptadores/entrada/web/plantillas/` se trabaja con la skill `impeccable`,
+  guardada en `.claude/skills/impeccable/` (versión 4.8.2, licencia Apache 2.0).
+- La skill se aplica dentro de las decisiones del proyecto: HTML de Jinja2 con CSS propio (ADR-002, ADR-003).
+  No agrega frameworks, librerías de JavaScript, CSS de terceros ni pasos de compilación que no estén en un ADR.
+- La plantilla solo presenta el DTO de salida y el mensaje del error: la skill cambia la presentación, no las reglas.
+- El motor de la skill no se sube al repositorio. Los lanzadores `scripts/impeccable` (sh, Git Bash) y
+  `scripts/impeccable.cmd` (Windows) lo descargan una sola vez de las versiones publicadas en
+  `github.com/pbakaus/impeccable` (etiqueta `engine-v` más la versión de `scripts/VERSION`) y lo guardan
+  en `~/.impeccable/bin/<versión>/` (en Windows, `%USERPROFILE%\.impeccable\bin\<versión>\impeccable.exe`).
+- Antes de ejecutarlo comparan su SHA-256 con `scripts/engine-checksums.txt`, al descargarlo y cuando
+  el archivo guardado cambia. Si no coincide, borran la descarga y terminan con error sin ejecutarla, y
+  no usan un binario guardado que esté alterado. Si no hay suma para la versión, no descargan; si no
+  pueden calcular el hash (`certutil` en Windows), no ejecutan la descarga.
+- Esa verificación cubre solo la descarga y la carpeta por versión: un motor indicado en `IMPECCABLE_BIN`,
+  en `scripts/bin/`, en `~/.impeccable/bin/impeccable` o en el `PATH` se ejecuta sin comparar la suma.
+  Por eso no se define `IMPECCABLE_BIN` ni se ponen otros binarios de `impeccable` en esas rutas.
+
 ## Forma de trabajar
 
 - Una fase o una tarea por sesión.

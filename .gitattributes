@@ -1,1 +1,5 @@
 * text=auto
+
+# Lanzadores de la skill impeccable: el de sh necesita LF y el de Windows, CRLF
+.claude/skills/impeccable/scripts/impeccable text eol=lf
+.claude/skills/impeccable/scripts/*.cmd text eol=crlf
