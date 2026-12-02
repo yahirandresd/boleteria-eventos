@@ -57,7 +57,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 2, 3, 4, 6
       Depende de: T-03
 
-- [ ] T-12 Conectar las consultas web con el puerto de cartelera
+- [x] T-12 Conectar las consultas web con el puerto de cartelera
       Archivos: `src/adaptadores/entrada/web/cartelera.py`
       Escenarios: 1–7
       Depende de: T-04, T-10, T-11
