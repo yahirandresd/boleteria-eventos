@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reservar boletas</title>
+</head>
+<body>
+    <main>
+        <h1>Reservar boletas</h1>
+        {% if resultado is defined and resultado is not none %}
+        <h2>Reserva registrada</h2>
+        <dl>
+            <dt>Identificador de reserva</dt>
+            <dd>{{ resultado.identificador_reserva }}</dd>
+            <dt>Estado</dt>
+            <dd>{{ resultado.estado }}</dd>
+            <dt>Cantidad</dt>
+            <dd>{{ resultado.cantidad }}</dd>
+            <dt>Valor total</dt>
+            <dd>{{ resultado.valor }} pesos</dd>
+            <dt>Vencimiento</dt>
+            <dd>{{ resultado.vencimiento }}</dd>
+            <dt>Correo</dt>
+            <dd>{{ resultado.correo }}</dd>
+            <dt>Celular</dt>
+            <dd>{{ resultado.celular }}</dd>
+        </dl>
+        {% else %}
+        {% if error is defined and error %}
+        <p role="alert">{{ error }}</p>
+        {% endif %}
+        {% set datos = solicitud | default({}) %}
+        <form method="post">
+            <p>
+                <label for="identificador_evento">Identificador del evento</label>
+                <input id="identificador_evento" name="identificador_evento" value="{{ datos.identificador_evento | default('', true) }}" required>
+            </p>
+            <p>
+                <label for="nombre_localidad">Localidad</label>
+                <input id="nombre_localidad" name="nombre_localidad" value="{{ datos.nombre_localidad | default('', true) }}" required>
+            </p>
+            <p>
+                <label for="cantidad">Cantidad de boletas</label>
+                <input id="cantidad" name="cantidad" type="number" min="1" max="4" value="{{ datos.cantidad | default(1) }}" required>
+            </p>
+            <p>
+                <label for="documento">Documento</label>
+                <input id="documento" name="documento" value="{{ datos.documento | default('', true) }}" required>
+            </p>
+            <p>
+                <label for="correo">Correo</label>
+                <input id="correo" name="correo" type="email" value="{{ datos.correo | default('', true) }}" required>
+            </p>
+            <p>
+                <label for="celular">Celular</label>
+                <input id="celular" name="celular" type="tel" value="{{ datos.celular | default('', true) }}" required>
+            </p>
+            <button type="submit">Reservar boletas</button>
+        </form>
+        {% endif %}
+    </main>
+</body>
+</html>
