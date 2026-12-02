@@ -2,7 +2,7 @@
 
 Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-reservar-boletas/tasks.md). CU-04 T-20 reutilizará el cálculo de cupo de CU-03 T-01 dentro de su unidad de trabajo. La regla vive en el dominio y ambos servicios pueden llamarla por separado.
 
-- [ ] T-01 Calcular el cupo disponible de una localidad
+- [x] T-01 Calcular el cupo disponible de una localidad
       Archivos: `src/hexagono/dominio/localidad.py`
       Escenarios: 2, 3, 4
       Depende de: CU-04 T-02, CU-04 T-06
