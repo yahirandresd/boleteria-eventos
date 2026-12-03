@@ -76,7 +76,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-30 Incorporar RepositorioPagos al puerto UnidadDeTrabajo
+- [x] T-30 Incorporar RepositorioPagos al puerto UnidadDeTrabajo
       Archivos: `src/hexagono/puertos/salida/unidad_de_trabajo.py`
       Escenarios: 1–6, 9, 11
       Depende de: T-09, CU-04 T-16
