@@ -43,10 +43,11 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1–7
       Depende de: T-05, CU-04 T-22
 
-- [ ] T-09 Leer las reservas necesarias para calcular el cupo en PostgreSQL
+- [x] T-09 Leer las reservas necesarias para calcular el cupo en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_reservas_postgresql.py`
       Escenarios: 2, 3, 4
       Depende de: T-06, CU-04 T-23
+      Nota: reutiliza `listar_por_evento` de CU-04 T-23. La consulta lee pagadas y vigentes sin bloqueo de escritura. El dominio evalúa el vencimiento con la hora de `Reloj`.
 
 - [x] T-10 Crear la plantilla del listado de cartelera
       Archivos: `src/adaptadores/entrada/web/plantillas/cartelera.html`

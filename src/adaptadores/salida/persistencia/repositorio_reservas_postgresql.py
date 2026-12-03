@@ -53,15 +53,16 @@ _ESTADOS_QUE_CUENTAN = (EstadoReserva.VIGENTE.value, EstadoReserva.PAGADA.value)
 class RepositorioReservasPostgresql(RepositorioReservas):
     """Consulta y guarda reservas en PostgreSQL con SQLAlchemy Core (ADR-004, ADR-005).
 
-    Recibe la conexión de la unidad de trabajo, que abre la transacción y la confirma
-    o revierte. La fila del evento ya está bloqueada por RepositorioEventos cuando se
-    leen las reservas y se agrega la nueva, así que aquí no se bloquea nada más.
+    Recibe la conexión de la unidad de trabajo. Cartelera consulta sin bloquear el
+    evento. Reserva toma el bloqueo en su repositorio de eventos antes de consultar
+    las reservas y guardar la nueva.
     """
 
     def __init__(self, conexion: Connection) -> None:
         self._conexion = conexion
 
     def listar_por_evento(self, identificador_evento: str) -> list[Reserva]:
+        """Lee las reservas candidatas para el cupo, con su estado y vencimiento."""
         fila_evento = self._conexion.execute(
             select(
                 _eventos.c.identificador,
