@@ -170,7 +170,7 @@
       Escenarios: 1, 12, 13, 15
       Depende de: T-24, T-25, T-27, T-28, T-29
 
-- [ ] T-35 Componer la web y habilitar el avance solo con RelojControlable
+- [x] T-35 Componer la web y habilitar el avance solo con RelojControlable
       Archivos: `src/main.py`
       Escenarios: 1–18
       Depende de: T-20, T-30, T-32, T-33, T-34
