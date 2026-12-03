@@ -1,4 +1,4 @@
-﻿# Validación manual de CU-04 · Reservar boletas
+# Validación manual de CU-04 · Reservar boletas
 
 Pendiente de ejecución. T-30 debe aportar los datos de demostración y T-35 debe conectar la aplicación. Los resultados esperados corresponden a los 18 escenarios de [spec.md](spec.md).
 
