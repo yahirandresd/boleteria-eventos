@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Connection, column, insert, select, table
+from sqlalchemy import Connection, column, insert, select, table, update
 
 from hexagono.dominio.comprador import Comprador
 from hexagono.dominio.estado_evento import EstadoEvento
@@ -173,5 +173,11 @@ class RepositorioReservasPostgresql(RepositorioReservas):
         )
 
     def marcar_vencidas(self, ahora: datetime) -> None:
-        # Pertenece a CU-08 T-04, que la implementa en este mismo archivo.
-        raise NotImplementedError("Pendiente de CU-08 T-04.")
+        self._conexion.execute(
+            update(_reservas)
+            .where(
+                _reservas.c.estado == EstadoReserva.VIGENTE.value,
+                _reservas.c.vencimiento <= ahora,
+            )
+            .values(estado=EstadoReserva.VENCIDA.value)
+        )
