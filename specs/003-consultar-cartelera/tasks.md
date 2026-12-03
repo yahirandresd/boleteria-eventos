@@ -69,7 +69,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1–7
       Depende de: T-07, T-08, T-09, T-12, CU-04 T-35
 
-- [ ] T-14 Ejecutar y documentar la validación manual de CU-03
+- [x] T-14 Ejecutar y documentar la validación manual de CU-03
       Archivos: `specs/003-consultar-cartelera/validacion.md`
       Escenarios: 1–7
       Depende de: T-13, CU-04 T-30
