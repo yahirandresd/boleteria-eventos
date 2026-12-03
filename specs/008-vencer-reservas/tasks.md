@@ -27,7 +27,7 @@ Las dependencias con prefijo CU-03 y CU-04 remiten a las tareas de [Cartelera](.
       Escenarios: 1–3
       Depende de: T-01
 
-- [ ] T-06 Conectar el vencimiento periódico al repositorio y al reloj configurado
+- [x] T-06 Conectar el vencimiento periódico al repositorio y al reloj configurado
       Archivos: `src/main.py`
       Escenarios: 1–4
       Depende de: T-03, T-04, T-05, CU-04 T-24, CU-03 T-13
