@@ -168,7 +168,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Iteración: 1
       Nota: el repositorio de pagos usa la misma transacción que bloquea el evento y guarda el estado de la reserva.
 
-- [ ] T-14 Simular una pasarela que responde al cobrar
+- [x] T-14 Simular una pasarela que responde al cobrar
       Archivos: `src/adaptadores/salida/pagos/pasarela_inmediata.py`
       Escenarios: 1, 2, 5, 7, 8, 12
       Depende de: T-08
