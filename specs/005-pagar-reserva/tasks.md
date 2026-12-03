@@ -12,7 +12,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-02 Representar el pago y su referencia
+- [x] T-02 Representar el pago y su referencia
       Archivos: `src/hexagono/dominio/pago.py`
       Escenarios: 1–6, 9, 11
       Depende de: T-01
