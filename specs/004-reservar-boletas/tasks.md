@@ -145,7 +145,7 @@
       Escenarios: 1, 18
       Depende de: T-19
 
-- [ ] T-30 Cargar el evento y los compradores ficticios de demostración
+- [x] T-30 Cargar el evento y los compradores ficticios de demostración
       Archivos: `src/datos/cargar_demostracion.py`
       Escenarios: 1–18
       Depende de: T-21, T-26
