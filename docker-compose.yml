@@ -1,0 +1,25 @@
+# PostgreSQL de desarrollo y demostración (ADR-011).
+# La primera vez que se crea el volumen, PostgreSQL aplica src/datos/esquema.sql.
+# Para recrear la base desde cero: docker compose down -v && docker compose up -d
+services:
+  postgres:
+    image: postgres:18
+    container_name: boleteria-postgres
+    environment:
+      POSTGRES_USER: boleteria
+      POSTGRES_PASSWORD: boleteria
+      POSTGRES_DB: boleteria
+    # Puerto 5433 en el equipo para no chocar con un PostgreSQL instalado localmente en el 5432.
+    ports:
+      - "5433:5432"
+    volumes:
+      - datos-postgres:/var/lib/postgresql
+      - ./src/datos/esquema.sql:/docker-entrypoint-initdb.d/01-esquema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U boleteria -d boleteria"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  datos-postgres:

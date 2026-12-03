@@ -1,0 +1,11 @@
+# Dependencias de la aplicación (Python 3.12). Ninguna se importa desde src/hexagono/.
+# Web: FastAPI, Jinja2, uvicorn y python-multipart (ADR-002, ADR-003).
+fastapi==0.165.0
+Jinja2==3.1.6
+uvicorn==0.55.0
+python-multipart==0.0.34
+# Persistencia: SQLAlchemy Core con psycopg sobre PostgreSQL (ADR-004, ADR-005).
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+# Configuración de adaptadores desde .env (ADR-007).
+python-dotenv==1.2.4
