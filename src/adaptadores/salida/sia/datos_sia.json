@@ -1,0 +1,10 @@
+{
+  "clasificaciones": {
+    "1053000222": ["estudiante"],
+    "1053000333": ["egresado"],
+    "1053000444": ["estudiante", "egresado"],
+    "1053000666": ["estudiante"],
+    "1053000777": ["estudiante"]
+  },
+  "sin_respuesta": ["1053000555"]
+}

@@ -105,32 +105,32 @@
       Escenarios: 1, 7, 9, 11, 18
       Depende de: ninguna
 
-- [ ] T-22 Leer y bloquear el evento en PostgreSQL
+- [x] T-22 Leer y bloquear el evento en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 9, 11, 13, 14
       Depende de: T-14, T-21
 
-- [ ] T-23 Consultar y guardar reservas en PostgreSQL
+- [x] T-23 Consultar y guardar reservas en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_reservas_postgresql.py`
       Escenarios: 1, 4, 5, 7–12, 17, 18
       Depende de: T-15, T-21
 
-- [ ] T-24 Confirmar o revertir la transacción de los repositorios
+- [x] T-24 Confirmar o revertir la transacción de los repositorios
       Archivos: `src/adaptadores/salida/persistencia/unidad_de_trabajo_postgresql.py`
       Escenarios: 1, 9–11
       Depende de: T-16, T-22, T-23
 
-- [ ] T-25 Simular la clasificación y traducir el tiempo de espera en error
+- [x] T-25 Simular la clasificación y traducir el tiempo de espera en error
       Archivos: `src/adaptadores/salida/sia/sia_simulado.py`
       Escenarios: 1–5, 15
       Depende de: T-17
 
-- [ ] T-26 Cargar las clasificaciones ficticias del SIA
+- [x] T-26 Cargar las clasificaciones ficticias del SIA
       Archivos: `src/adaptadores/salida/sia/datos_sia.json`
       Escenarios: 1–5
       Depende de: T-25
 
-- [ ] T-27 Obtener la hora de Colombia mediante el reloj de sistema
+- [x] T-27 Obtener la hora de Colombia mediante el reloj de sistema
       Archivos: `src/adaptadores/salida/reloj/reloj_sistema.py`
       Escenarios: 1, 12, 13
       Depende de: T-18
@@ -140,12 +140,12 @@
       Escenarios: 12, 13
       Depende de: T-18
 
-- [ ] T-29 Generar el identificador aleatorio de reserva
+- [x] T-29 Generar el identificador aleatorio de reserva
       Archivos: `src/adaptadores/salida/codigos/generador_codigos_seguro.py`
       Escenarios: 1, 18
       Depende de: T-19
 
-- [ ] T-30 Cargar el evento y los compradores ficticios de demostración
+- [x] T-30 Cargar el evento y los compradores ficticios de demostración
       Archivos: `src/datos/cargar_demostracion.py`
       Escenarios: 1–18
       Depende de: T-21, T-26
@@ -155,7 +155,7 @@
       Escenarios: 1, 6, 10, 13–16, 18
       Depende de: ninguna
 
-- [ ] T-32 Conectar el formulario al caso de uso y presentar sus rechazos
+- [x] T-32 Conectar el formulario al caso de uso y presentar sus rechazos
       Archivos: `src/adaptadores/entrada/web/reserva.py`
       Escenarios: 1–18
       Depende de: T-13, T-20, T-31
@@ -165,12 +165,12 @@
       Escenarios: 12, 13
       Depende de: T-28
 
-- [ ] T-34 Cargar y validar adaptadores por configuración
+- [x] T-34 Cargar y validar adaptadores por configuración
       Archivos: `src/configuracion/adaptadores.py`
       Escenarios: 1, 12, 13, 15
       Depende de: T-24, T-25, T-27, T-28, T-29
 
-- [ ] T-35 Componer la web y habilitar el avance solo con RelojControlable
+- [x] T-35 Componer la web y habilitar el avance solo con RelojControlable
       Archivos: `src/main.py`
       Escenarios: 1–18
       Depende de: T-20, T-30, T-32, T-33, T-34
