@@ -217,7 +217,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `SotoCarlos12`
       Iteración: 1
 
-- [ ] T-20 Conectar el formulario al caso de uso y presentar sus rechazos
+- [x] T-20 Conectar el formulario al caso de uso y presentar sus rechazos
       Archivos: `src/adaptadores/entrada/web/pago.py`
       Escenarios: 1–4, 7–12
       Depende de: T-05, T-10, T-19
