@@ -155,7 +155,7 @@
       Escenarios: 1, 6, 10, 13–16, 18
       Depende de: ninguna
 
-- [ ] T-32 Conectar el formulario al caso de uso y presentar sus rechazos
+- [x] T-32 Conectar el formulario al caso de uso y presentar sus rechazos
       Archivos: `src/adaptadores/entrada/web/reserva.py`
       Escenarios: 1–18
       Depende de: T-13, T-20, T-31
@@ -165,7 +165,7 @@
       Escenarios: 12, 13
       Depende de: T-28
 
-- [ ] T-34 Cargar y validar adaptadores por configuración
+- [x] T-34 Cargar y validar adaptadores por configuración
       Archivos: `src/configuracion/adaptadores.py`
       Escenarios: 1, 12, 13, 15
       Depende de: T-24, T-25, T-27, T-28, T-29

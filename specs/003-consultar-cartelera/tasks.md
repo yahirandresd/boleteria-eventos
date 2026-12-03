@@ -33,7 +33,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Depende de: CU-04 T-15
       Nota: reutiliza `listar_por_evento`, integrado en CU-04 T-15. Devuelve las reservas del evento con los datos que usa el dominio para calcular el cupo.
 
-- [ ] T-07 Consultar cartelera y detalle con cupo y cierre de venta
+- [x] T-07 Consultar cartelera y detalle con cupo y cierre de venta
       Archivos: `src/hexagono/aplicacion/servicio_consultar_cartelera.py`
       Escenarios: 1–7
       Depende de: T-01, T-04, T-05, T-06, CU-04 T-03, CU-04 T-18
@@ -43,10 +43,11 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1–7
       Depende de: T-05, CU-04 T-22
 
-- [ ] T-09 Leer las reservas necesarias para calcular el cupo en PostgreSQL
+- [x] T-09 Leer las reservas necesarias para calcular el cupo en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_reservas_postgresql.py`
       Escenarios: 2, 3, 4
       Depende de: T-06, CU-04 T-23
+      Nota: reutiliza `listar_por_evento` de CU-04 T-23. La consulta lee pagadas y vigentes sin bloqueo de escritura. El dominio evalúa el vencimiento con la hora de `Reloj`.
 
 - [x] T-10 Crear la plantilla del listado de cartelera
       Archivos: `src/adaptadores/entrada/web/plantillas/cartelera.html`

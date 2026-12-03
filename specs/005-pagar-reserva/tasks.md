@@ -225,7 +225,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `SotoCarlos12`
       Iteración: 1
 
-- [ ] T-22 Mostrar el mensaje de espera cuando el pago queda pendiente
+- [x] T-22 Mostrar el mensaje de espera cuando el pago queda pendiente
       Archivos: `src/adaptadores/entrada/web/plantillas/pago.html`
       Escenarios: 3, 6, 11
       Depende de: T-04, T-19
