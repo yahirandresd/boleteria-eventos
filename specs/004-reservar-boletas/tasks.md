@@ -165,7 +165,7 @@
       Escenarios: 12, 13
       Depende de: T-28
 
-- [ ] T-34 Cargar y validar adaptadores por configuración
+- [x] T-34 Cargar y validar adaptadores por configuración
       Archivos: `src/configuracion/adaptadores.py`
       Escenarios: 1, 12, 13, 15
       Depende de: T-24, T-25, T-27, T-28, T-29
