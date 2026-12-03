@@ -28,7 +28,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-05 Definir el error del núcleo para intentos inválidos
+- [x] T-05 Definir el error del núcleo para intentos inválidos
       Archivos: `src/hexagono/errores/error_pago.py`
       Escenarios: 4, 5, 7–10
       Depende de: ninguna
@@ -44,7 +44,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-04 Definir el DTO de resultado del pago
+- [x] T-04 Definir el DTO de resultado del pago
       Archivos: `src/hexagono/puertos/entrada/resultado_pago.py`
       Escenarios: 1–4, 7, 8, 11–13
       Depende de: ninguna
@@ -52,7 +52,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-08 Definir el puerto de salida PasarelaPago
+- [x] T-08 Definir el puerto de salida PasarelaPago
       Archivos: `src/hexagono/puertos/salida/pasarela_pago.py`
       Escenarios: 1–3, 5, 11–13
       Depende de: T-01, T-02
@@ -84,7 +84,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-10 Definir el puerto de entrada PagarReserva
+- [x] T-10 Definir el puerto de entrada PagarReserva
       Archivos: `src/hexagono/puertos/entrada/pagar_reserva.py`
       Escenarios: 1–13
       Depende de: T-03, T-04
@@ -92,8 +92,8 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-26 Definir el puerto de entrada ProcesarResultadoPago
-      Archivos: `src/hexagono/puertos/entrada/procesar_resultado_pago.py`
+- [x] T-26 Definir el puerto de entrada ProcesarResultadoPago
+      Archivos: `src/hexagono/puertos/entrada/procesar_resultado_pago.py`, `src/hexagono/puertos/entrada/solicitud_procesar_resultado_pago.py`, `src/hexagono/puertos/entrada/resultado_procesar_pago.py`
       Escenarios: 1, 2, 5
       Depende de: T-01
       Estimación: 0,5 h
