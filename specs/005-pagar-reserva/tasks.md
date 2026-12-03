@@ -44,7 +44,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-04 Definir el DTO de resultado del pago
+- [x] T-04 Definir el DTO de resultado del pago
       Archivos: `src/hexagono/puertos/entrada/resultado_pago.py`
       Escenarios: 1–4, 7, 8, 11–13
       Depende de: ninguna
