@@ -64,7 +64,7 @@ Las referencias con prefijo CU-04 indican tareas del [caso de reserva](../004-re
       Escenarios: 1–7
       Depende de: T-04, T-10, T-11
 
-- [ ] T-13 Componer la cartelera con los repositorios y el reloj configurado
+- [x] T-13 Componer la cartelera con los repositorios y el reloj configurado
       Archivos: `src/main.py`
       Escenarios: 1–7
       Depende de: T-07, T-08, T-09, T-12, CU-04 T-35
