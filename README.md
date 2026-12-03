@@ -51,7 +51,7 @@ Copy-Item .env.example .env
 docker compose up -d --wait
 ```
 
-La primera vez, el contenedor crea la base y aplica `src/datos/esquema.sql`. Usa el puerto **5433** del equipo para no chocar con un PostgreSQL instalado localmente.
+La primera vez, el contenedor crea la base y aplica `src/datos/esquema.sql`. Usa el puerto **5433** del equipo para no chocar con un PostgreSQL instalado localmente, y solo acepta conexiones desde el propio equipo.
 
 ### 4. Cargar los datos de demostración
 

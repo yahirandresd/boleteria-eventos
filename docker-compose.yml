@@ -9,9 +9,9 @@ services:
       POSTGRES_USER: boleteria
       POSTGRES_PASSWORD: boleteria
       POSTGRES_DB: boleteria
-    # Puerto 5433 en el equipo para no chocar con un PostgreSQL instalado localmente en el 5432.
+    # Solo accesible desde este equipo (127.0.0.1), en el puerto 5433 para no chocar con un PostgreSQL local en el 5432.
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - datos-postgres:/var/lib/postgresql
       - ./src/datos/esquema.sql:/docker-entrypoint-initdb.d/01-esquema.sql:ro
