@@ -134,7 +134,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-12 Agregar la tabla de pagos y el índice único parcial al esquema
+- [x] T-12 Agregar la tabla de pagos y el índice único parcial al esquema
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1–6, 9, 11
       Depende de: T-09, CU-04 T-21
