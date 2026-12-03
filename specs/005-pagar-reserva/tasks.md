@@ -28,7 +28,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-05 Definir el error del núcleo para intentos inválidos
+- [x] T-05 Definir el error del núcleo para intentos inválidos
       Archivos: `src/hexagono/errores/error_pago.py`
       Escenarios: 4, 5, 7–10
       Depende de: ninguna
