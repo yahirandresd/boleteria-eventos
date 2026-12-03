@@ -176,7 +176,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-15 Simular una pasarela que confirma después
+- [x] T-15 Simular una pasarela que confirma después
       Archivos: `src/adaptadores/salida/pagos/pasarela_diferida.py`
       Escenarios: 3, 4, 12, 13
       Depende de: T-08
