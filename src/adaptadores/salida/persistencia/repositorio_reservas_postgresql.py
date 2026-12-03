@@ -181,3 +181,13 @@ class RepositorioReservasPostgresql(RepositorioReservas):
             )
             .values(estado=EstadoReserva.VENCIDA.value)
         )
+
+    def actualizar_estado(self, reserva: Reserva) -> None:
+        # Solo se escribe el estado: el vencimiento y los demás datos de la reserva no
+        # cambian al pagarla. El servicio ya leyó la reserva y bloqueó su evento en esta
+        # misma unidad de trabajo, que confirma el cambio (ADR-004, ADR-005).
+        self._conexion.execute(
+            update(_reservas)
+            .where(_reservas.c.identificador == reserva.identificador)
+            .values(estado=reserva.estado.value)
+        )
