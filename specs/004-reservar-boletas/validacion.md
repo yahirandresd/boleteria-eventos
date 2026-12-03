@@ -1,6 +1,6 @@
 # Validación manual de CU-04 · Reservar boletas
 
-Pendiente de ejecución. T-30 debe aportar los datos de demostración y T-35 debe conectar la aplicación. Los resultados esperados corresponden a los 18 escenarios de [spec.md](spec.md).
+Pendiente de ejecución de punta a punta. T-30 debe aportar los datos de demostración y T-35 debe conectar la aplicación. Los resultados esperados corresponden a los 18 escenarios de [spec.md](spec.md).
 
 ## Preparación
 
@@ -35,3 +35,9 @@ Pendiente de ejecución. T-30 debe aportar los datos de demostración y T-35 deb
 ## Registro de ejecución
 
 Registrar la fecha, el commit y la configuración utilizados. Por cada escenario o fila de ejemplos, anotar el resultado observado, si cumplió y la evidencia correspondiente. Para los escenarios 9 y 11, conservar el recuento de respuestas y reservas persistidas. Para el escenario 12, registrar la duración y el cupo antes y después.
+
+## Comprobación parcial del núcleo
+
+Con el código de main en 98d512e, Python 3.10.7 y repositorios en memoria, se comprobó el redondeo de medio peso, el descuento aplicado una sola vez mientras la reserva sigue vigente y su recuperación al vencer. También se conservaron los contactos por reserva y se verificaron los rechazos por cantidad inválida, dato faltante, falla del SIA, límite por documento, falta de cupo y llegada a la hora de inicio. En los rechazos no se agregó ninguna reserva.
+
+Quedan pendientes la ejecución de los 18 escenarios con la aplicación compuesta, la concurrencia en PostgreSQL y la medición de la demostración.
