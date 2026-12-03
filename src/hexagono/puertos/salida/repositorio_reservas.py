@@ -24,3 +24,8 @@ class RepositorioReservas(ABC):
         cambio de estado.
         """
         raise NotImplementedError
+
+    @abstractmethod
+    def actualizar_estado(self, reserva: Reserva) -> None:
+        """Guarda el estado de una reserva existente en la transaccion actual."""
+        raise NotImplementedError
