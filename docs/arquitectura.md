@@ -40,7 +40,7 @@ Dos personas usan el sistema: el comprador y el organizador. Se relaciona con tr
 
 ## 5. Vistas (4+1)
 
-[Lógica](vistas/01-logica.md) | [Desarrollo](vistas/03-desarrollo.md) | Procesos y física: pendientes (iteración 1)
+[Lógica](vistas/01-logica.md) | [Desarrollo](vistas/03-desarrollo.md) | Procesos: pendiente (iteración 1) | [Física](vistas/04-fisica.md)
 
 Escenarios (+1): pendientes (iteración 1). Inventario en [drivers.md](drivers.md#6-escenarios-1).
 

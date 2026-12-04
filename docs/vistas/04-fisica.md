@@ -8,12 +8,14 @@ PostgreSQL 18 se ejecuta en un proceso separado. El montaje propuesto en el ADR-
 
 ```mermaid
 flowchart LR
-    B["Navegador del comprador u organizador"]
+    C["Navegador del comprador"]
+    O["Navegador del organizador"]
     subgraph E["Equipo de demostración"]
         A["Proceso Python: Uvicorn, FastAPI, Jinja2 y tarea de vencimiento"]
         D["PostgreSQL 18: contenedor en el montaje propuesto"]
     end
-    B -->|HTTP| A
+    C -->|HTTP| A
+    O -->|HTTP| A
     A -->|SQL vía SQLAlchemy Core y psycopg| D
 ```
 
