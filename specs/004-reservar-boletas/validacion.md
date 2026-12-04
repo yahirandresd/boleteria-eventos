@@ -77,3 +77,16 @@ El 4 de diciembre de 2026 se ejecutó el flujo con solicitudes HTTP en proceso m
 | 12, intervalo equivalente | A las 10:10, la solicitud de dos boletas devolvió HTTP 200 y dejó 98 cupos. A las 10:19:59 seguían en 98. Al adelantar a las 10:20, la cartelera mostró 100. El avance y la última consulta tardaron 0,016 s en proceso, sin modificar archivos de aplicación. |
 
 El escenario 12 se ejecutó diez minutos después de la hora de la especificación para aprovechar el mismo reloj. La medición corresponde a la petición de avance y la consulta en ASGI. La ejecución en navegador y la actualización periódica del estado quedan fuera de esta comprobación.
+
+## Descuentos y redondeo
+
+Se usó la aplicación ASGI del commit 98d512e con PostgreSQL local, SIA simulado y reloj controlable. Los casos 4 y 5 se ejecutaron a las 10:00. Para separar los demás ejemplos de las reservas previas se usaron las 10:30, 10:40 y 10:50.
+
+| Escenario | Resultado observado |
+|---|---|
+| 2 | Estudiante en General: 20000 por una boleta y 100000 por tres. Egresado en Preferencial: 56000 por una y 136000 por dos. Estudiante y egresado: 60000 por dos en General. Público general: 80000 por una en Preferencial. |
+| 3 | En Palco, con precio de 33333 pesos, el egresado pagaría 23333 y el estudiante 16667. |
+| 4 | Con un descuento vigente en el evento, la nueva boleta de General quedó a tarifa completa, por 40000. |
+| 5 | Con el descuento anterior vencido, la nueva boleta de General quedó en 20000. |
+
+Las diez solicitudes devolvieron HTTP 200 y una reserva vigente. PostgreSQL confirmó la cantidad, el valor y si se había aplicado el descuento en cada registro.
