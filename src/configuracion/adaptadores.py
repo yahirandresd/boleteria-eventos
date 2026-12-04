@@ -6,7 +6,7 @@ from os import getenv
 from typing import TypeVar
 
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
+from sqlalchemy import Engine, create_engine
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
 
@@ -28,6 +28,7 @@ class Adaptadores:
     consulta_sia: ConsultaSia
     reloj: Reloj
     generador_codigos: GeneradorCodigos
+    motor: Engine
 
 
 Puerto = TypeVar("Puerto")
@@ -53,10 +54,10 @@ def cargar_adaptadores() -> Adaptadores:
     def crear_unidad_de_trabajo() -> UnidadDeTrabajo:
         return UnidadDeTrabajoPostgresql(motor)
 
-    return Adaptadores(crear_unidad_de_trabajo, consulta_sia, reloj, GeneradorCodigosSeguro())
+    return Adaptadores(crear_unidad_de_trabajo, consulta_sia, reloj, GeneradorCodigosSeguro(), motor)
 
 
-def cargar_pasarela_pago() -> PasarelaPago:
+def cargar_pasarela_pago(motor: Engine) -> PasarelaPago:
     """Carga PASARELAS como rutas de clase separadas por coma."""
     load_dotenv()
     rutas = [ruta.strip() for ruta in _valor_requerido("PASARELAS").split(",")]
@@ -70,7 +71,7 @@ def cargar_pasarela_pago() -> PasarelaPago:
         raise ValueError("PASARELA_ACTIVA debe figurar en PASARELAS.")
 
     pasarelas = {ruta: _instanciar_adaptador("PASARELAS", ruta, PasarelaPago) for ruta in rutas}
-    return EnrutadorPasarelas(pasarelas, activa)
+    return EnrutadorPasarelas(pasarelas, activa, motor)
 
 
 def _valor_requerido(variable: str) -> str:
