@@ -16,7 +16,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-02 Exigir aforo de al menos 1 y precio de al menos 1 peso en la localidad
+- [x] T-02 Exigir aforo de al menos 1 y precio de al menos 1 peso en la localidad
       Archivos: `src/hexagono/dominio/localidad.py`
       Escenarios: 1, 2, 5
       Depende de: T-01, CU-04 T-02
