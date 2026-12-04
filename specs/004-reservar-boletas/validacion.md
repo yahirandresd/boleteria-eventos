@@ -66,3 +66,14 @@ Con la misma aplicación ASGI y base local, se fijó el reloj de demostración a
 | 17 | Cambiar el correo con el mismo documento y cuatro boletas vigentes devolvió HTTP 400 por superar el límite por evento. |
 
 Los recuentos de reservas por evento en PostgreSQL coincidieron antes y después de las ocho solicitudes.
+
+## Reserva exitosa y recuperación de cupo
+
+El 4 de diciembre de 2026 se ejecutó el flujo con solicitudes HTTP en proceso mediante ASGI, PostgreSQL 18 local y datos ficticios. El código de aplicación fue 98d512e y se usó Python 3.10.7.
+
+| Escenario | Resultado observado |
+|---|---|
+| 1 | A las 10:00, la solicitud de cuatro boletas General devolvió HTTP 200. PostgreSQL confirmó la reserva vigente por 160000 pesos con vencimiento a las 10:10. La cartelera pasó de 100 a 96 cupos. |
+| 12, intervalo equivalente | A las 10:10, la solicitud de dos boletas devolvió HTTP 200 y dejó 98 cupos. A las 10:19:59 seguían en 98. Al adelantar a las 10:20, la cartelera mostró 100. El avance y la última consulta tardaron 0,016 s en proceso, sin modificar archivos de aplicación. |
+
+El escenario 12 se ejecutó diez minutos después de la hora de la especificación para aprovechar el mismo reloj. La medición corresponde a la petición de avance y la consulta en ASGI. La ejecución en navegador y la actualización periódica del estado quedan fuera de esta comprobación.
