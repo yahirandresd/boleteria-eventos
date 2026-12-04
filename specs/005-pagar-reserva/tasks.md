@@ -126,7 +126,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Iteración: 1
       Nota: con el evento bloqueado, comprueba por referencia si el resultado ya se aplicó. Ante una aprobación comprueba de nuevo la vigencia y la hora de inicio mediante Reloj. Si la reserva venció o el evento inició, conserva el pago pendiente y el estado de la reserva según DT-01.
 
-- [ ] T-11 Orquestar el pago fuera de la transacción y delegar el resultado inmediato
+- [x] T-11 Orquestar el pago fuera de la transacción y delegar el resultado inmediato
       Archivos: `src/hexagono/aplicacion/servicio_pagar_reserva.py`
       Escenarios: 1–13
       Depende de: T-02, T-06, T-07, T-08, T-09, T-10, T-26, T-30, CU-04 T-19
