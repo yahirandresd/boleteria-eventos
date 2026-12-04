@@ -201,7 +201,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-21 Cargar una reserva vigente de demostración para pagar
+- [x] T-21 Cargar una reserva vigente de demostración para pagar
       Archivos: `src/datos/cargar_demostracion.py`
       Escenarios: 1–13
       Depende de: T-12, CU-04 T-30

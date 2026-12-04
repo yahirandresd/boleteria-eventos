@@ -45,8 +45,13 @@ GENERAL = ("General", 100, 40000)
 PREFERENCIAL = ("Preferencial", 20, 80000)
 PALCO = ("Palco", 10, 33333)  # Escenario 3: redondeo del descuento.
 
+EVENTO_PAGO = "demo-pago"
+RESERVA_PAGO = "demo-reserva-pago"
+DOCUMENTO_PAGO = "1053000111"
+
 # Identificador, nombre, estado y localidades de cada evento.
 EVENTOS = [
+    (EVENTO_PAGO, NOMBRE, "publicado", [GENERAL]),
     # Evento de los antecedentes, sin reservas: escenarios 1-3, 6, 9, 12, 13, 15 y 16.
     ("demo-concierto", NOMBRE, "publicado", [GENERAL, PREFERENCIAL, PALCO]),
     # Compradores que ya tienen reservas o boletas: escenarios 4, 5, 7, 8, 17 y 18.
@@ -90,6 +95,7 @@ COMPRADORES = [
 
 # Reservas ya hechas: evento, localidad, documento, cantidad, estado y si usó el descuento de estudiante.
 RESERVAS = [
+    (EVENTO_PAGO, "General", DOCUMENTO_PAGO, 2, "vigente", False),
     ("demo-con-reservas", "General", "1053000666", 1, "vigente", True),
     ("demo-con-reservas", "General", "1053000777", 1, "vencida", True),
     ("demo-con-reservas", "General", "1053000801", 2, "pagada", False),
@@ -114,6 +120,7 @@ RESERVAS = [
     ("demo-preferencial-5", "Preferencial", "1053000914", 3, "pagada", False),
 ]
 
+_pagos = table("pagos", column("identificador_reserva"))
 _eventos = table("eventos", column("identificador"), column("nombre"), column("lugar"), column("inicio"), column("estado"))
 _localidades = table(
     "localidades",
@@ -159,6 +166,11 @@ def main() -> None:
 
 def borrar_demostracion(conexion: Connection) -> None:
     identificadores = [evento[0] for evento in EVENTOS]
+    if inspect(conexion).has_table("pagos"):
+        reservas_demo = _reservas.select().with_only_columns(_reservas.c.identificador).where(
+            _reservas.c.identificador_evento.in_(identificadores)
+        )
+        conexion.execute(delete(_pagos).where(_pagos.c.identificador_reserva.in_(reservas_demo)))
     conexion.execute(delete(_reservas).where(_reservas.c.identificador_evento.in_(identificadores)))
     conexion.execute(delete(_localidades).where(_localidades.c.identificador_evento.in_(identificadores)))
     conexion.execute(delete(_eventos).where(_eventos.c.identificador.in_(identificadores)))
@@ -182,9 +194,13 @@ def cargar_demostracion(conexion: Connection) -> None:
             localidades[(identificador_evento, nombre_localidad)] = (clave, precio)
 
     contactos = {documento: (correo, celular) for documento, correo, celular, _ in COMPRADORES}
-    for numero, (identificador_evento, nombre_localidad, documento, cantidad, estado, descuento) in enumerate(
-        RESERVAS, start=1
-    ):
+    numero = 0
+    for identificador_evento, nombre_localidad, documento, cantidad, estado, descuento in RESERVAS:
+        if identificador_evento == EVENTO_PAGO:
+            identificador = RESERVA_PAGO
+        else:
+            numero += 1
+            identificador = f"demo-reserva-{numero:02d}"
         clave, precio = localidades[(identificador_evento, nombre_localidad)]
         correo, celular = contactos[documento]
         # Las vigentes se crean a la hora de los antecedentes y vencen a los 10 minutos.
@@ -194,7 +210,7 @@ def cargar_demostracion(conexion: Connection) -> None:
         valor = precio * cantidad - (precio // 2 if descuento else 0)
         conexion.execute(
             insert(_reservas).values(
-                identificador=f"demo-reserva-{numero:02d}",
+                identificador=identificador,
                 identificador_evento=identificador_evento,
                 identificador_localidad=clave,
                 documento=documento,
@@ -231,6 +247,7 @@ def mostrar_resumen(conexion: Connection) -> None:
     ).all()
 
     print(f"Datos de demostración cargados. Inicio de los eventos: {INICIO:%Y-%m-%d %H:%M}.")
+    print(f"CU-05 (a las 10:03): reserva {RESERVA_PAGO}, documento {DOCUMENTO_PAGO}.")
     print(f"Ponga el reloj controlable en {AHORA:%Y-%m-%d %H:%M}.\n")
     print(f"{'Evento':<22} {'Estado':<10} {'Localidad':<13} {'Aforo':>5} {'Precio':>7} {'Cupo':>5}")
     for fila in filas:
