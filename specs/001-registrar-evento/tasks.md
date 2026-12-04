@@ -40,7 +40,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-05 Definir el DTO de una localidad
+- [x] T-05 Definir el DTO de una localidad
       Archivos: `src/hexagono/puertos/entrada/datos_localidad.py`
       Escenarios: 1, 2, 4, 5, 6
       Depende de: ninguna
