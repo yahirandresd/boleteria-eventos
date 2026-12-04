@@ -14,7 +14,7 @@
 ## Arquitectura
 
 - Estructura general: un solo proceso web (ver `docs/adr/ADR-001-estilo-arquitectonico.md`).
-- Organización interna del código: hexagonal (ADR-001, propuesto), según `docs/vistas/03-desarrollo.md`.
+- Organización interna del código: hexagonal (ADR-001, aceptado), según `docs/vistas/03-desarrollo.md`.
 - Regla de dependencia: `src/hexagono/` no importa `adaptadores/`, `configuracion/` ni bibliotecas externas.
 - Puertos: clases abstractas (`ABC`) en `src/hexagono/puertos/entrada/` y `src/hexagono/puertos/salida/`.
 - El núcleo no lee la hora ni genera códigos: usa los puertos `Reloj` y `GeneradorCodigos` (ADR-007, ADR-008).
