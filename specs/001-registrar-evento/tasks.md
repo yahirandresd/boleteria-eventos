@@ -8,7 +8,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el rechazo del registro de un evento
+- [x] T-01 Definir el rechazo del registro de un evento
       Archivos: `src/hexagono/errores/error_registro_evento.py`
       Escenarios: 3–7
       Depende de: ninguna
