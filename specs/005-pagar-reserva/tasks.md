@@ -184,7 +184,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-16 Enrutar el cobro con la pasarela activa
+- [x] T-16 Enrutar el cobro con la pasarela activa
       Archivos: `src/adaptadores/salida/pagos/enrutador_pasarelas.py`
       Escenarios: 1–3, 12, 13
       Depende de: T-08, T-14, T-15
