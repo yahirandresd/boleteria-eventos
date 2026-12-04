@@ -192,7 +192,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-17 Traducir la falta de respuesta de la pasarela a pago pendiente
+- [x] T-17 Traducir la falta de respuesta de la pasarela a pago pendiente
       Archivos: `src/adaptadores/salida/pagos/enrutador_pasarelas.py`
       Escenarios: 11
       Depende de: T-16
