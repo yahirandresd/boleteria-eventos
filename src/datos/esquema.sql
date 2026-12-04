@@ -1,4 +1,4 @@
--- Esquema de PostgreSQL para eventos, localidades, reservas y pagos (CU-04 T-21, CU-05 T-12).
+-- Esquema de PostgreSQL para eventos, localidades, reservas y pagos (CU-04 T-21, CU-01 T-10, CU-05 T-12).
 -- Se aplica sobre una base vacía. Sin migraciones: un cambio obliga a recrear la base (ADR-011, DT-06).
 -- Valores en pesos enteros. Fechas y horas con zona horaria; el núcleo trabaja en hora de Colombia (ADR-008).
 
@@ -20,7 +20,9 @@ CREATE TABLE localidades (
     aforo                INTEGER NOT NULL,
     precio               INTEGER NOT NULL,
     -- Permite que una reserva exija que su localidad sea del mismo evento.
-    UNIQUE (identificador_evento, identificador)
+    UNIQUE (identificador_evento, identificador),
+    -- El nombre de la localidad no se repite dentro de su evento (CU-01 T-10, S-13, ADR-004).
+    UNIQUE (identificador_evento, nombre)
 );
 
 -- Cada reserva guarda el documento del comprador, que cuenta para el límite de 4 boletas
