@@ -1,6 +1,6 @@
 # Validación manual de CU-04 · Reservar boletas
 
-Pendiente de ejecución de punta a punta. T-30 debe aportar los datos de demostración y T-35 debe conectar la aplicación. Los resultados esperados corresponden a los 18 escenarios de [spec.md](spec.md).
+Se ejecutaron los 18 escenarios de [spec.md](spec.md) con la aplicación ASGI y PostgreSQL local. El registro indica las variaciones de horario y el alcance de la medición de vencimiento.
 
 ## Preparación
 
@@ -40,7 +40,7 @@ Registrar la fecha, el commit y la configuración utilizados. Por cada escenario
 
 Con el código de main en 98d512e, Python 3.10.7 y repositorios en memoria, se comprobó el redondeo de medio peso, el descuento aplicado una sola vez mientras la reserva sigue vigente y su recuperación al vencer. También se conservaron los contactos por reserva y se verificaron los rechazos por cantidad inválida, dato faltante, falla del SIA, límite por documento, falta de cupo y llegada a la hora de inicio. En los rechazos no se agregó ninguna reserva.
 
-Quedan pendientes la ejecución de los 18 escenarios con la aplicación compuesta, la concurrencia en PostgreSQL y la medición de la demostración.
+Las comprobaciones siguientes amplían esta evidencia con la aplicación compuesta y PostgreSQL.
 
 ## Comprobación de los escenarios 6 y 16 con la aplicación compuesta
 
@@ -90,3 +90,16 @@ Se usó la aplicación ASGI del commit 98d512e con PostgreSQL local, SIA simulad
 | 5 | Con el descuento anterior vencido, la nueva boleta de General quedó en 20000. |
 
 Las diez solicitudes devolvieron HTTP 200 y una reserva vigente. PostgreSQL confirmó la cantidad, el valor y si se había aplicado el descuento en cada registro.
+
+## Límites, concurrencia y contactos
+
+Validación con la aplicación ASGI del commit 98d512e y PostgreSQL local. Se usaron documentos ficticios y las 11:10 para los escenarios de concurrencia.
+
+| Escenario | Resultado observado |
+|---|---|
+| 7 | Una solicitud aceptada y tres rechazadas. Solo se aceptó la combinación de dos boletas pagadas, una vigente y una solicitada. |
+| 8 | Con cuatro boletas ya vencidas, la nueva solicitud de cuatro se aceptó. |
+| 9 | Dos solicitudes simultáneas de tres boletas con el mismo documento, en General y Preferencial. Una obtuvo HTTP 200 y la otra HTTP 400 por el límite. PostgreSQL registró una reserva nueva de tres boletas. |
+| 11 | Veinte solicitudes simultáneas por cinco cupos en Preferencial. Cinco obtuvieron HTTP 200 y quince HTTP 400 por falta de cupo. PostgreSQL registró 20 de 20 boletas ocupadas al sumar las 15 pagadas iniciales y las cinco nuevas. |
+| 13 | HTTP 200 a las 18:59:59 y HTTP 400 a las 19:00:00. PostgreSQL confirmó que el rechazo no creó una reserva. |
+| 18 | Las dos solicitudes con el mismo documento obtuvieron HTTP 200. PostgreSQL conservó el correo y el celular de cada una. |
