@@ -10,7 +10,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el rechazo de la publicación de un evento
+- [x] T-01 Definir el rechazo de la publicación de un evento
       Archivos: `src/hexagono/errores/error_publicacion_evento.py`
       Escenarios: 3–6
       Depende de: ninguna
