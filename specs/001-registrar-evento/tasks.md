@@ -92,7 +92,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Iteración: 1
       Nota: si el esquema ya estaba aplicado, la base se recrea (DT-06).
 
-- [ ] T-11 Guardar el evento y sus localidades en PostgreSQL
+- [x] T-11 Guardar el evento y sus localidades en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1, 2
       Depende de: T-04, T-10, CU-04 T-22
