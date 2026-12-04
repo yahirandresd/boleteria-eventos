@@ -40,29 +40,29 @@ Dos personas usan el sistema: el comprador y el organizador. Se relaciona con tr
 
 ## 5. Vistas (4+1)
 
-[Lógica](vistas/01-logica.md) | [Desarrollo](vistas/03-desarrollo.md) | Procesos: pendiente (iteración 1) | [Física](vistas/04-fisica.md)
+[Lógica](vistas/01-logica.md) | [Procesos](vistas/02-procesos.md) | [Desarrollo](vistas/03-desarrollo.md) | [Física](vistas/04-fisica.md)
 
-Escenarios (+1): pendientes (iteración 1). Inventario en [drivers.md](drivers.md#6-escenarios-1).
-
-[Vista de procesos](vistas/02-procesos.md)
+El [inventario de escenarios (+1)](drivers.md#6-escenarios-1) enlaza los diagramas de secuencia integrados e indica cuáles faltan.
 
 ### Matriz de cobertura
 
+La marca ✓ indica que la vista documenta el elemento. Cuando una fila agrupa varios elementos, la celda identifica los que cubre esa vista.
+
 | Driver o ADR | Lógica | Desarrollo | Procesos | Física |
 |--------------|:------:|:----------:|:--------:|:------:|
-| CU-04 a CU-09 (primarios) | ✓ | ✓ | pendiente | |
+| CU-04 a CU-09 (primarios) | ✓ | ✓ | CU-04 y CU-08. CU-05 descrito según el plan. | |
 | EAC-01, EAC-02 | | ✓ | | |
-| EAC-03 | ✓ | ✓ | pendiente | |
+| EAC-03 | ✓ | ✓ | ✓ | |
 | EAC-04 | ✓ | ✓ | pendiente | |
-| EAC-05 | ✓ | ✓ | | |
+| EAC-05 | ✓ | ✓ | ✓ | |
 | EAC-06 | ✓ | ✓ | | |
 | EAC-07 | ✓ | ✓ | pendiente | |
 | RT-01, RT-04, RT-05 | | ✓ | | |
-| RT-02 | | ✓ | | pendiente |
-| RT-03 | ✓ | ✓ | | |
-| ADR-001, ADR-006, ADR-008, ADR-009, ADR-010 | ✓ | ✓ | pendiente | |
-| ADR-002, ADR-003, ADR-004, ADR-005, ADR-007 | | ✓ | | |
-| ADR-011 | | ✓ | | pendiente |
+| RT-02 | | ✓ | | ✓ |
+| RT-03 | ✓ | ✓ | ✓ | |
+| ADR-001, ADR-006, ADR-008, ADR-009, ADR-010 | ✓ | ✓ | ADR-001 y ADR-008. Flujo inmediato de ADR-006 descrito según el plan. | ADR-001 |
+| ADR-002, ADR-003, ADR-004, ADR-005, ADR-007 | | ✓ | ADR-005 | ADR-002, ADR-003 y ADR-004 |
+| ADR-011 | | ✓ | | ✓ |
 
 RT-06, RN-01, RN-02 y RN-03 no tienen elemento en una vista: se verifican en los ADR y en el proceso.
 
