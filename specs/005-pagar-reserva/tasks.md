@@ -100,7 +100,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-06 Validar documento, vigencia, cierre de venta y estado de la reserva
+- [x] T-06 Validar documento, vigencia, cierre de venta y estado de la reserva
       Archivos: `src/hexagono/aplicacion/servicio_pagar_reserva.py`
       Escenarios: 6–10
       Depende de: T-05, T-10, CU-04 T-14, CU-04 T-15, CU-04 T-16, CU-04 T-18
