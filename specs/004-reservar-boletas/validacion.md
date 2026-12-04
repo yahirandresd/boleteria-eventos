@@ -111,3 +111,9 @@ Se probó el commit f396520 con Python 3.12.10, PostgreSQL 18.0 y las dependenci
 - Escenario 1. Cuatro boletas por 160000 pesos con vencimiento a las 10:10. La cartelera bajó de 100 a 96 cupos.
 - Escenario 11. Veinte peticiones simultáneas por cinco cupos devolvieron cinco HTTP 200 y quince HTTP 400. La base confirmó 20 boletas ocupadas contando las 15 pagadas iniciales.
 - Comprobación complementaria del vencimiento. Con la reserva de cuatro boletas del escenario 1, la cartelera mostró 96 cupos a las 10:09:59 y 100 a las 10:10. El avance del reloj y la consulta tardaron 0,062 s por HTTP local. Queda pendiente repetir el escenario 12 con sus dos boletas y los demás escenarios en Python 3.12.
+
+### Rechazos con Python 3.12
+
+En el mismo commit f396520, con Python 3.12.10, Uvicorn y PostgreSQL 18.0 en un esquema temporal nuevo, se repitieron los escenarios 6, 10, 14, 15, 16 y 17. Las once solicitudes devolvieron HTTP 400 y el mensaje esperado para cantidades inválidas, falta de cupo, evento fuera de venta, falta de respuesta del SIA, datos faltantes o límite por documento.
+
+La solicitud por falta de respuesta del SIA tardó 5,016 s. General conservó sus 100 cupos, Preferencial conservó su único cupo en el evento de prueba y PostgreSQL mantuvo las 21 reservas iniciales.
