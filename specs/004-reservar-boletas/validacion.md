@@ -103,3 +103,11 @@ Validación con la aplicación ASGI del commit 98d512e y PostgreSQL local. Se us
 | 11 | Veinte solicitudes simultáneas por cinco cupos en Preferencial. Cinco obtuvieron HTTP 200 y quince HTTP 400 por falta de cupo. PostgreSQL registró 20 de 20 boletas ocupadas al sumar las 15 pagadas iniciales y las cinco nuevas. |
 | 13 | HTTP 200 a las 18:59:59 y HTTP 400 a las 19:00:00. PostgreSQL confirmó que el rechazo no creó una reserva. |
 | 18 | Las dos solicitudes con el mismo documento obtuvieron HTTP 200. PostgreSQL conservó el correo y el celular de cada una. |
+
+## Reejecución parcial con Python 3.12
+
+Se probó el commit f396520 con Python 3.12.10, PostgreSQL 18.0 y las dependencias del repositorio. Las solicitudes HTTP llegaron a Uvicorn en loopback. Se usaron datos ficticios en un esquema temporal de PostgreSQL.
+
+- Escenario 1. Cuatro boletas por 160000 pesos con vencimiento a las 10:10. La cartelera bajó de 100 a 96 cupos.
+- Escenario 11. Veinte peticiones simultáneas por cinco cupos devolvieron cinco HTTP 200 y quince HTTP 400. La base confirmó 20 boletas ocupadas contando las 15 pagadas iniciales.
+- Comprobación complementaria del vencimiento. Con la reserva de cuatro boletas del escenario 1, la cartelera mostró 96 cupos a las 10:09:59 y 100 a las 10:10. El avance del reloj y la consulta tardaron 0,062 s por HTTP local. Queda pendiente repetir el escenario 12 con sus dos boletas y los demás escenarios en Python 3.12.
