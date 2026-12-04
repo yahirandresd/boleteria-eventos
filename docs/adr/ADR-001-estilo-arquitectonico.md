@@ -2,7 +2,7 @@
 
 ## Estado
 
-Propuesto (2026-11-29). Se acepta o se cambia en la iteración 1, después de la clase de arquitectura hexagonal.
+Aceptado (2026-12-03). Propuesto el 2026-11-29; el docente lo revisó en la iteración 1 y lo aprobó sin cambios.
 
 ## Contexto
 

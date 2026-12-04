@@ -1,6 +1,6 @@
 # Vista de desarrollo: hexágono, puertos y adaptadores
 
-> **Estado: borrador para revisión del equipo.** Muestra el estilo propuesto en [ADR-001](../adr/ADR-001-estilo-arquitectonico.md). Para programadores.
+> **Estado: borrador para revisión del equipo.** Muestra el estilo aceptado en [ADR-001](../adr/ADR-001-estilo-arquitectonico.md). Para programadores.
 
 ## 1. Presentación principal
 
