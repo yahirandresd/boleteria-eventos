@@ -54,3 +54,20 @@ Característica: Consultar estado de la reserva
       | r-8e14a2      | 1053000222 |
       |               | 1053000111 |
       | r-8e14a2      |            |
+
+  # Escenario 7
+  Escenario: Consultar una reserva vigente sin intentos de pago
+    Dado que son las "2026-12-10 10:05" y el comprador aún no inició el pago de la reserva
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva está vigente y que todavía no ha iniciado un pago
+    Y no se muestran boletas emitidas
+
+  # Escenario 8
+  Escenario: Consultar una reserva con un primer pago rechazado y un reintento pendiente
+    Dado que son las "2026-12-10 10:05" y el primer intento de pago fue rechazado
+    Y que el comprador volvió a intentar el pago y ese intento quedó pendiente
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva está vigente y que el intento actual sigue pendiente
+    Y no se muestran boletas emitidas
+
+  # [NECESITA ACLARACIÓN: Si hay varios intentos y ninguno está pendiente, ¿la consulta muestra solo el último intento o presenta el historial?]
