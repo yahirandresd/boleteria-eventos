@@ -52,3 +52,17 @@ El 4 de diciembre de 2026 se ejecutaron las solicitudes contra la aplicación AS
 | 16 | Omitir por separado documento, correo y celular devolvió HTTP 400 e identificó el campo omitido en cada respuesta. |
 
 La consulta a PostgreSQL devolvió 0 reservas de demo-concierto antes y después de las seis solicitudes. Queda pendiente comprobar el cupo del escenario 6 y ejecutar los demás escenarios de punta a punta.
+
+## Comprobación adicional de rechazos y cupo
+
+Con la misma aplicación ASGI y base local, se fijó el reloj de demostración al 10 de diciembre de 2026 a las 10:00, hora de Colombia.
+
+| Escenario | Resultado observado |
+|---|---|
+| 6 | Se repitieron los tres rechazos y la cartelera confirmó 100 cupos en General. |
+| 10 | Solicitar dos boletas con un solo cupo en Preferencial devolvió HTTP 400 por falta de cupo. La cartelera siguió mostrando un cupo. |
+| 14 | Los eventos en borrador y cancelado devolvieron HTTP 400 e indicaron que no estaban a la venta. |
+| 15 | El SIA simulado registró la falta de respuesta a los cinco segundos. La solicitud devolvió HTTP 400 con el mensaje para reintentar en 5,03 s y General conservó sus 100 cupos. |
+| 17 | Cambiar el correo con el mismo documento y cuatro boletas vigentes devolvió HTTP 400 por superar el límite por evento. |
+
+Los recuentos de reservas por evento en PostgreSQL coincidieron antes y después de las ocho solicitudes.
