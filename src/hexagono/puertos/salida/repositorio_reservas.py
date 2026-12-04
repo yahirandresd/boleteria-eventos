@@ -6,6 +6,11 @@ from hexagono.dominio.reserva import Reserva
 
 class RepositorioReservas(ABC):
     @abstractmethod
+    def obtener_por_identificador(self, identificador: str) -> Reserva | None:
+        """Devuelve la reserva en cualquier estado, o None si no existe."""
+        raise NotImplementedError
+
+    @abstractmethod
     def listar_por_evento(self, identificador_evento: str) -> list[Reserva]:
         """Devuelve las reservas del evento para calcular cupo, limite y descuento."""
         raise NotImplementedError
