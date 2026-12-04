@@ -110,10 +110,24 @@ Se probó el commit f396520 con Python 3.12.10, PostgreSQL 18.0 y las dependenci
 
 - Escenario 1. Cuatro boletas por 160000 pesos con vencimiento a las 10:10. La cartelera bajó de 100 a 96 cupos.
 - Escenario 11. Veinte peticiones simultáneas por cinco cupos devolvieron cinco HTTP 200 y quince HTTP 400. La base confirmó 20 boletas ocupadas contando las 15 pagadas iniciales.
-- Comprobación complementaria del vencimiento. Con la reserva de cuatro boletas del escenario 1, la cartelera mostró 96 cupos a las 10:09:59 y 100 a las 10:10. El avance del reloj y la consulta tardaron 0,062 s por HTTP local. Queda pendiente repetir el escenario 12 con sus dos boletas y los demás escenarios en Python 3.12.
+- Comprobación complementaria del vencimiento. Con la reserva de cuatro boletas del escenario 1, la cartelera mostró 96 cupos a las 10:09:59 y 100 a las 10:10. El avance del reloj y la consulta tardaron 0,062 s por HTTP local. La ronda final, documentada más abajo, repitió el escenario de dos boletas y los demás escenarios pendientes.
 
 ### Rechazos con Python 3.12
 
 En el mismo commit f396520, con Python 3.12.10, Uvicorn y PostgreSQL 18.0 en un esquema temporal nuevo, se repitieron los escenarios 6, 10, 14, 15, 16 y 17. Las once solicitudes devolvieron HTTP 400 y el mensaje esperado para cantidades inválidas, falta de cupo, evento fuera de venta, falta de respuesta del SIA, datos faltantes o límite por documento.
 
 La solicitud por falta de respuesta del SIA tardó 5,016 s. General conservó sus 100 cupos, Preferencial conservó su único cupo en el evento de prueba y PostgreSQL mantuvo las 21 reservas iniciales.
+
+### Escenarios restantes con Python 3.12
+
+Se completó la ejecución de los 18 escenarios en el commit f396520 con Python 3.12.10, Uvicorn por HTTP local y PostgreSQL 18.0. Esta última ronda comenzó con un esquema temporal nuevo. En los ejemplos de descuentos se usaron también las 10:20 y las 10:30 para separar las reservas previas.
+
+| Escenario | Resultado observado |
+|---|---|
+| 2 y 3 | Los seis totales de clasificación fueron 20000, 100000, 56000, 136000, 60000 y 80000 pesos. En Palco se guardaron 23333 para egresado y 16667 para estudiante. |
+| 4 y 5 | Con descuento anterior vigente se guardaron 40000 pesos. Con el descuento anterior vencido se guardaron 20000. |
+| 7 y 8 | Solo se aceptó la combinación de dos pagadas, una vigente y una solicitada. La solicitud de cuatro boletas con cuatro previas vencidas también fue aceptada. |
+| 9 | Dos peticiones simultáneas por tres boletas en distintas localidades con el mismo documento produjeron un HTTP 200 y un HTTP 400 por el límite. PostgreSQL confirmó una reserva y tres boletas. |
+| 12 | Una reserva de dos boletas a las 10:00 dejó 98 cupos. A las 10:09:59 seguían en 98 y a las 10:10 volvieron a 100. El avance y la consulta tomaron 0,062 s por HTTP, con cero archivos de aplicación modificados. |
+| 13 | HTTP 200 a las 18:59:59 y HTTP 400 a las 19:00:00. PostgreSQL confirmó que no se creó una reserva para la solicitud rechazada. |
+| 18 | Dos solicitudes con el mismo documento devolvieron HTTP 200 y PostgreSQL conservó el correo y el celular de cada reserva. |
