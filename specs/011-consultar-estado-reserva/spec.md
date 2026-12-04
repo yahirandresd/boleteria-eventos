@@ -1,0 +1,73 @@
+# language: es
+# Traza: CU-11, ADR-009, ADR-008, DT-05
+# Fuentes: docs/drivers.md, docs/vistas/01-logica.md y docs/arquitectura.md.
+Característica: Consultar estado de la reserva
+  Como comprador
+  quiero consultar mi reserva con su identificador y mi documento
+  para saber si mi pago sigue pendiente y ver mis boletas cuando ya estén emitidas
+
+  Antecedentes:
+    Dado que la reserva "r-8e14a2" pertenece al comprador con documento "1053000111"
+    Y que la reserva apartó 2 boletas y vence a las "2026-12-10 10:10", hora de Colombia
+
+  # Escenario 1
+  Escenario: Consultar una reserva vigente con un pago pendiente
+    Dado que son las "2026-12-10 10:05" y el pago está en estado "pendiente"
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva está vigente y que el pago sigue pendiente
+    Y no se muestran boletas emitidas
+
+  # Escenario 2
+  Escenario: Consultar una reserva cuyo único intento de pago fue rechazado
+    Dado que son las "2026-12-10 10:05" y el único intento de pago fue rechazado
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que el pago fue rechazado y que la reserva sigue vigente hasta las "2026-12-10 10:10"
+
+  # Escenario 3
+  Escenario: Consultar una reserva vencida cuyo pago sigue pendiente
+    Dado que son las "2026-12-10 10:10" y la pasarela aún no confirmó el pago
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva está vencida y que el pago sigue pendiente
+
+  # Escenario 4
+  Escenario: Ver las boletas emitidas aunque haya fallado su envío
+    Dado que el pago fue aprobado y se emitieron las 2 boletas de la reserva
+    Y que el comprador no recibió el aviso por una falla de envío
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva está pagada
+    Y puede ver las 2 boletas emitidas para esa reserva
+
+  # Escenario 5
+  Escenario: Consultar una reserva anulada
+    Dado que se canceló el evento y la reserva quedó en estado "anulada"
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva está anulada
+
+  # Escenario 6
+  Esquema del escenario: Rechazar una consulta sin la identificación de la reserva
+    Cuando se consulta la reserva con el identificador "<identificador>" y el documento "<documento>"
+    Entonces no se muestra el estado de la reserva, sus pagos ni sus boletas
+
+    Ejemplos:
+      | identificador | documento  |
+      | inexistente   | 1053000111 |
+      | r-8e14a2      | 1053000222 |
+      |               | 1053000111 |
+      | r-8e14a2      |            |
+
+  # Escenario 7
+  Escenario: Consultar una reserva vigente sin intentos de pago
+    Dado que son las "2026-12-10 10:05" y el comprador aún no inició el pago de la reserva
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva está vigente y que todavía no ha iniciado un pago
+    Y no se muestran boletas emitidas
+
+  # Escenario 8
+  Escenario: Consultar una reserva con un primer pago rechazado y un reintento pendiente
+    Dado que son las "2026-12-10 10:05" y el primer intento de pago fue rechazado
+    Y que el comprador volvió a intentar el pago y ese intento quedó pendiente
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva está vigente y que el intento actual sigue pendiente
+    Y no se muestran boletas emitidas
+
+  # [NECESITA ACLARACIÓN: Si hay varios intentos y ninguno está pendiente, ¿la consulta muestra solo el último intento o presenta el historial?]
