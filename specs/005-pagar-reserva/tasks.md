@@ -241,7 +241,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-23 Componer el servicio, la pasarela y la web en `main.py`
+- [x] T-23 Componer el servicio, la pasarela y la web en `main.py`
       Archivos: `src/main.py`
       Escenarios: 1–13
       Depende de: T-11, T-17, T-18, T-20, T-21, T-22, T-27, T-32, CU-04 T-35
