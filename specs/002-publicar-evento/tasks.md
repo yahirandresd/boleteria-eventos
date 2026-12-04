@@ -37,7 +37,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: si la lectura con bloqueo de CU-04 T-14 no indica que el evento no existe, esta tarea lo agrega.
 
-- [ ] T-04 Definir el DTO de solicitud de publicación
+- [x] T-04 Definir el DTO de solicitud de publicación
       Archivos: `src/hexagono/puertos/entrada/solicitud_publicacion_evento.py`
       Escenarios: 1, 3–6
       Depende de: ninguna
