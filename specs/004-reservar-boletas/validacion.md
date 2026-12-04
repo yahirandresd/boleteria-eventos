@@ -41,3 +41,14 @@ Registrar la fecha, el commit y la configuración utilizados. Por cada escenario
 Con el código de main en 98d512e, Python 3.10.7 y repositorios en memoria, se comprobó el redondeo de medio peso, el descuento aplicado una sola vez mientras la reserva sigue vigente y su recuperación al vencer. También se conservaron los contactos por reserva y se verificaron los rechazos por cantidad inválida, dato faltante, falla del SIA, límite por documento, falta de cupo y llegada a la hora de inicio. En los rechazos no se agregó ninguna reserva.
 
 Quedan pendientes la ejecución de los 18 escenarios con la aplicación compuesta, la concurrencia en PostgreSQL y la medición de la demostración.
+
+## Comprobación de los escenarios 6 y 16 con la aplicación compuesta
+
+El 4 de diciembre de 2026 se ejecutaron las solicitudes contra la aplicación ASGI de 98d512e, con Python 3.10.7 y PostgreSQL 18 local en el puerto 5433, usando datos ficticios.
+
+| Escenario | Resultado observado |
+|---|---|
+| 6 | Las cantidades 0, -1 y 5 devolvieron HTTP 400 y el mensaje de cantidad permitida entre 1 y 4. |
+| 16 | Omitir por separado documento, correo y celular devolvió HTTP 400 e identificó el campo omitido en cada respuesta. |
+
+La consulta a PostgreSQL devolvió 0 reservas de demo-concierto antes y después de las seis solicitudes. Queda pendiente comprobar el cupo del escenario 6 y ejecutar los demás escenarios de punta a punta.
