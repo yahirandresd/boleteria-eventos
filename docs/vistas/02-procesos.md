@@ -26,6 +26,10 @@ FastAPI inicia la tarea periódica durante el arranque. La tarea ejecuta una pri
 
 En cada revisión, el servicio abre su propia transacción, consulta el mismo puerto Reloj que usa el servicio de reserva y cambia a vencidas las reservas vigentes cuya hora de vencimiento ya se alcanzó. El cálculo de cupo ya excluye una reserva cuya vigencia terminó aunque la tarea periódica todavía no haya actualizado su estado.
 
+## Pago previsto en CU-05
+
+El plan de CU-05 guarda el intento pendiente y confirma la transacción antes de llamar a la pasarela. La llamada ocurre fuera de la transacción. Al recibir un resultado inmediato, ProcesarResultadoPago abre otra unidad de trabajo para aplicar el resultado y bloquear el evento. Este flujo corresponde al [plan de CU-05](../../specs/005-pagar-reserva/plan.md) y queda pendiente de validación tras la integración del servicio.
+
 ## Referencias
 
 - [ADR-001: estilo arquitectónico](../adr/ADR-001-estilo-arquitectonico.md)

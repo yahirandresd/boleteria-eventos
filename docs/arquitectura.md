@@ -44,6 +44,8 @@ Dos personas usan el sistema: el comprador y el organizador. Se relaciona con tr
 
 Escenarios (+1): pendientes (iteración 1). Inventario en [drivers.md](drivers.md#6-escenarios-1).
 
+[Vista de procesos](vistas/02-procesos.md)
+
 ### Matriz de cobertura
 
 | Driver o ADR | Lógica | Desarrollo | Procesos | Física |
