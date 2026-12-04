@@ -108,11 +108,13 @@ Para aplicar una respuesta inmediata de la pasarela, `PagarReserva` invoca `Proc
 
 ## 4. Comportamiento
 
-Pendiente: diagramas de secuencia ESC-01 a ESC-06 (iteración 1).
+Los diagramas de secuencia disponibles y el estado de los demás figuran en el [inventario de escenarios (+1)](../drivers.md#6-escenarios-1).
 
 ## 5. Vistas relacionadas
 
-- [Lógica](01-logica.md): las entidades de `dominio/`.
+- [Lógica](01-logica.md) describe las entidades de `dominio/`.
+- [Procesos](02-procesos.md) explica la concurrencia, las transacciones y la tarea periódica.
+- [Física](04-fisica.md) muestra el despliegue de demostración.
 
 ## Comprobación
 
