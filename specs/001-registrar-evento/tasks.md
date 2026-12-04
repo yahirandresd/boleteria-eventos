@@ -32,7 +32,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-04 Agregar la operación para guardar un evento nuevo al puerto de eventos
+- [x] T-04 Agregar la operación para guardar un evento nuevo al puerto de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1, 2
       Depende de: CU-04 T-14
