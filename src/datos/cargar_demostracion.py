@@ -5,7 +5,7 @@ Uso, desde la raíz del repositorio y con el esquema ya aplicado (`src/datos/esq
     python src/datos/cargar_demostracion.py
 
 La conexión sale de `DATABASE_URL`, del entorno o del archivo `.env` (ADR-007, ADR-011), por ejemplo
-`postgresql+psycopg://boleteria:boleteria@localhost:5432/boleteria`.
+`postgresql+psycopg://boleteria:boleteria@127.0.0.1:5433/boleteria`, el mismo valor de `.env.example`.
 
 Se puede ejecutar todas las veces que haga falta: cada ejecución borra los eventos de demostración
 (los de identificador `demo-...`), sus localidades y todas sus reservas, también las que se crearon
