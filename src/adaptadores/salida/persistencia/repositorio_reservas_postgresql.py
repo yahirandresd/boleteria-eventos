@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Connection, column, insert, select, table, update
+from sqlalchemy import Connection, Row, column, insert, select, table, update
 
 from hexagono.dominio.comprador import Comprador
 from hexagono.dominio.estado_evento import EstadoEvento
@@ -63,6 +63,50 @@ class RepositorioReservasPostgresql(RepositorioReservas):
 
     def listar_por_evento(self, identificador_evento: str) -> list[Reserva]:
         """Lee las reservas candidatas para el cupo, con su estado y vencimiento."""
+        contexto = self._cargar_evento_y_localidades(identificador_evento)
+        if contexto is None:
+            return []
+        evento, localidades = contexto
+
+        filas_reservas = self._conexion.execute(
+            select(
+                _reservas.c.identificador,
+                _reservas.c.identificador_localidad,
+                _reservas.c.documento,
+                _reservas.c.correo,
+                _reservas.c.celular,
+                _reservas.c.cantidad,
+                _reservas.c.creacion,
+                _reservas.c.vencimiento,
+                _reservas.c.estado,
+                _reservas.c.valor,
+                _reservas.c.descuento_aplicado,
+            )
+            .where(
+                _reservas.c.identificador_evento == identificador_evento,
+                _reservas.c.estado.in_(_ESTADOS_QUE_CUENTAN),
+            )
+            .order_by(_reservas.c.creacion, _reservas.c.identificador)
+        ).all()
+
+        return [self._crear_reserva(fila, evento, localidades) for fila in filas_reservas]
+
+    def obtener_por_identificador(self, identificador: str) -> Reserva | None:
+        fila = self._conexion.execute(
+            select(_reservas).where(_reservas.c.identificador == identificador)
+        ).one_or_none()
+        if fila is None:
+            return None
+
+        contexto = self._cargar_evento_y_localidades(fila.identificador_evento)
+        if contexto is None:
+            return None
+        evento, localidades = contexto
+        return self._crear_reserva(fila, evento, localidades)
+
+    def _cargar_evento_y_localidades(
+        self, identificador_evento: str
+    ) -> tuple[Evento, dict[int, Localidad]] | None:
         fila_evento = self._conexion.execute(
             select(
                 _eventos.c.identificador,
@@ -74,7 +118,7 @@ class RepositorioReservasPostgresql(RepositorioReservas):
         ).one_or_none()
 
         if fila_evento is None:
-            return []
+            return None
 
         filas_localidades = self._conexion.execute(
             select(
@@ -102,46 +146,27 @@ class RepositorioReservasPostgresql(RepositorioReservas):
             localidades=list(localidades.values()),
         )
 
-        filas_reservas = self._conexion.execute(
-            select(
-                _reservas.c.identificador,
-                _reservas.c.identificador_localidad,
-                _reservas.c.documento,
-                _reservas.c.correo,
-                _reservas.c.celular,
-                _reservas.c.cantidad,
-                _reservas.c.creacion,
-                _reservas.c.vencimiento,
-                _reservas.c.estado,
-                _reservas.c.valor,
-                _reservas.c.descuento_aplicado,
-            )
-            .where(
-                _reservas.c.identificador_evento == identificador_evento,
-                _reservas.c.estado.in_(_ESTADOS_QUE_CUENTAN),
-            )
-            .order_by(_reservas.c.creacion, _reservas.c.identificador)
-        ).all()
+        return evento, localidades
 
-        return [
-            Reserva(
-                identificador=fila.identificador,
-                evento=evento,
-                localidad=localidades[fila.identificador_localidad],
-                comprador=Comprador(
-                    documento=fila.documento,
-                    correo=fila.correo,
-                    celular=fila.celular,
-                ),
-                cantidad=fila.cantidad,
-                creacion=fila.creacion,
-                vencimiento=fila.vencimiento,
-                estado=EstadoReserva(fila.estado),
-                valor=fila.valor,
-                descuento_aplicado=fila.descuento_aplicado,
-            )
-            for fila in filas_reservas
-        ]
+    @staticmethod
+    def _crear_reserva(fila: Row, evento: Evento, localidades: dict[int, Localidad]) -> Reserva:
+        return Reserva(
+            identificador=fila.identificador,
+            evento=evento,
+            localidad=localidades[fila.identificador_localidad],
+            comprador=Comprador(
+                documento=fila.documento,
+                correo=fila.correo,
+                celular=fila.celular,
+            ),
+            cantidad=fila.cantidad,
+            creacion=fila.creacion,
+            vencimiento=fila.vencimiento,
+            estado=EstadoReserva(fila.estado),
+            valor=fila.valor,
+            descuento_aplicado=fila.descuento_aplicado,
+
+        )
 
     def agregar(self, reserva: Reserva) -> None:
         # El núcleo reconoce la localidad por su nombre dentro del evento; la base, por su

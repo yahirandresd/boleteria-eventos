@@ -159,7 +159,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-32 Incorporar el repositorio de pagos a la transacción de PostgreSQL
+- [x] T-32 Incorporar el repositorio de pagos a la transacción de PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/unidad_de_trabajo_postgresql.py`
       Escenarios: 1–6, 9, 11
       Depende de: T-13, T-30, T-31, CU-04 T-24

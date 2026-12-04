@@ -1,4 +1,4 @@
--- Esquema de PostgreSQL para eventos, localidades, reservas y pagos (CU-04 T-21, CU-01 T-10, CU-05 T-12).
+-- Esquema de PostgreSQL para eventos, localidades, reservas y pagos (CU-04 T-21, CU-01 T-10, CU-05 T-12 y T-16).
 -- Se aplica sobre una base vacía. Sin migraciones: un cambio obliga a recrear la base (ADR-011, DT-06).
 -- Valores en pesos enteros. Fechas y horas con zona horaria; el núcleo trabaja en hora de Colombia (ADR-008).
 
@@ -65,3 +65,11 @@ CREATE TABLE pagos (
 -- Los pagos rechazados no cuentan: la reserva vigente se puede pagar de nuevo.
 CREATE UNIQUE INDEX pagos_un_pendiente_por_reserva ON pagos (identificador_reserva)
     WHERE estado = 'pendiente';
+
+-- Tabla del adaptador EnrutadorPasarelas, no del núcleo (CU-05 T-16, ADR-006): qué pasarela
+-- recibió cada referencia, para reembolsar con ella aunque la activa cambie. Se guarda antes
+-- de cobrar. Como no hay migraciones, agregarla obliga a recrear la base (DT-06).
+CREATE TABLE pasarelas_por_referencia (
+    referencia TEXT PRIMARY KEY,
+    pasarela   TEXT NOT NULL
+);
