@@ -142,7 +142,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-13 Leer y guardar pagos en PostgreSQL
+- [x] T-13 Leer y guardar pagos en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_pagos_postgresql.py`
       Escenarios: 1–6, 9, 11
       Depende de: T-05, T-09, T-12
