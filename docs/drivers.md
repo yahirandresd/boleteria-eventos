@@ -179,7 +179,7 @@ Las dependencias definen el orden dentro del backlog: CU-01, CU-02 y CU-03 habil
 
 | ID | Escenario | Origen | Por qué es escenario | Archivo en secuencias/ |
 |----|-----------|--------|----------------------|------------------------|
-| **ESC-01** | Reservar boletas | CU-04 | Caso primario; cubre EAC-03 | Pendiente (iteración 1) |
+| **ESC-01** | Reservar boletas | CU-04 | Caso primario; cubre EAC-03 | [Diagrama de secuencia](vistas/escenarios/esc-01-reservar-boletas.md) |
 | **ESC-02** | Pagar reserva | CU-05 | Caso primario; cubre EAC-01 | Pendiente (iteración 1) |
 | **ESC-03** | Procesar resultado del pago | CU-06 | Caso primario; cubre EAC-04 | Pendiente (iteración 1) |
 | **ESC-04** | Emitir y entregar boletas | CU-07 | Caso primario; cubre EAC-02 y EAC-07 | Pendiente (iteración 1) |
