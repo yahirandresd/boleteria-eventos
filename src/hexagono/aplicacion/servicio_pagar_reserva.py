@@ -20,4 +20,6 @@ def validar_reserva_para_pago(
         raise ErrorPago("La venta del evento cerró.")
     if not reserva.esta_vigente(ahora):
         raise ErrorPago("La reserva no está vigente.")
+    if unidad.pagos.obtener_pendiente(reserva.identificador) is not None:
+        raise ErrorPago("La reserva ya tiene un pago pendiente.")
     return reserva

@@ -108,7 +108,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-07 Bloquear un segundo intento mientras haya un pago pendiente
+- [x] T-07 Bloquear un segundo intento mientras haya un pago pendiente
       Archivos: `src/hexagono/aplicacion/servicio_pagar_reserva.py`
       Escenarios: 4, 5
       Depende de: T-06, T-30
