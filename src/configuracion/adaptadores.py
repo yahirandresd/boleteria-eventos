@@ -6,16 +6,18 @@ from os import getenv
 from typing import TypeVar
 
 from dotenv import load_dotenv
-from sqlalchemy import create_engine
+from sqlalchemy import Engine, create_engine
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
 
 from adaptadores.salida.codigos.generador_codigos_seguro import GeneradorCodigosSeguro
+from adaptadores.salida.pagos.enrutador_pasarelas import EnrutadorPasarelas
 from adaptadores.salida.persistencia.unidad_de_trabajo_postgresql import (
     UnidadDeTrabajoPostgresql,
 )
 from hexagono.puertos.salida.consulta_sia import ConsultaSia
 from hexagono.puertos.salida.generador_codigos import GeneradorCodigos
+from hexagono.puertos.salida.pasarela_pago import PasarelaPago
 from hexagono.puertos.salida.reloj import Reloj
 from hexagono.puertos.salida.unidad_de_trabajo import UnidadDeTrabajo
 
@@ -26,6 +28,7 @@ class Adaptadores:
     consulta_sia: ConsultaSia
     reloj: Reloj
     generador_codigos: GeneradorCodigos
+    motor: Engine
 
 
 Puerto = TypeVar("Puerto")
@@ -51,7 +54,24 @@ def cargar_adaptadores() -> Adaptadores:
     def crear_unidad_de_trabajo() -> UnidadDeTrabajo:
         return UnidadDeTrabajoPostgresql(motor)
 
-    return Adaptadores(crear_unidad_de_trabajo, consulta_sia, reloj, GeneradorCodigosSeguro())
+    return Adaptadores(crear_unidad_de_trabajo, consulta_sia, reloj, GeneradorCodigosSeguro(), motor)
+
+
+def cargar_pasarela_pago(motor: Engine) -> PasarelaPago:
+    """Carga PASARELAS como rutas de clase separadas por coma."""
+    load_dotenv()
+    rutas = [ruta.strip() for ruta in _valor_requerido("PASARELAS").split(",")]
+    if any(not ruta for ruta in rutas):
+        raise ValueError("PASARELAS contiene una ruta vacía.")
+    if len(set(rutas)) != len(rutas):
+        raise ValueError("PASARELAS contiene una ruta repetida.")
+
+    activa = _valor_requerido("PASARELA_ACTIVA")
+    if activa not in rutas:
+        raise ValueError("PASARELA_ACTIVA debe figurar en PASARELAS.")
+
+    pasarelas = {ruta: _instanciar_adaptador("PASARELAS", ruta, PasarelaPago) for ruta in rutas}
+    return EnrutadorPasarelas(pasarelas, activa, motor)
 
 
 def _valor_requerido(variable: str) -> str:
@@ -62,7 +82,10 @@ def _valor_requerido(variable: str) -> str:
 
 
 def _cargar_adaptador(variable: str, puerto: type[Puerto]) -> Puerto:
-    ruta = _valor_requerido(variable)
+    return _instanciar_adaptador(variable, _valor_requerido(variable), puerto)
+
+
+def _instanciar_adaptador(variable: str, ruta: str, puerto: type[Puerto]) -> Puerto:
     modulo, separador, nombre = ruta.rpartition(".")
     if not separador or not modulo or not nombre:
         raise ValueError(f"{variable}={ruta!r} debe ser la ruta completa de una clase.")

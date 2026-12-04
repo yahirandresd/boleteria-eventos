@@ -233,7 +233,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `SotoCarlos12`
       Iteración: 1
 
-- [ ] T-18 Cargar y validar `PASARELAS` y `PASARELA_ACTIVA`
+- [x] T-18 Cargar y validar `PASARELAS` y `PASARELA_ACTIVA`
       Archivos: `src/configuracion/adaptadores.py`
       Escenarios: 12, 13
       Depende de: T-08, T-16, CU-04 T-34
