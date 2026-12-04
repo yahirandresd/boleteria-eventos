@@ -83,7 +83,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
 
 ## Etapa 2: persistencia y adaptadores
 
-- [ ] T-10 Completar el esquema con nombre y lugar del evento y nombre de localidad único por evento
+- [x] T-10 Completar el esquema con nombre y lugar del evento y nombre de localidad único por evento
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1, 2, 6
       Depende de: CU-04 T-21
