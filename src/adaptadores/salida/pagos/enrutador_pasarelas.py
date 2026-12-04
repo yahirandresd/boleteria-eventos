@@ -1,4 +1,5 @@
 from collections.abc import Mapping
+from concurrent.futures import ThreadPoolExecutor, wait
 
 from sqlalchemy import Engine, column, insert, select, table
 from sqlalchemy.exc import SQLAlchemyError
@@ -7,6 +8,9 @@ from hexagono.dominio.estado_pago import EstadoPago
 from hexagono.dominio.pago import Pago
 from hexagono.errores.error_pago import ErrorPago
 from hexagono.puertos.salida.pasarela_pago import PasarelaPago
+
+# Si la pasarela no responde en este tiempo, el pago queda pendiente (escenario 11, S-17).
+SEGUNDOS_ESPERA_PASARELA = 10
 
 # Tabla propia de este adaptador en src/datos/esquema.sql: qué pasarela recibió cada referencia.
 _pasarelas_por_referencia = table(
@@ -26,6 +30,10 @@ class EnrutadorPasarelas(PasarelaPago):
     Antes de cobrar guarda en PostgreSQL qué pasarela recibe cada referencia, con SQLAlchemy Core
     (ADR-004). Así reembolsa con ella aunque después se reinicie el sistema con otra pasarela
     activa. El núcleo no conoce esa tabla: no distingue qué pasarela cobra (ADR-006).
+
+    Si la pasarela activa no responde en SEGUNDOS_ESPERA_PASARELA, devuelve el pago como pendiente
+    en vez de seguir esperando (escenario 11). Lo que devuelva o lance después se descarta: el
+    resultado real llega por la confirmación de CU-06 (DT-01).
     """
 
     def __init__(self, pasarelas: Mapping[str, PasarelaPago], activa: str, motor: Engine) -> None:
@@ -50,7 +58,30 @@ class EnrutadorPasarelas(PasarelaPago):
             raise ErrorPago(
                 f"No se pudo registrar la pasarela del cobro con referencia {pago.referencia}."
             ) from error
-        return self._pasarelas[self._activa].cobrar(pago)
+        return self._cobrar_con_espera(pago)
+
+    def _cobrar_con_espera(self, pago: Pago) -> tuple[str, EstadoPago]:
+        # El cobro corre en un hilo aparte para poder dejar de esperarlo a los 10 s: Python no
+        # permite interrumpir una llamada ya iniciada. Si la pasarela responde a tiempo, se devuelve
+        # su respuesta y sus errores se propagan igual que antes.
+        ejecutor = ThreadPoolExecutor(max_workers=1)
+        try:
+            cobro = ejecutor.submit(self._pasarelas[self._activa].cobrar, pago)
+            terminados, _ = wait([cobro], timeout=SEGUNDOS_ESPERA_PASARELA)
+            if cobro in terminados:
+                return cobro.result()
+
+            # La pasarela pudo haber cobrado (S-17). Se conserva la referencia sin reintentar.
+            print(
+                f"[Enrutador de pasarelas] La pasarela {self._activa!r} no respondió en "
+                f"{SEGUNDOS_ESPERA_PASARELA} s al cobro con referencia {pago.referencia}: "
+                "queda pendiente."
+            )
+            return pago.referencia, EstadoPago.PENDIENTE
+        finally:
+            # No espera al hilo: el comprador recibe la respuesta ya. Al apagar el sistema, Python
+            # sí espera a que terminen los cobros que sigan en curso.
+            ejecutor.shutdown(wait=False)
 
     def reembolsar(self, referencia: str) -> None:
         try:
