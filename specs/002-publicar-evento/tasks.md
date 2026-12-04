@@ -45,7 +45,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-05 Definir el DTO de resultado de la publicación
+- [x] T-05 Definir el DTO de resultado de la publicación
       Archivos: `src/hexagono/puertos/entrada/resultado_publicacion_evento.py`
       Escenarios: 1
       Depende de: ninguna
