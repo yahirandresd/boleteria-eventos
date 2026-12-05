@@ -2,8 +2,10 @@ import asyncio
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from adaptadores.entrada.periodico.vencer_reservas import TareaVencerReservas
 from adaptadores.entrada.web.cartelera import crear_router_cartelera
@@ -62,6 +64,7 @@ def crear_app() -> FastAPI:
             await proceso
 
     aplicacion = FastAPI(lifespan=ciclo_de_vida)
+    aplicacion.mount("/estaticos", StaticFiles(directory=Path(__file__).parent / "adaptadores" / "entrada" / "web" / "estaticos"), name="estaticos")
     aplicacion.include_router(crear_router_cartelera(consultar_cartelera))
     aplicacion.include_router(crear_router_reserva(reservar_boletas))
 
