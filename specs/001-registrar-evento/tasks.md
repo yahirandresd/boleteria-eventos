@@ -24,7 +24,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-03 Crear el evento en borrador con al menos una localidad, sin nombres repetidos e inicio futuro
+- [x] T-03 Crear el evento en borrador con al menos una localidad, sin nombres repetidos e inicio futuro
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 1, 2, 4, 6, 7
       Depende de: T-01, T-02, CU-04 T-01, CU-04 T-03
