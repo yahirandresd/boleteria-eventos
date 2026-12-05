@@ -2,7 +2,7 @@
 {% from "_macros.html" import mensaje, flecha, color_localidad, fecha_larga, pesos, icono %}
 {% set seccion = "organizador" %}
 
-{#  CU-01 T-12. El botón «Publicar» del resultado lo agrega CU-02 T-11. Contexto:
+{#  CU-01 T-12, con el botón «Publicar» de CU-02 T-11 en el resultado. Contexto:
       solicitud: lo que envió el organizador, para no perderlo si hay error
                  (nombre, fecha, hora_inicio, lugar, localidades: lista de {nombre, aforo, precio} o DatosLocalidad)
       error:     mensaje de ErrorRegistroEvento
@@ -11,7 +11,8 @@
     Las filas vacías no cuentan: las descarta la ruta (T-13), no la plantilla.
     Sin required ni min a propósito: el núcleo es quien rechaza un dato faltante o un aforo en 0
     (escenarios 3 y 5), y la plantilla no valida reglas del negocio.
-    Ruta fija propuesta, porque T-13 todavía no existe: /registro-evento. #}
+    Ruta fija propuesta, porque T-13 todavía no existe: /registro-evento.
+    «Publicar» envía identificador_evento por POST a /publicacion-evento (CU-02 T-10). #}
 
 {% block titulo %}{% if resultado is defined and resultado is not none %}Evento registrado{% else %}Registrar evento{% endif %}{% endblock %}
 
@@ -26,7 +27,10 @@
 </div>
 {{ mensaje("ok", "Evento registrado", " Todavía no aparece en la cartelera: publícalo cuando esté listo para la venta.") }}
 <div class="acciones mt-m">
-    {# CU-02 T-11 agrega aquí el botón «Publicar» (form POST a /publicacion-evento con identificador_evento). #}
+    <form method="post" action="/publicacion-evento">
+        <input type="hidden" name="identificador_evento" value="{{ resultado.identificador_evento }}">
+        <button type="submit" class="boton sobre-campo con-flecha">Publicar {{ flecha() }}</button>
+    </form>
     <a class="boton claro" href="/registro-evento">Registrar otro evento</a>
 </div>
 {% else %}
