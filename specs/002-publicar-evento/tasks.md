@@ -72,7 +72,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
 
 ## Etapa 2: persistencia
 
-- [ ] T-08 Guardar el estado del evento en PostgreSQL
+- [x] T-08 Guardar el estado del evento en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1, 6
       Depende de: T-03, CU-04 T-22
