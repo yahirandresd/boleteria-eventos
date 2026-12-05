@@ -102,7 +102,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
 
 ## Etapa 3: web y composición
 
-- [ ] T-12 Crear la plantilla del formulario con varias localidades y del resultado del registro
+- [x] T-12 Crear la plantilla del formulario con varias localidades y del resultado del registro
       Archivos: `src/adaptadores/entrada/web/plantillas/registro_evento.html`
       Escenarios: 1–7
       Depende de: T-07
