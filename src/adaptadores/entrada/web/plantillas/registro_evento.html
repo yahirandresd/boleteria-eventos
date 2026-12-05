@@ -26,7 +26,10 @@
 </div>
 {{ mensaje("ok", "Evento registrado", " Todavía no aparece en la cartelera: publícalo cuando esté listo para la venta.") }}
 <div class="acciones mt-m">
-    {# CU-02 T-11 agrega aquí el botón «Publicar» (form POST a /publicacion-evento con identificador_evento). #}
+    <form method="post" action="/publicar">
+        <input type="hidden" name="identificador_evento" value="{{ resultado.identificador_evento }}">
+        <button type="submit" class="boton">Publicar</button>
+    </form>
     <a class="boton claro" href="/registro-evento">Registrar otro evento</a>
 </div>
 {% else %}
