@@ -52,7 +52,7 @@ La marca ✓ indica que la vista documenta el elemento. Cuando una fila agrupa v
 
 | Driver o ADR | Lógica | Desarrollo | Procesos | Física |
 |--------------|:------:|:----------:|:--------:|:------:|
-| CU-04 a CU-09 (primarios) | ✓ | ✓ | CU-04 y CU-08. CU-05 descrito según el plan. | |
+| CU-04 a CU-09 (primarios) | ✓ | ✓ | CU-04, CU-05 y CU-08. | |
 | EAC-01, EAC-02 | | ✓ | | |
 | EAC-03 | ✓ | ✓ | ✓ | |
 | EAC-04 | ✓ | ✓ | pendiente | |
@@ -62,7 +62,7 @@ La marca ✓ indica que la vista documenta el elemento. Cuando una fila agrupa v
 | RT-01, RT-04, RT-05 | | ✓ | | |
 | RT-02 | | ✓ | | ✓ |
 | RT-03 | ✓ | ✓ | ✓ | |
-| ADR-001, ADR-006, ADR-008, ADR-009, ADR-010 | ✓ | ✓ | ADR-001 y ADR-008. Flujo inmediato de ADR-006 descrito según el plan. | ADR-001 |
+| ADR-001, ADR-006, ADR-008, ADR-009, ADR-010 | ✓ | ✓ | ADR-001 y ADR-008. Flujo inmediato de ADR-006 implementado en CU-05. | ADR-001 |
 | ADR-002, ADR-003, ADR-004, ADR-005, ADR-007 | | ✓ | ADR-005 | ADR-002, ADR-003 y ADR-004 |
 | ADR-011 | | ✓ | | ✓ |
 

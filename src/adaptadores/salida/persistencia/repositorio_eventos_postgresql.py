@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-from sqlalchemy import Connection, Row, column, insert, select, table
+from sqlalchemy import Connection, Row, column, insert, select, table, update
 
 from hexagono.dominio.estado_evento import EstadoEvento
 from hexagono.dominio.evento import Evento
@@ -85,6 +85,16 @@ class RepositorioEventosPostgresql(RepositorioEventos):
                 }
                 for localidad in evento.localidades
             ],
+        )
+
+    def actualizar_estado(self, evento: Evento) -> None:
+        # Solo se escribe el estado: el nombre, el lugar, el inicio y las localidades no
+        # cambian al publicar. El servicio ya leyó el evento con obtener_con_bloqueo en
+        # esta misma unidad de trabajo, que tiene el bloqueo y confirma el cambio (ADR-005).
+        self._conexion.execute(
+            update(_eventos)
+            .where(_eventos.c.identificador == evento.identificador)
+            .values(estado=evento.estado.value)
         )
 
     def _evento_con_localidades(self, fila: Row | None) -> Evento | None:

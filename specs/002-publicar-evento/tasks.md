@@ -19,7 +19,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: indica el motivo: ya publicado, cancelado, ya llegó la hora de inicio o no existe.
 
-- [ ] T-02 Publicar el evento en borrador antes de su hora de inicio
+- [x] T-02 Publicar el evento en borrador antes de su hora de inicio
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 1, 3–5
       Depende de: T-01, CU-04 T-01, CU-04 T-03
@@ -28,7 +28,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: recibe la hora actual como dato. El estado se revisa antes que la hora. No agrega la regla de las localidades de un evento publicado (CU-10, iteración 2).
 
-- [ ] T-03 Agregar la operación para guardar el estado de un evento al puerto de eventos
+- [x] T-03 Agregar la operación para guardar el estado de un evento al puerto de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1, 6
       Depende de: CU-04 T-14
@@ -53,7 +53,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-06 Definir el puerto de entrada PublicarEvento
+- [x] T-06 Definir el puerto de entrada PublicarEvento
       Archivos: `src/hexagono/puertos/entrada/publicar_evento.py`
       Escenarios: 1, 3–6
       Depende de: T-04, T-05
@@ -72,7 +72,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
 
 ## Etapa 2: persistencia
 
-- [ ] T-08 Guardar el estado del evento en PostgreSQL
+- [x] T-08 Guardar el estado del evento en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1, 6
       Depende de: T-03, CU-04 T-22

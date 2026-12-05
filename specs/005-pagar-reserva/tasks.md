@@ -241,7 +241,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-23 Componer el servicio, la pasarela y la web en `main.py`
+- [x] T-23 Componer el servicio, la pasarela y la web en `main.py`
       Archivos: `src/main.py`
       Escenarios: 1–13
       Depende de: T-11, T-17, T-18, T-20, T-21, T-22, T-27, T-32, CU-04 T-35
@@ -249,7 +249,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-24 Verificar la regla de dependencia y el uso exclusivo del puerto Reloj
+- [x] T-24 Verificar la regla de dependencia y el uso exclusivo del puerto Reloj
       Archivos: `specs/005-pagar-reserva/validacion.md`
       Escenarios: 6, 7, 8
       Depende de: T-23
@@ -258,7 +258,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `SotoCarlos12`
       Iteración: 1
 
-- [ ] T-25 Documentar y ejecutar la validación manual de CU-05
+- [x] T-25 Documentar y ejecutar la validación manual de CU-05
       Archivos: `specs/005-pagar-reserva/validacion.md`
       Escenarios: 1–13
       Depende de: T-21, T-23, T-24
