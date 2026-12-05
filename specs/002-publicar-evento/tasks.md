@@ -53,7 +53,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-06 Definir el puerto de entrada PublicarEvento
+- [x] T-06 Definir el puerto de entrada PublicarEvento
       Archivos: `src/hexagono/puertos/entrada/publicar_evento.py`
       Escenarios: 1, 3–6
       Depende de: T-04, T-05
