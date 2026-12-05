@@ -108,7 +108,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-12 Componer el servicio de publicación y la ruta del organizador
+- [x] T-12 Componer el servicio de publicación y la ruta del organizador
       Archivos: `src/main.py`
       Escenarios: 1, 3–6
       Depende de: T-07, T-08, T-10, CU-04 T-24, CU-04 T-27, CU-04 T-34, CU-04 T-35
