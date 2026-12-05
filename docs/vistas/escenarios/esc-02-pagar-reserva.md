@@ -2,7 +2,7 @@
 
 [Especificación de CU-05](../../../specs/005-pagar-reserva/spec.md) · [Plan de CU-05](../../../specs/005-pagar-reserva/plan.md)
 
-Borrador del flujo previsto para la iteración 1, basado en el plan de CU-05 y el ADR-006. La secuencia completa queda por validar contra la integración de CU-05.
+Flujo de CU-05 en la iteración 1, contrastado con los servicios de pago y la [validación de los 13 escenarios](../../../specs/005-pagar-reserva/validacion.md).
 
 ```mermaid
 sequenceDiagram
@@ -17,10 +17,14 @@ sequenceDiagram
 
     C->>W: Enviar identificador de reserva y documento
     W->>S: ejecutar(SolicitudPago)
-    S->>U: Abrir transacción y leer reserva, evento e intento pendiente
+    S->>U: Abrir transacción y buscar la reserva con su evento
     S->>H: ahora()
     H-->>S: Hora actual
-    alt Documento incorrecto, reserva no vigente, venta cerrada o intento pendiente
+    S->>S: Validar documento, venta y vigencia
+    opt Reserva válida
+        S->>U: Consultar si hay un intento pendiente
+    end
+    alt Reserva inexistente o inválida, o intento pendiente
         S->>U: Cerrar la transacción sin confirmar
         S-->>W: ErrorPago
         W-->>C: Mostrar motivo del rechazo
@@ -36,7 +40,8 @@ sequenceDiagram
         else Aprobación o rechazo inmediato
             P-->>S: Referencia y resultado
             S->>R: Procesar el resultado inmediato
-            R->>U: Abrir otra transacción, bloquear fila del evento y verificar referencia
+            R->>U: Abrir otra transacción y localizar el pago y el evento
+            R->>U: Bloquear fila del evento y volver a leer el pago por referencia
             alt Resultado ya aplicado
                 R->>U: Cerrar sin cambios
             else Rechazo
