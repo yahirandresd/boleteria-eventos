@@ -56,7 +56,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-07 Definir el DTO de resultado del registro
+- [x] T-07 Definir el DTO de resultado del registro
       Archivos: `src/hexagono/puertos/entrada/resultado_registro_evento.py`
       Escenarios: 1, 2
       Depende de: T-05
