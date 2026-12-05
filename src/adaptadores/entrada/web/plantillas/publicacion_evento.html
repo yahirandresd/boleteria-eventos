@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Publicar evento</title>
+</head>
+<body>
+    <main>
+        <h1>Publicar evento</h1>
+        {% if error %}
+        <p role="alert">{{ error }}</p>
+        {% elif resultado %}
+        <h2>Evento publicado</h2>
+        <dl>
+            <dt>Identificador</dt>
+            <dd>{{ resultado.identificador_evento }}</dd>
+            <dt>Nombre</dt>
+            <dd>{{ resultado.nombre }}</dd>
+            <dt>Estado</dt>
+            <dd>{{ resultado.estado }}</dd>
+        </dl>
+        {% endif %}
+    </main>
+</body>
+</html>
