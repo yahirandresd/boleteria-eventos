@@ -28,7 +28,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: recibe la hora actual como dato. El estado se revisa antes que la hora. No agrega la regla de las localidades de un evento publicado (CU-10, iteración 2).
 
-- [ ] T-03 Agregar la operación para guardar el estado de un evento al puerto de eventos
+- [x] T-03 Agregar la operación para guardar el estado de un evento al puerto de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1, 6
       Depende de: CU-04 T-14
