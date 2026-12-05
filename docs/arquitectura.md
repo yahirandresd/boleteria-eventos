@@ -44,6 +44,8 @@ Dos personas usan el sistema: el comprador y el organizador. Se relaciona con tr
 
 El [inventario de escenarios (+1)](drivers.md#6-escenarios-1) enlaza los diagramas de secuencia integrados e indica cuáles faltan.
 
+Las dos vistas y los seis diagramas registrados en los issues #234 a #241 forman parte del cierre documental de la Iteración 0. Su seguimiento está en el [hito de Iteración 0](https://github.com/yahirandresd/boleteria-eventos/milestone/3) y sus estimaciones quedan fuera de la carga de la Iteración 2.
+
 ### Matriz de cobertura
 
 La marca ✓ indica que la vista documenta el elemento. Cuando una fila agrupa varios elementos, la celda identifica los que cubre esa vista.
