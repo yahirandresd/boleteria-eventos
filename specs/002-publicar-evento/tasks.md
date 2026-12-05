@@ -19,7 +19,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: indica el motivo: ya publicado, cancelado, ya llegó la hora de inicio o no existe.
 
-- [ ] T-02 Publicar el evento en borrador antes de su hora de inicio
+- [x] T-02 Publicar el evento en borrador antes de su hora de inicio
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 1, 3–5
       Depende de: T-01, CU-04 T-01, CU-04 T-03
