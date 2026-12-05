@@ -1,4 +1,4 @@
--- Esquema de PostgreSQL para eventos, localidades y reservas (CU-04 T-21).
+-- Esquema de PostgreSQL para eventos, localidades, reservas y pagos (CU-04 T-21, CU-01 T-10, CU-05 T-12 y T-16).
 -- Se aplica sobre una base vacía. Sin migraciones: un cambio obliga a recrear la base (ADR-011, DT-06).
 -- Valores en pesos enteros. Fechas y horas con zona horaria; el núcleo trabaja en hora de Colombia (ADR-008).
 
@@ -20,7 +20,9 @@ CREATE TABLE localidades (
     aforo                INTEGER NOT NULL,
     precio               INTEGER NOT NULL,
     -- Permite que una reserva exija que su localidad sea del mismo evento.
-    UNIQUE (identificador_evento, identificador)
+    UNIQUE (identificador_evento, identificador),
+    -- El nombre de la localidad no se repite dentro de su evento (CU-01 T-10, S-13, ADR-004).
+    UNIQUE (identificador_evento, nombre)
 );
 
 -- Cada reserva guarda el documento del comprador, que cuenta para el límite de 4 boletas
@@ -45,3 +47,29 @@ CREATE TABLE reservas (
 
 -- Lectura de las reservas de un evento y, dentro de él, las de un documento.
 CREATE INDEX reservas_evento_documento ON reservas (identificador_evento, documento);
+
+-- Cada pago es un intento de pagar una reserva (CU-05 T-12). La referencia la genera el sistema
+-- antes de cobrar y es única; respuesta_pasarela queda vacía mientras la pasarela no responda.
+CREATE TABLE pagos (
+    identificador         TEXT PRIMARY KEY,
+    identificador_reserva TEXT NOT NULL REFERENCES reservas (identificador),
+    referencia            TEXT NOT NULL UNIQUE,
+    valor                 INTEGER NOT NULL,
+    creacion              TIMESTAMPTZ NOT NULL,
+    estado                TEXT NOT NULL
+        CHECK (estado IN ('pendiente', 'aprobado', 'rechazado', 'reembolso_pendiente', 'reembolsado')),
+    respuesta_pasarela    TIMESTAMPTZ
+);
+
+-- Un solo pago pendiente por reserva, también con intentos simultáneos (ADR-004, ADR-005, EAC-04).
+-- Los pagos rechazados no cuentan: la reserva vigente se puede pagar de nuevo.
+CREATE UNIQUE INDEX pagos_un_pendiente_por_reserva ON pagos (identificador_reserva)
+    WHERE estado = 'pendiente';
+
+-- Tabla del adaptador EnrutadorPasarelas, no del núcleo (CU-05 T-16, ADR-006): qué pasarela
+-- recibió cada referencia, para reembolsar con ella aunque la activa cambie. Se guarda antes
+-- de cobrar. Como no hay migraciones, agregarla obliga a recrear la base (DT-06).
+CREATE TABLE pasarelas_por_referencia (
+    referencia TEXT PRIMARY KEY,
+    pasarela   TEXT NOT NULL
+);

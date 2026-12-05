@@ -40,9 +40,11 @@ Dos personas usan el sistema: el comprador y el organizador. Se relaciona con tr
 
 ## 5. Vistas (4+1)
 
-[Lógica](vistas/01-logica.md) | [Desarrollo](vistas/03-desarrollo.md) | Procesos y física: pendientes (iteración 1)
+[Lógica](vistas/01-logica.md) | [Desarrollo](vistas/03-desarrollo.md) | Procesos: pendiente (iteración 1) | [Física](vistas/04-fisica.md)
 
 Escenarios (+1): pendientes (iteración 1). Inventario en [drivers.md](drivers.md#6-escenarios-1).
+
+[Vista de procesos](vistas/02-procesos.md)
 
 ### Matriz de cobertura
 
@@ -80,7 +82,7 @@ RT-06, RN-01, RN-02 y RN-03 no tienen elemento en una vista: se verifican en los
 
 | ADR | Decisión | Estado | Drivers |
 |-----|----------|--------|---------|
-| [ADR-001](adr/ADR-001-estilo-arquitectonico.md) | Hexagonal | Propuesto | PA-01, RT-01, RT-04, EAC-01, EAC-02 |
+| [ADR-001](adr/ADR-001-estilo-arquitectonico.md) | Hexagonal | Aceptado | PA-01, RT-01, RT-04, EAC-01, EAC-02 |
 | [ADR-002](adr/ADR-002-backend-fastapi.md) | FastAPI | Propuesto | RT-01, RT-04, RT-05, RT-06, RN-01 |
 | [ADR-003](adr/ADR-003-frontend-jinja2.md) | Jinja2 | Propuesto | RT-05, RN-01 |
 | [ADR-004](adr/ADR-004-base-de-datos-postgresql.md) | PostgreSQL | Propuesto | RT-02, EAC-03, EAC-04, EAC-06, PA-03 |

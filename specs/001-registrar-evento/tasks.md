@@ -8,7 +8,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el rechazo del registro de un evento
+- [x] T-01 Definir el rechazo del registro de un evento
       Archivos: `src/hexagono/errores/error_registro_evento.py`
       Escenarios: 3–7
       Depende de: ninguna
@@ -16,7 +16,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-02 Exigir aforo de al menos 1 y precio de al menos 1 peso en la localidad
+- [x] T-02 Exigir aforo de al menos 1 y precio de al menos 1 peso en la localidad
       Archivos: `src/hexagono/dominio/localidad.py`
       Escenarios: 1, 2, 5
       Depende de: T-01, CU-04 T-02
@@ -24,7 +24,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-03 Crear el evento en borrador con al menos una localidad, sin nombres repetidos e inicio futuro
+- [x] T-03 Crear el evento en borrador con al menos una localidad, sin nombres repetidos e inicio futuro
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 1, 2, 4, 6, 7
       Depende de: T-01, T-02, CU-04 T-01, CU-04 T-03
@@ -32,7 +32,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-04 Agregar la operación para guardar un evento nuevo al puerto de eventos
+- [x] T-04 Agregar la operación para guardar un evento nuevo al puerto de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1, 2
       Depende de: CU-04 T-14
@@ -40,7 +40,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-05 Definir el DTO de una localidad
+- [x] T-05 Definir el DTO de una localidad
       Archivos: `src/hexagono/puertos/entrada/datos_localidad.py`
       Escenarios: 1, 2, 4, 5, 6
       Depende de: ninguna
@@ -48,7 +48,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-06 Definir el DTO de solicitud de registro
+- [x] T-06 Definir el DTO de solicitud de registro
       Archivos: `src/hexagono/puertos/entrada/solicitud_registro_evento.py`
       Escenarios: 1–7
       Depende de: T-05
@@ -56,7 +56,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-07 Definir el DTO de resultado del registro
+- [x] T-07 Definir el DTO de resultado del registro
       Archivos: `src/hexagono/puertos/entrada/resultado_registro_evento.py`
       Escenarios: 1, 2
       Depende de: T-05
@@ -83,7 +83,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
 
 ## Etapa 2: persistencia y adaptadores
 
-- [ ] T-10 Completar el esquema con nombre y lugar del evento y nombre de localidad único por evento
+- [x] T-10 Completar el esquema con nombre y lugar del evento y nombre de localidad único por evento
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1, 2, 6
       Depende de: CU-04 T-21
@@ -92,7 +92,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Iteración: 1
       Nota: si el esquema ya estaba aplicado, la base se recrea (DT-06).
 
-- [ ] T-11 Guardar el evento y sus localidades en PostgreSQL
+- [x] T-11 Guardar el evento y sus localidades en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1, 2
       Depende de: T-04, T-10, CU-04 T-22

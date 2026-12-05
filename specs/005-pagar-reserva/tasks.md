@@ -100,7 +100,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-06 Validar documento, vigencia, cierre de venta y estado de la reserva
+- [x] T-06 Validar documento, vigencia, cierre de venta y estado de la reserva
       Archivos: `src/hexagono/aplicacion/servicio_pagar_reserva.py`
       Escenarios: 6–10
       Depende de: T-05, T-10, CU-04 T-14, CU-04 T-15, CU-04 T-16, CU-04 T-18
@@ -108,7 +108,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-07 Bloquear un segundo intento mientras haya un pago pendiente
+- [x] T-07 Bloquear un segundo intento mientras haya un pago pendiente
       Archivos: `src/hexagono/aplicacion/servicio_pagar_reserva.py`
       Escenarios: 4, 5
       Depende de: T-06, T-30
@@ -117,7 +117,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-27 Aplicar el resultado inmediato de forma idempotente
+- [x] T-27 Aplicar el resultado inmediato de forma idempotente
       Archivos: `src/hexagono/aplicacion/servicio_procesar_resultado_pago.py`
       Escenarios: 1, 2, 5
       Depende de: T-02, T-26, T-28, T-29, T-30, CU-04 T-14, CU-04 T-18
@@ -126,7 +126,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Iteración: 1
       Nota: con el evento bloqueado, comprueba por referencia si el resultado ya se aplicó. Ante una aprobación comprueba de nuevo la vigencia y la hora de inicio mediante Reloj. Si la reserva venció o el evento inició, conserva el pago pendiente y el estado de la reserva según DT-01.
 
-- [ ] T-11 Orquestar el pago fuera de la transacción y delegar el resultado inmediato
+- [x] T-11 Orquestar el pago fuera de la transacción y delegar el resultado inmediato
       Archivos: `src/hexagono/aplicacion/servicio_pagar_reserva.py`
       Escenarios: 1–13
       Depende de: T-02, T-06, T-07, T-08, T-09, T-10, T-26, T-30, CU-04 T-19
@@ -134,7 +134,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-12 Agregar la tabla de pagos y el índice único parcial al esquema
+- [x] T-12 Agregar la tabla de pagos y el índice único parcial al esquema
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1–6, 9, 11
       Depende de: T-09, CU-04 T-21
@@ -142,7 +142,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-13 Leer y guardar pagos en PostgreSQL
+- [x] T-13 Leer y guardar pagos en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_pagos_postgresql.py`
       Escenarios: 1–6, 9, 11
       Depende de: T-05, T-09, T-12
@@ -159,7 +159,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-32 Incorporar el repositorio de pagos a la transacción de PostgreSQL
+- [x] T-32 Incorporar el repositorio de pagos a la transacción de PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/unidad_de_trabajo_postgresql.py`
       Escenarios: 1–6, 9, 11
       Depende de: T-13, T-30, T-31, CU-04 T-24
@@ -168,7 +168,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Iteración: 1
       Nota: el repositorio de pagos usa la misma transacción que bloquea el evento y guarda el estado de la reserva.
 
-- [ ] T-14 Simular una pasarela que responde al cobrar
+- [x] T-14 Simular una pasarela que responde al cobrar
       Archivos: `src/adaptadores/salida/pagos/pasarela_inmediata.py`
       Escenarios: 1, 2, 5, 7, 8, 12
       Depende de: T-08
@@ -176,7 +176,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-15 Simular una pasarela que confirma después
+- [x] T-15 Simular una pasarela que confirma después
       Archivos: `src/adaptadores/salida/pagos/pasarela_diferida.py`
       Escenarios: 3, 4, 12, 13
       Depende de: T-08
@@ -184,7 +184,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-16 Enrutar el cobro con la pasarela activa
+- [x] T-16 Enrutar el cobro con la pasarela activa
       Archivos: `src/adaptadores/salida/pagos/enrutador_pasarelas.py`
       Escenarios: 1–3, 12, 13
       Depende de: T-08, T-14, T-15
@@ -192,7 +192,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-17 Traducir la falta de respuesta de la pasarela a pago pendiente
+- [x] T-17 Traducir la falta de respuesta de la pasarela a pago pendiente
       Archivos: `src/adaptadores/salida/pagos/enrutador_pasarelas.py`
       Escenarios: 11
       Depende de: T-16
@@ -201,7 +201,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-21 Cargar una reserva vigente de demostración para pagar
+- [x] T-21 Cargar una reserva vigente de demostración para pagar
       Archivos: `src/datos/cargar_demostracion.py`
       Escenarios: 1–13
       Depende de: T-12, CU-04 T-30
@@ -233,7 +233,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `SotoCarlos12`
       Iteración: 1
 
-- [ ] T-18 Cargar y validar `PASARELAS` y `PASARELA_ACTIVA`
+- [x] T-18 Cargar y validar `PASARELAS` y `PASARELA_ACTIVA`
       Archivos: `src/configuracion/adaptadores.py`
       Escenarios: 12, 13
       Depende de: T-08, T-16, CU-04 T-34
@@ -241,7 +241,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-23 Componer el servicio, la pasarela y la web en `main.py`
+- [x] T-23 Componer el servicio, la pasarela y la web en `main.py`
       Archivos: `src/main.py`
       Escenarios: 1–13
       Depende de: T-11, T-17, T-18, T-20, T-21, T-22, T-27, T-32, CU-04 T-35
@@ -249,7 +249,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-24 Verificar la regla de dependencia y el uso exclusivo del puerto Reloj
+- [x] T-24 Verificar la regla de dependencia y el uso exclusivo del puerto Reloj
       Archivos: `specs/005-pagar-reserva/validacion.md`
       Escenarios: 6, 7, 8
       Depende de: T-23
@@ -258,7 +258,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `SotoCarlos12`
       Iteración: 1
 
-- [ ] T-25 Documentar y ejecutar la validación manual de CU-05
+- [x] T-25 Documentar y ejecutar la validación manual de CU-05
       Archivos: `specs/005-pagar-reserva/validacion.md`
       Escenarios: 1–13
       Depende de: T-21, T-23, T-24
