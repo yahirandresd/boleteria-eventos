@@ -11,12 +11,14 @@ from adaptadores.entrada.periodico.vencer_reservas import TareaVencerReservas
 from adaptadores.entrada.web.cartelera import crear_router_cartelera
 from adaptadores.entrada.web.demostracion import crear_router_demostracion
 from adaptadores.entrada.web.pago import crear_router_pago
+from adaptadores.entrada.web.registro_evento import crear_router_registro_evento
 from adaptadores.entrada.web.reserva import crear_router_reserva
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from configuracion.adaptadores import cargar_adaptadores, cargar_pasarela_pago
 from hexagono.aplicacion.servicio_consultar_cartelera import ServicioConsultarCartelera
 from hexagono.aplicacion.servicio_pagar_reserva import ServicioPagarReserva
 from hexagono.aplicacion.servicio_procesar_resultado_pago import ServicioProcesarResultadoPago
+from hexagono.aplicacion.servicio_registrar_evento import ServicioRegistrarEvento
 from hexagono.aplicacion.servicio_reservar_boletas import ServicioReservarBoletas
 from hexagono.aplicacion.servicio_vencer_reservas import ServicioVencerReservas
 
@@ -83,6 +85,13 @@ def crear_app() -> FastAPI:
     aplicacion.include_router(crear_router_reserva(reservar_boletas))
 
     aplicacion.include_router(crear_router_pago(pagar_reserva))
+
+    registrar_evento = ServicioRegistrarEvento(
+        crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
+        reloj=adaptadores.reloj,
+        generador_codigos=adaptadores.generador_codigos,
+    )
+    aplicacion.include_router(crear_router_registro_evento(registrar_evento))
 
     reloj = adaptadores.reloj
     if isinstance(reloj, RelojControlable):

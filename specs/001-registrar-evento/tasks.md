@@ -119,7 +119,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Iteración: 1
       Nota: un campo vacío llega como dato faltante. La ruta no exige sesión en la iteración 1 (DT-08).
 
-- [ ] T-14 Componer el servicio de registro y la ruta del organizador
+- [x] T-14 Componer el servicio de registro y la ruta del organizador
       Archivos: `src/main.py`
       Escenarios: 1–7
       Depende de: T-09, T-11, T-13, CU-04 T-24, CU-04 T-27, CU-04 T-29, CU-04 T-34, CU-04 T-35
