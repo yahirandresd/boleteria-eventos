@@ -72,7 +72,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-09 Orquestar el registro: datos obligatorios, hora, identificador y guardado en una transacción
+- [x] T-09 Orquestar el registro: datos obligatorios, hora, identificador y guardado en una transacción
       Archivos: `src/hexagono/aplicacion/servicio_registrar_evento.py`
       Escenarios: 1–7
       Depende de: T-01, T-03, T-04, T-08, CU-04 T-16, CU-04 T-18, CU-04 T-19
