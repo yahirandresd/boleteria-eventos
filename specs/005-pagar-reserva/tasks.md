@@ -249,7 +249,7 @@ Las 32 tareas suman **20,25 h**, frente a las 16 h de la estimación inicial. La
       Responsable: `jesucr1st0`
       Iteración: 1
 
-- [ ] T-24 Verificar la regla de dependencia y el uso exclusivo del puerto Reloj
+- [x] T-24 Verificar la regla de dependencia y el uso exclusivo del puerto Reloj
       Archivos: `specs/005-pagar-reserva/validacion.md`
       Escenarios: 6, 7, 8
       Depende de: T-23
