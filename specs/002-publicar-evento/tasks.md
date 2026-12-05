@@ -83,7 +83,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
 
 ## Etapa 3: web y composición
 
-- [ ] T-09 Crear la plantilla del resultado y del rechazo de la publicación
+- [x] T-09 Crear la plantilla del resultado y del rechazo de la publicación
       Archivos: `src/adaptadores/entrada/web/plantillas/publicacion_evento.html`
       Escenarios: 1, 3–6
       Depende de: T-05

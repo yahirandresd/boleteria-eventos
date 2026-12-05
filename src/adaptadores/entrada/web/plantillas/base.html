@@ -1,0 +1,51 @@
+{% from "_macros.html" import icono %}<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F8F5">
+    <title>{% block titulo %}Boletería{% endblock %} · Universidad de Caldas</title>
+    <link rel="preload" href="/estaticos/fuentes/SchibstedGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="/estaticos/estilos.css">
+</head>
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="barra">
+        <div class="barra-menu">
+            <a class="marca" href="/cartelera">
+                <span class="sello" aria-hidden="true">{{ icono("boleto") }}</span>
+                <span class="marca-texto"><strong>Boletería</strong><small>Universidad de Caldas</small></span>
+            </a>
+            <nav aria-label="Principal">
+                <ul class="menu">
+                    <li><a href="/cartelera" {% if seccion == "cartelera" %}aria-current="page"{% endif %}>Cartelera</a></li>
+                    <li><a href="/reserva" {% if seccion == "reserva" %}aria-current="page"{% endif %}>Reservar</a></li>
+                    <li><a href="/pago" {% if seccion == "pago" %}aria-current="page"{% endif %}>Pagar</a></li>
+                    <li><a href="/registro-evento" {% if seccion == "organizador" %}aria-current="page"{% endif %}>Organizador</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="escena">
+        <div class="lienzo">
+            <div class="escena-in">
+                {% block escena %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <main id="contenido">
+        <div class="marco">
+            {% block contenido %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="pie">
+        <div class="pie-in">
+            <span>Boletería de eventos · Universidad de Caldas</span>
+            <a href="/demostracion/reloj">Reloj de demostración</a>
+        </div>
+    </footer>
+</body>
+</html>
