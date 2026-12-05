@@ -91,7 +91,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-10 Conectar la ruta de publicación al caso de uso y presentar sus rechazos
+- [x] T-10 Conectar la ruta de publicación al caso de uso y presentar sus rechazos
       Archivos: `src/adaptadores/entrada/web/publicacion_evento.py`
       Escenarios: 1, 3–6
       Depende de: T-01, T-06, T-09
