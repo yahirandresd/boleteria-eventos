@@ -61,7 +61,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-07 Orquestar la publicación con el evento bloqueado y la hora del reloj en una transacción
+- [x] T-07 Orquestar la publicación con el evento bloqueado y la hora del reloj en una transacción
       Archivos: `src/hexagono/aplicacion/servicio_publicar_evento.py`
       Escenarios: 1, 3–6
       Depende de: T-01, T-02, T-03, T-06, CU-04 T-16, CU-04 T-18
