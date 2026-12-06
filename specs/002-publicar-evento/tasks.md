@@ -100,7 +100,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: la ruta no exige sesión en la iteración 1 (DT-08).
 
-- [ ] T-11 Agregar el botón «Publicar» al resultado del registro
+- [x] T-11 Agregar el botón «Publicar» al resultado del registro
       Archivos: `src/adaptadores/entrada/web/plantillas/registro_evento.html`
       Escenarios: 1, 3, 5
       Depende de: T-10, CU-01 T-12
