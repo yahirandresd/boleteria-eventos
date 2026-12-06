@@ -129,7 +129,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-03: `localidad
 
 ## Etapa 4: validación
 
-- [ ] T-15 Ejecutar y documentar la validación manual de CU-01
+- [x] T-15 Ejecutar y documentar la validación manual de CU-01
       Archivos: `specs/001-registrar-evento/validacion.md`
       Escenarios: 1–7
       Depende de: T-14, CU-04 T-28, CU-04 T-33, CU-03 T-13
