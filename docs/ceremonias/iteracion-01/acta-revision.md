@@ -30,6 +30,28 @@ Yahir propuso incorporar una plantilla base y CSS propio para las pantallas exis
 - Las vistas física y de procesos y los diagramas de secuencia quedaron pendientes de integración al corte.
 - La etiqueta `v0.1` estaba pendiente al corte.
 
+## Actualización al cierre · 6 de diciembre de 2026
+
+Las tablas anteriores conservan el estado al corte del 4 de diciembre. Después del corte se completaron las subtareas pendientes y se validaron los seis casos de uso de la iteración. Los `tasks.md` de `main` suman 118 de 118 subtareas cerradas.
+
+| Caso de uso | Subtareas | Validación manual | Estado |
+|---|---|---|---|
+| [CU-01 · Registrar evento](https://github.com/yahirandresd/boleteria-eventos/issues/2) | 15 de 15 | Siete escenarios cumplidos en Python 3.12 y PostgreSQL 18, con validación arquitectónica ([PR #297](https://github.com/yahirandresd/boleteria-eventos/pull/297)). | Validado. |
+| [CU-02 · Publicar evento](https://github.com/yahirandresd/boleteria-eventos/issues/3) | 13 de 13 | Escenarios 1, 3, 4, 5 y 6 cumplidos, con validación arquitectónica ([PR #298](https://github.com/yahirandresd/boleteria-eventos/pull/298)). El escenario 2 depende de editar un evento en borrador y pasa a CU-10 en la iteración 2. | Validado. |
+| [CU-03 · Consultar cartelera](https://github.com/yahirandresd/boleteria-eventos/issues/4) | 14 de 14 | Sin cambios desde el corte ([PR #225](https://github.com/yahirandresd/boleteria-eventos/pull/225)). | Validado. |
+| [CU-04 · Reservar boletas](https://github.com/yahirandresd/boleteria-eventos/issues/5) | 37 de 37 | Repetición en Python 3.12 completada ([PR #167](https://github.com/yahirandresd/boleteria-eventos/pull/167)). | Validado. |
+| [CU-05 · Pagar reserva](https://github.com/yahirandresd/boleteria-eventos/issues/6) | 32 de 32 | Trece escenarios cumplidos y verificación de la regla de dependencia y del puerto Reloj ([PR #280](https://github.com/yahirandresd/boleteria-eventos/pull/280)). | Validado. |
+| [CU-08 · Vencer reservas](https://github.com/yahirandresd/boleteria-eventos/issues/9) | 7 de 7 | Sin cambios desde el corte ([PR #253](https://github.com/yahirandresd/boleteria-eventos/pull/253)). | Validado. |
+
+Los seis issues de casos de uso de la iteración quedaron cerrados.
+
+Seguimiento de los pendientes del corte:
+
+- **Observación del docente sobre las pantallas.** Se agregaron una plantilla base, macros y CSS propio sin dependencias externas (ADR-002, ADR-003). Por ahora los usan las pantallas de registro y publicación ([PR #287](https://github.com/yahirandresd/boleteria-eventos/pull/287) y [PR #288](https://github.com/yahirandresd/boleteria-eventos/pull/288)). Cartelera, detalle del evento, reserva, pago y reloj de demostración siguen sin la plantilla base y quedan para la iteración 2.
+- **Vistas.** La vista física ([PR #233](https://github.com/yahirandresd/boleteria-eventos/pull/233)) y la vista de procesos ([PR #242](https://github.com/yahirandresd/boleteria-eventos/pull/242)) se integraron el 4 de diciembre.
+- **Diagramas de secuencia.** ESC-01, ESC-02 y ESC-05 están integrados. Al 6 de diciembre, ESC-04 ([PR #246](https://github.com/yahirandresd/boleteria-eventos/pull/246)) y ESC-06 ([PR #248](https://github.com/yahirandresd/boleteria-eventos/pull/248)) están aprobados y pendientes de integrar. ESC-03 ([PR #245](https://github.com/yahirandresd/boleteria-eventos/pull/245)) está en corrección, para alinearlo con la especificación de CU-06.
+- **Etiqueta `v0.1`.** Se publica sobre `main` después de integrar esta actualización.
+
 ## Datos por completar durante la revisión
 
 - Asistentes a la revisión y confirmación del seguimiento a la observación del docente.
