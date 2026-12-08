@@ -59,7 +59,8 @@ CREATE TABLE pagos (
     estado                TEXT NOT NULL
         CHECK (estado IN ('pendiente', 'aprobado', 'rechazado', 'reembolso_pendiente', 'reembolsado')),
     respuesta_pasarela    TIMESTAMPTZ,
-    intentos_reembolso    INTEGER NOT NULL DEFAULT 0 CHECK (intentos_reembolso >= 0)
+    intentos_reembolso    INTEGER NOT NULL DEFAULT 0 CHECK (intentos_reembolso >= 0),
+    UNIQUE (identificador_reserva, referencia)
 );
 
 -- Un solo pago pendiente por reserva, también con intentos simultáneos (ADR-004, ADR-005, EAC-04).
@@ -94,6 +95,16 @@ CREATE UNIQUE INDEX notificaciones_por_pago ON notificaciones (tipo, referencia_
 
 CREATE UNIQUE INDEX notificaciones_por_reserva ON notificaciones (tipo, identificador_reserva)
     WHERE tipo IN ('entrega', 'cancelacion');
+
+-- Una emisión por reserva. La referencia debe corresponder al pago de esa misma reserva.
+CREATE TABLE solicitudes_emision (
+    identificador_reserva TEXT PRIMARY KEY REFERENCES reservas (identificador),
+    referencia_pago       TEXT NOT NULL,
+    estado                TEXT NOT NULL DEFAULT 'pendiente'
+        CHECK (estado IN ('pendiente', 'completada', 'descartada')),
+    FOREIGN KEY (identificador_reserva, referencia_pago)
+        REFERENCES pagos (identificador_reserva, referencia)
+);
 
 -- Cada fila representa una devolución aplicada por las pasarelas de demostración.
 CREATE TABLE reembolsos_simulados (
