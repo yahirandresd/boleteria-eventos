@@ -50,6 +50,15 @@ class RepositorioPagosPostgresql(RepositorioPagos):
         ).one_or_none()
         return self._crear_pago(fila)
 
+    def listar_referencias_reembolso_pendiente(self) -> list[str]:
+        filas = self._conexion.execute(
+            select(_pagos.c.referencia)
+            .where(_pagos.c.estado == EstadoPago.REEMBOLSO_PENDIENTE.value)
+            .order_by(_pagos.c.creacion, _pagos.c.referencia)
+        )
+        return list(filas.scalars())
+
+
     def agregar(self, pago: Pago) -> None:
         try:
             self._conexion.execute(

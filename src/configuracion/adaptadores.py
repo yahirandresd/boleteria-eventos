@@ -12,6 +12,8 @@ from sqlalchemy.exc import ArgumentError
 
 from adaptadores.salida.codigos.generador_codigos_seguro import GeneradorCodigosSeguro
 from adaptadores.salida.pagos.enrutador_pasarelas import EnrutadorPasarelas
+from adaptadores.salida.pagos.pasarela_simulada import PasarelaSimulada
+from adaptadores.salida.pagos.registro_reembolsos_simulados import RegistroReembolsosSimulados
 from adaptadores.salida.persistencia.unidad_de_trabajo_postgresql import (
     UnidadDeTrabajoPostgresql,
 )
@@ -71,6 +73,10 @@ def cargar_pasarela_pago(motor: Engine) -> PasarelaPago:
         raise ValueError("PASARELA_ACTIVA debe figurar en PASARELAS.")
 
     pasarelas = {ruta: _instanciar_adaptador("PASARELAS", ruta, PasarelaPago) for ruta in rutas}
+    registro_reembolsos = RegistroReembolsosSimulados(motor)
+    for pasarela in pasarelas.values():
+        if isinstance(pasarela, PasarelaSimulada):
+            pasarela.configurar_registro_reembolsos(registro_reembolsos)
     return EnrutadorPasarelas(pasarelas, activa, motor)
 
 

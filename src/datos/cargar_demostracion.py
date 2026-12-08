@@ -120,7 +120,9 @@ RESERVAS = [
     ("demo-preferencial-5", "Preferencial", "1053000914", 3, "pagada", False),
 ]
 
-_pagos = table("pagos", column("identificador_reserva"))
+_notificaciones = table("notificaciones", column("identificador_reserva"))
+_reembolsos_simulados = table("reembolsos_simulados", column("referencia"))
+_pagos = table("pagos", column("identificador_reserva"), column("referencia"))
 _eventos = table("eventos", column("identificador"), column("nombre"), column("lugar"), column("inicio"), column("estado"))
 _localidades = table(
     "localidades",
@@ -166,10 +168,22 @@ def main() -> None:
 
 def borrar_demostracion(conexion: Connection) -> None:
     identificadores = [evento[0] for evento in EVENTOS]
-    if inspect(conexion).has_table("pagos"):
-        reservas_demo = _reservas.select().with_only_columns(_reservas.c.identificador).where(
-            _reservas.c.identificador_evento.in_(identificadores)
+    reservas_demo = _reservas.select().with_only_columns(_reservas.c.identificador).where(
+        _reservas.c.identificador_evento.in_(identificadores)
+    )
+    esquema = inspect(conexion)
+    if esquema.has_table("notificaciones"):
+        conexion.execute(
+            delete(_notificaciones).where(_notificaciones.c.identificador_reserva.in_(reservas_demo))
         )
+    if esquema.has_table("reembolsos_simulados"):
+        pagos_demo = _pagos.select().with_only_columns(_pagos.c.referencia).where(
+            _pagos.c.identificador_reserva.in_(reservas_demo)
+        )
+        conexion.execute(
+            delete(_reembolsos_simulados).where(_reembolsos_simulados.c.referencia.in_(pagos_demo))
+        )
+    if esquema.has_table("pagos"):
         conexion.execute(delete(_pagos).where(_pagos.c.identificador_reserva.in_(reservas_demo)))
     conexion.execute(delete(_reservas).where(_reservas.c.identificador_evento.in_(identificadores)))
     conexion.execute(delete(_localidades).where(_localidades.c.identificador_evento.in_(identificadores)))

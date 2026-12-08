@@ -20,11 +20,20 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
         self,
         crear_unidad_de_trabajo: Callable[[], UnidadDeTrabajo],
         reloj: Reloj,
+        reembolsar: Callable[[str], bool] | None = None,
     ) -> None:
         self._crear_unidad_de_trabajo = crear_unidad_de_trabajo
         self._reloj = reloj
+        self._reembolsar = reembolsar
 
     def ejecutar(self, solicitud: SolicitudProcesarResultadoPago) -> ResultadoProcesarPago:
+        resultado = self._aplicar(solicitud)
+        if resultado.reembolso_registrado and self._reembolsar is not None:
+            if self._reembolsar(solicitud.referencia):
+                return ResultadoProcesarPago(estado=EstadoPago.REEMBOLSADO.value)
+        return resultado
+
+    def _aplicar(self, solicitud: SolicitudProcesarResultadoPago) -> ResultadoProcesarPago:
         if solicitud.resultado not in (EstadoPago.APROBADO.value, EstadoPago.RECHAZADO.value):
             raise ErrorPago("El resultado debe ser aprobado o rechazado.")
 
@@ -95,4 +104,4 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
             )
         )
         unidad.confirmar()
-        return ResultadoProcesarPago(estado=pago.estado.value)
+        return ResultadoProcesarPago(estado=pago.estado.value, reembolso_registrado=True)

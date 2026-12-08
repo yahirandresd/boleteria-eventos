@@ -18,7 +18,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas co
   - Archivos: `src/hexagono/aplicacion/servicio_procesar_resultado_pago.py` y DTO del puerto de entrada si lo requiere el resultado.
   - Escenarios: 1–5 y 7–10. Ignorar referencias desconocidas, releer estados tras bloquear el evento y aplicar el primer resultado salvo la devolución por aprobación tras rechazo. Coordinar la emisión recuperable mediante EntregarBoletas.
   - Depende de: T-01 a T-03. Acordar el punto de integración con CU-07 antes de cerrar la emisión.
-- [ ] T-05 Ejecutar y reintentar reembolsos por la pasarela original (2 h)
+- [x] T-05 Ejecutar y reintentar reembolsos por la pasarela original (2 h)
   - Archivos: `src/hexagono/aplicacion/`, `src/adaptadores/salida/pagos/` y adaptador periódico.
   - Escenarios: 3, 6, 9 y 10. Invocar la pasarela fuera de la transacción del evento, confirmar en una transacción corta y reintentar por la misma referencia incluso tras reinicio. Coordinar el intento inmediato y el periódico. Exponer el mismo flujo para CU-09.
   - Depende de: T-03 y T-04.
