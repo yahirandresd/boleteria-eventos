@@ -6,7 +6,8 @@
       localidades: las del evento, como en el detalle: lista de (nombre, precio, cupo_disponible).
                    Llega cuando se conoce el evento (desde el enlace del detalle). Con ella la localidad
                    se elige entre tarjetas (radios con estilo propio, sin JavaScript); sin ella queda el campo de texto.
-    Documento, correo y celular repiten las reglas de formato del núcleo (escenario 19 de CU-04) como ayuda del navegador. #}
+    Documento, correo y celular repiten las reglas de formato del núcleo (escenario 19 de CU-04) como ayuda del navegador.
+    En documento y celular, oninput borra al escribir o pegar todo lo que no sea número (sin librerías ni archivos JS). #}
 
 {% block titulo %}Reservar boletas{% endblock %}
 
@@ -128,7 +129,8 @@
                 <div class="campo">
                     <label for="documento">Documento</label>
                     <input id="documento" name="documento" value="{{ datos.documento | default('', true) }}" required
-                           inputmode="numeric" pattern="[0-9]{5,12}" maxlength="12" title="Solo números, entre 5 y 12." autocomplete="off">
+                           inputmode="numeric" pattern="[0-9]{5,12}" maxlength="12" title="Solo números, entre 5 y 12." autocomplete="off"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                     <span class="ayuda">Solo números, entre 5 y 12. Con él consultamos en el SIA si eres estudiante o egresado.</span>
                 </div>
                 <div class="fila-campos">
@@ -141,7 +143,8 @@
                     <div class="campo">
                         <label for="celular">Celular</label>
                         <input id="celular" name="celular" type="tel" value="{{ datos.celular | default('', true) }}" required
-                               inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" title="10 dígitos que empiezan por 3." autocomplete="tel-national">
+                               inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" title="10 dígitos que empiezan por 3." autocomplete="tel-national"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '')">
                         <span class="ayuda">10 dígitos, empieza por 3.</span>
                     </div>
                 </div>
