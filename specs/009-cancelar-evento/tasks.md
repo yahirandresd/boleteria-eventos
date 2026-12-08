@@ -126,20 +126,20 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Nota: por cada referencia, pide el reembolso a la pasarela original con `EnrutadorPasarelas` y fuera de la transacción del evento. Si se confirma, deja el pago `reembolsado` en una transacción corta; si falla, lo deja `reembolso_pendiente` para la tarea periódica. Es idempotente por referencia, así que un reintento no devuelve dos veces. Informa cuántos quedaron pendientes.
 
 - [ ] T-13 Armar el aviso de cancelación al enviarlo
-      Archivos: envío de avisos de CU-07, en `src/hexagono/aplicacion/`
+      Archivos: `src/hexagono/aplicacion/servicio_enviar_avisos.py` (`EnviarAvisos`, de CU-07)
       Escenarios: 1, 5, 6, 10
-      Depende de: el envío y los reintentos de avisos de CU-07
+      Depende de: `ServicioEnviarAvisos` de CU-07
       Estimación: 1 h
       Responsable: `SotoCarlos12`
-      Nota: el texto se arma al enviar, según el estado del pago en ese momento: «se reembolsan 80000» si ya está `reembolsado`, o «el reembolso está en trámite» si sigue `reembolso_pendiente`. Lleva el nombre del evento y dice que las boletas ya no son válidas. Un aviso por reserva, a su contacto (S-16). Confirmar el reembolso después no genera otro aviso.
+      Nota: `EnviarAvisos` es el único que envía avisos (acuerdo del issue #8). Para el tipo «cancelación», el texto se arma al enviar, leyendo con `RepositorioPagos` el estado del pago en ese momento: «se reembolsan 80000» si ya está `reembolsado`, o «el reembolso está en trámite» si sigue `reembolso_pendiente`. Lleva el nombre del evento y dice que las boletas ya no son válidas. Un aviso por reserva, a su contacto (S-16). Confirmar el reembolso después no genera otro aviso.
 
 - [ ] T-14 Pedir los reembolsos y los avisos después de confirmar
       Archivos: `src/hexagono/aplicacion/servicio_cancelar_evento.py`
       Escenarios: 1, 5, 6, 10
-      Depende de: T-11, T-12, T-13
+      Depende de: T-11, T-12, T-13, `EnviarAvisos` de CU-07
       Estimación: 0,25 h
       Responsable: `yahirandresd`
-      Nota: primero los reembolsos y luego los avisos. Si alguno falla, la cancelación no se deshace. Llena el resultado con los reembolsos solicitados y los pendientes.
+      Nota: por cada reserva pagada, primero pide su reembolso (T-12) y luego llama a `EnviarAvisos.enviar_de_reserva` con esa reserva, para que el aviso diga si el reembolso ya se hizo. Si el reembolso o el envío fallan, la cancelación no se deshace: el pago queda `reembolso_pendiente` y el aviso «pendiente» con 1 intento, y la tarea periódica los retoma (escenarios 5 y 10). Llena el resultado con los reembolsos solicitados y los pendientes.
 
 ## Etapa 2: infraestructura
 
@@ -214,7 +214,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Depende de: T-14, T-16, T-17, T-18, T-21
       Estimación: 0,25 h
       Responsable: `yahirandresd`
-      Nota: arma `ServicioCancelarEvento` con los repositorios, `EnrutadorPasarelas`, `Reloj` y la ruta. La tarea periódica existente reintenta reembolsos y avisos (CU-06, CU-07).
+      Nota: arma `ServicioCancelarEvento` con los repositorios, `EnrutadorPasarelas`, `Reloj`, `EnviarAvisos` y la ruta. La tarea periódica reintenta reembolsos (CU-06) y avisos (`EnviarAvisos`, CU-07).
 
 ## Etapa 5: validación
 
