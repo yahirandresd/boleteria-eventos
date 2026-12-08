@@ -10,7 +10,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **Soto
       Archivos: `src/hexagono/puertos/entrada/resultado_consulta_reserva.py`
       Escenarios: 1–11. DTO con estados separados de reserva y último pago, vencimiento y datos públicos de las boletas. La salida sin coincidencia no contiene datos de la reserva.
       Depende de: ninguna.
-- [ ] T-03 Definir el puerto ConsultarReserva (0,25 h)
+- [x] T-03 Definir el puerto ConsultarReserva (0,25 h)
       Archivos: `src/hexagono/puertos/entrada/consultar_reserva.py`
       Escenarios: 1–11. Puerto ABC con los DTO de solicitud y resultado.
       Depende de: T-01 y T-02.
