@@ -321,6 +321,10 @@ main { flex: 1; position: relative; z-index: 2; width: 100%; max-width: calc(var
 .campo input:hover { border-color: rgba(20, 32, 28, .28); }
 .campo input:focus { outline: none; background-color: #fff; border-color: var(--verde); box-shadow: 0 0 0 4px rgba(14, 107, 87, .14); }
 .campo input.corto { max-width: 9rem; }
+/* Dato que llega lleno y no se edita (código del evento): se ve apagado y sin cursor de escritura. */
+.campo input[readonly] { background-color: rgba(20, 32, 28, .04); color: var(--tinta-2); border-style: dashed; box-shadow: none; cursor: default; }
+.campo input[readonly]:hover { border-color: rgba(20, 32, 28, .14); }
+.campo input[readonly]:focus { background-color: rgba(20, 32, 28, .04); border-color: rgba(20, 32, 28, .28); box-shadow: 0 0 0 4px rgba(14, 107, 87, .1); }
 /* Error de formato: solo después de que la persona escribe (no al cargar). */
 .campo input:user-invalid { border-color: var(--error); box-shadow: 0 0 0 4px var(--error-suave); }
 .campo:has(:user-invalid) .ayuda { color: var(--error); }

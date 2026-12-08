@@ -44,7 +44,7 @@
                     </div>
                     <span class="precio">{{ pesos(precio) }}</span>
                     {% if venta_abierta and cupo_disponible > 0 %}
-                    <a class="boton chico con-flecha" href="{{ url_for('formulario_reserva') }}?identificador_evento={{ identificador | urlencode }}&amp;nombre_localidad={{ nombre_localidad | urlencode }}">Reservar <span class="solo-lector">{{ nombre_localidad }}</span>{{ flecha() }}</a>
+                    <a class="boton chico con-flecha" href="{{ url_for('formulario_reserva') }}?identificador_evento={{ identificador | urlencode }}&amp;nombre_localidad={{ nombre_localidad | urlencode }}&amp;desde_detalle=1">Reservar <span class="solo-lector">{{ nombre_localidad }}</span>{{ flecha() }}</a>
                     {% else %}
                     <span class="boton chico" aria-disabled="true">No disponible</span>
                     {% endif %}
