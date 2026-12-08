@@ -104,7 +104,7 @@ No hay diagrama de secuencia para CU-01: los escenarios ESC-01 a ESC-06 de [driv
 ## Fuera de alcance
 
 - Publicar el evento (CU-02) y mostrarlo en la cartelera (CU-03).
-- Editar o eliminar un evento en borrador, incluidas sus localidades (CU-10).
+- Editar un evento en borrador, incluidas sus localidades (CU-10). Eliminar un borrador no está previsto en ningún caso de uso: se cancela con CU-09 (acuerdo de la revisión del PR #299).
 - Iniciar sesión como organizador y proteger la administración (CU-12).
 - Reservar boletas (CU-04).
 - Cargar eventos de demostración: lo hace T-30 de CU-04.

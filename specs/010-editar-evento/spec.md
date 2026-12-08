@@ -1,10 +1,19 @@
 # language: es
-# Traza: CU-10, CU-01, CU-02, OB-02, RT-03, S-11, S-12, S-13, S-14, ADR-005, ADR-008, ADR-009
-# Fuentes: docs/drivers.md (sección 1), docs/vision.md (S-11), docs/vistas/01-logica.md (ciclo de vida del Evento)
-# y specs/002-publicar-evento/spec.md (escenario 2, que quedó pendiente hasta este caso de uso).
-# Las reglas de los datos y de las localidades son las mismas del registro (CU-01).
-# El acceso con sesión a toda la administración (EAC-06) se especifica en CU-12.
-# [NECESITA ACLARACIÓN: Mientras CU-12 no esté en main, ¿la pantalla de editar funciona sin sesión, como registrar y publicar (DT-08), o se espera a CU-12 para habilitarla?]
+# Traza: CU-10, CU-01, CU-02, CU-09, CU-12, OB-02, RT-03, EAC-06, S-11, S-12, S-13, S-14, ADR-005, ADR-008, ADR-009, DT-08
+# Fuentes: docs/drivers.md (sección 1 y EAC-06), docs/vision.md (S-11), docs/vistas/01-logica.md (ciclo de vida del Evento),
+# specs/002-publicar-evento/spec.md (escenario 2, que quedó pendiente hasta este caso de uso)
+# y specs/012-ingresar-organizador/spec.md (sesión del organizador).
+#
+# Reglas acordadas en la revisión del PR #299:
+# - Las reglas de los datos y de las localidades son las mismas del registro (CU-01).
+# - Editar exige la sesión del organizador (CU-12), tanto para ver la edición como para enviarla.
+#   DT-08 solo cubrió registrar y publicar en la iteración 1; CU-10 no la amplía (escenario 16).
+#   El núcleo de la edición puede avanzar antes de que la parte web tenga la sesión.
+# - CU-10 solo edita. Eliminar un borrador queda fuera de alcance: un borrador que no sirve se cancela
+#   con CU-09 (el ciclo de vida del Evento permite pasar de borrador a cancelado).
+# - Se puede cambiar el nombre de una localidad, sin repetir nombres (escenario 4).
+# - La edición se aplica completa o no se aplica (escenario 11).
+# - Si la hora de inicio de un borrador ya pasó, toda edición tiene que reprogramarlo (escenarios 5 y 15).
 Característica: Editar evento en borrador
   Como organizador
   quiero cambiar los datos y las localidades de un evento mientras está en borrador
@@ -60,7 +69,7 @@ Característica: Editar evento en borrador
     Cuando el organizador edita el evento y cambia el nombre de la localidad "Preferencial" por "VIP", sin cambiar su aforo ni su precio
     Entonces el evento queda con las localidades "General" y "VIP"
     Y "VIP" queda con aforo 20 y precio 80000
-    # [NECESITA ACLARACIÓN: S-11 permite editar las localidades. ¿Eso incluye cambiarles el nombre, o solo su aforo y su precio?]
+    # S-11 permite editar las localidades, incluido su nombre. El nombre nuevo no puede repetirse (S-13, escenario 9).
 
   # Escenario 5
   Escenario: Flujo alterno: reprogramar un borrador cuya hora de inicio ya pasó
@@ -127,7 +136,6 @@ Característica: Editar evento en borrador
     Y el organizador ve que la fecha y hora de inicio deben ser posteriores a las actuales
     Y el evento conserva el inicio "2026-12-20 19:00"
     # S-14.
-    # [NECESITA ACLARACIÓN: Si la hora de inicio de un borrador ya pasó y el organizador solo cambia otro dato (por ejemplo, el precio) sin reprogramarlo, ¿la edición se rechaza por el inicio en el pasado, como en el registro?]
 
   # Escenario 11
   Escenario: Regla: la edición se aplica completa o no se aplica
@@ -138,7 +146,7 @@ Característica: Editar evento en borrador
     Y el organizador ve que el "aforo" no es válido
     Y el nombre del evento sigue siendo "Concierto de fin de año"
     Y el evento conserva sus dos localidades sin "Palco"
-    # [NECESITA ACLARACIÓN: Se propone que, si un dato de la edición no es válido, no se guarde ningún cambio, igual que en el registro (CU-01), donde un rechazo no guarda nada. ¿Se confirma?]
+    # Igual que en el registro (CU-01), donde un rechazo no guarda nada.
 
   # Escenario 12
   Escenario: Regla: las localidades no se modifican después de publicar
@@ -169,4 +177,29 @@ Característica: Editar evento en borrador
     Entonces la edición se rechaza
     Y el organizador ve que el evento no existe
 
-  # [NECESITA ACLARACIÓN: El plan de CU-01 deja para CU-10 «editar o eliminar un evento en borrador», y drivers.md lo describe como «CRUD». ¿CU-10 incluye eliminar un evento en borrador, o solo editarlo? Esta especificación cubre solo la edición.]
+  # Escenario 15
+  Escenario: Excepción: cambiar otro dato de un borrador cuya hora de inicio ya pasó
+    Dado que el evento está en estado "borrador"
+    Y que la fecha y hora actuales son "2026-12-21 09:00"
+    Cuando el organizador edita la localidad "General" con aforo 100 y precio 30000, sin cambiar la fecha ni la hora de inicio
+    Entonces la edición se rechaza
+    Y el organizador ve que la fecha y hora de inicio deben ser posteriores a las actuales
+    Y "General" sigue con aforo 100 y precio 40000
+    # S-14: toda edición se valida como un registro, así que un borrador vencido se reprograma en la misma edición (escenario 5).
+
+  # Escenario 16
+  Esquema del escenario: EAC-06: editar rechaza el acceso sin sesión
+    Dado que el evento está en estado "borrador"
+    Y que nadie ha ingresado como organizador
+    Cuando alguien intenta <acción>
+    Entonces el acceso se rechaza
+    Y se le pide ingresar con su usuario y contraseña
+    Y <efecto>
+
+    Ejemplos:
+      | acción                                                     | efecto                                             |
+      | abrir la edición del evento "Concierto de fin de año"      | no ve el formulario de edición                     |
+      | editar el evento con lugar "Auditorio central"             | el evento conserva el lugar "Teatro universitario" |
+      | editar la localidad "General" con aforo 150 y precio 35000 | "General" sigue con aforo 100 y precio 40000       |
+    # Medida de EAC-06: el 100 % de los accesos sin sesión a la administración se rechazan.
+    # Es el escenario que specs/012-ingresar-organizador/spec.md (escenario 4) deja a cargo de CU-10.
