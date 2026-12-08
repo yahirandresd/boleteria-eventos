@@ -144,3 +144,5 @@ El 8 de diciembre de 2026 se enviaron las siete filas de la spec directamente po
 | celular | `2000000000` y `300000000` | HTTP 400 con «Formato no válido: celular (10 dígitos que empiezan por 3).» |
 
 General tenía 100 cupos antes y después de los siete rechazos. Una solicitud con documento `1053000111`, correo `comprador@example.com` y celular `3000000000` devolvió HTTP 200 con la reserva registrada, y el cupo bajó a 99.
+
+Revisión de #309: con la versión de main anterior a T-38 se creó una reserva vigente con el documento `PE-4521987`. Con esta rama, el formulario de pago no aplica reglas de formato y esa reserva se pagó con su documento exacto («Pago aprobado»). Una reserva nueva con `10530A0111` devolvió HTTP 400 con «Formato no válido: documento (solo números, entre 5 y 12).». Los campos de la reserva ya no cambian el dato al escribir: conservan `inputmode="numeric"` y `pattern`.

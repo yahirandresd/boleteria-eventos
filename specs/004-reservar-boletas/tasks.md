@@ -186,6 +186,6 @@
       Depende de: T-33
 
 - [x] T-38 Validar el formato del documento, el correo y el celular del comprador
-      Archivos: `src/hexagono/aplicacion/servicio_reservar_boletas.py`, `src/adaptadores/entrada/web/plantillas/reserva.html`, `src/adaptadores/entrada/web/plantillas/pago.html`, `specs/004-reservar-boletas/validacion.md`
+      Archivos: `src/hexagono/aplicacion/servicio_reservar_boletas.py`, `src/adaptadores/entrada/web/plantillas/reserva.html`, `specs/004-reservar-boletas/validacion.md`
       Escenarios: 19
       Depende de: T-20, T-31
