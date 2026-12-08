@@ -20,6 +20,22 @@ class Pago:
     def rechazar(self, ahora: datetime) -> None:
         self._registrar_respuesta(EstadoPago.RECHAZADO, ahora)
 
+    def marcar_reembolso_pendiente(self) -> None:
+        """Registra una devolución de un cobro confirmado."""
+        if self.estado in (EstadoPago.REEMBOLSO_PENDIENTE, EstadoPago.REEMBOLSADO):
+            return
+        if self.estado not in (EstadoPago.PENDIENTE, EstadoPago.APROBADO, EstadoPago.RECHAZADO):
+            raise ValueError("El pago no admite un reembolso.")
+        self.estado = EstadoPago.REEMBOLSO_PENDIENTE
+
+    def marcar_reembolsado(self) -> None:
+        if self.estado == EstadoPago.REEMBOLSADO:
+            return
+        if self.estado != EstadoPago.REEMBOLSO_PENDIENTE:
+            raise ValueError("El pago no tiene un reembolso pendiente.")
+        self.estado = EstadoPago.REEMBOLSADO
+
+
     def _registrar_respuesta(self, estado: EstadoPago, ahora: datetime) -> None:
         if self.estado == EstadoPago.PENDIENTE:
             self.estado = estado

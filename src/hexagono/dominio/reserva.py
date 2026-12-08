@@ -52,3 +52,13 @@ class Reserva:
         if not self.esta_vigente(ahora) or ahora >= self.evento.inicio:
             raise ValueError("La reserva ya no se puede marcar como pagada.")
         self.estado = EstadoReserva.PAGADA
+
+    def marcar_pagada_tras_vencimiento(self, ahora: datetime) -> None:
+        """Aplica una aprobación tardía cuya viabilidad ya se comprobó bajo bloqueo."""
+        if (
+            self.estado not in (EstadoReserva.VIGENTE, EstadoReserva.VENCIDA)
+            or ahora < self.vencimiento
+            or not self.evento.esta_a_la_venta(ahora)
+        ):
+            raise ValueError("La reserva vencida ya no se puede marcar como pagada.")
+        self.estado = EstadoReserva.PAGADA

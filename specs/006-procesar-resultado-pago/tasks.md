@@ -2,7 +2,7 @@
 
 Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas corresponden a **jesucr1st0**, **iteración 2**. Estimación total: **12 h**. Las dependencias externas se usan para integrar y validar cada caso sin duplicar su implementación.
 
-- [ ] T-01 Modelar las transiciones de pago y reserva (1 h)
+- [x] T-01 Modelar las transiciones de pago y reserva (1 h)
   - Archivos: `src/hexagono/dominio/pago.py`, `src/hexagono/dominio/reserva.py` y `docs/vistas/01-logica.md`. La vista lógica debe reflejar que un pago rechazado puede pasar a `reembolso_pendiente` solo si luego se confirma el cobro de la misma referencia (escenario 9).
   - Escenarios: 2, 3, 6, 9 y 10. Permitir el pago tardío de una reserva vencida solo en el flujo viable. Registrar reembolso pendiente y confirmado, incluido el cobro aprobado tras un rechazo.
   - Depende de: CU-05 y CU-08 integrados.
