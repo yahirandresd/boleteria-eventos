@@ -190,3 +190,22 @@ Característica: Reservar boletas
     Entonces se crea una reserva en estado "vigente" con el correo "otro@example.com" y el celular "3000000001"
     Y la primera reserva conserva el correo "comprador@example.com"
     # S-16.
+
+  # Escenario 19
+  Esquema del escenario: Excepción: un dato del comprador no tiene el formato válido
+    Cuando el comprador reserva 1 boleta de "General" con el <dato> "<valor>"
+    Entonces la reserva se rechaza
+    Y el comprador ve que su "<dato>" no tiene el formato válido
+    Y el cupo disponible de "General" sigue siendo 100
+    # Documento: solo números, entre 5 y 12. Correo: nombre@dominio, con un punto en el dominio y sin espacios.
+    # Celular: 10 dígitos que empiezan por 3. Acordado por el equipo; el navegador lo avisa, pero el núcleo es quien rechaza.
+
+    Ejemplos:
+      | dato      | valor                 |
+      | documento | 10530A0111            |
+      | documento | 1234                  |
+      | documento | 1234567890123         |
+      | correo    | comprador@example     |
+      | correo    | comprador example.com |
+      | celular   | 2000000000            |
+      | celular   | 300000000             |

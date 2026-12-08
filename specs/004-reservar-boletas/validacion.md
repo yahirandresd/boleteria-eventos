@@ -31,6 +31,7 @@ Se ejecutaron los 18 escenarios de [spec.md](spec.md) con la aplicación ASGI y 
 | 16 | Omitir por separado documento, correo y celular al solicitar 1 boleta. | Cada intento se rechaza y el mensaje identifica el dato faltante. |
 | 17 | Con 4 boletas vigentes para un documento, pedir 1 más cambiando el correo. | Rechazo por superar 4 boletas del mismo documento en el evento. |
 | 18 | Reservar dos veces con el mismo documento y cambiar el correo y el celular en la segunda solicitud. | Se crea la segunda reserva y se conservan los datos de contacto de cada solicitud. |
+| 19 | Enviar por separado cada fila de formato no válido de la spec, saltando la ayuda del navegador. | Cada intento se rechaza, el mensaje nombra el dato y su formato, y General sigue con 100 cupos. |
 
 ## Registro de ejecución
 
@@ -131,3 +132,17 @@ Se completó la ejecución de los 18 escenarios en el commit f396520 con Python 
 | 12 | Una reserva de dos boletas a las 10:00 dejó 98 cupos. A las 10:09:59 seguían en 98 y a las 10:10 volvieron a 100. El avance y la consulta tomaron 0,062 s por HTTP, con cero archivos de aplicación modificados. |
 | 13 | HTTP 200 a las 18:59:59 y HTTP 400 a las 19:00:00. PostgreSQL confirmó que no se creó una reserva para la solicitud rechazada. |
 | 18 | Dos solicitudes con el mismo documento devolvieron HTTP 200 y PostgreSQL conservó el correo y el celular de cada reserva. |
+
+## Comprobación del escenario 19
+
+El 8 de diciembre de 2026 se enviaron las siete filas de la spec directamente por HTTP a `/reserva`, sin pasar por la ayuda del navegador. Se usó Python 3.12.5, Uvicorn local, PostgreSQL 18 en el puerto 5433, los datos de `cargar_demostracion.py` y el reloj controlable en 2026-12-10 10:00, sobre `demo-concierto` / General con los demás datos válidos.
+
+| Dato | Valor enviado | Resultado observado |
+|---|---|---|
+| documento | `10530A0111`, `1234` y `1234567890123` | HTTP 400 con «Formato no válido: documento (solo números, entre 5 y 12).» |
+| correo | `comprador@example` y `comprador example.com` | HTTP 400 con «Formato no válido: correo (como nombre@dominio.com).» |
+| celular | `2000000000` y `300000000` | HTTP 400 con «Formato no válido: celular (10 dígitos que empiezan por 3).» |
+
+General tenía 100 cupos antes y después de los siete rechazos. Una solicitud con documento `1053000111`, correo `comprador@example.com` y celular `3000000000` devolvió HTTP 200 con la reserva registrada, y el cupo bajó a 99.
+
+Revisión de #309: con la versión de main anterior a T-38 se creó una reserva vigente con el documento `PE-4521987`. Con esta rama, el formulario de pago no aplica reglas de formato y esa reserva se pagó con su documento exacto («Pago aprobado»). Una reserva nueva con `10530A0111` devolvió HTTP 400 con «Formato no válido: documento (solo números, entre 5 y 12).». Los campos de la reserva ya no cambian el dato al escribir: conservan `inputmode="numeric"` y `pattern`.
