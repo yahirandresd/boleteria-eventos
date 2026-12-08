@@ -61,11 +61,12 @@ Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos sim
 | `ConsultarCartelera` | CU-03 | `RepositorioEventos`, `RepositorioReservas`, `Reloj` |
 | `ReservarBoletas` | CU-04 | `RepositorioEventos`, `RepositorioReservas`, `ConsultaSia`, `UnidadDeTrabajo`, `GeneradorCodigos`, `Reloj` |
 | `PagarReserva` | CU-05 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `PasarelaPago`, `UnidadDeTrabajo`, `GeneradorCodigos`, `Reloj` |
-| `ProcesarResultadoPago` | CU-06 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioNotificaciones`, `PasarelaPago`, `RepositorioSolicitudesEmision`, `UnidadDeTrabajo`, `Reloj` |
-| `EntregarBoletas` | CU-07 | `RepositorioBoletas`, `RepositorioNotificaciones`, `GeneradorCodigos`, `GeneradorQr`, `ServicioMensajeria`, `RepositorioSolicitudesEmision`, `UnidadDeTrabajo` |
+| `ProcesarResultadoPago` | CU-06 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioNotificaciones`, `RepositorioSolicitudesEmision`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
+| `EntregarBoletas` | CU-07 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioBoletas`, `RepositorioNotificaciones`, `RepositorioSolicitudesEmision`, `GeneradorCodigos`, `GeneradorQr`, `UnidadDeTrabajo` |
+| `EnviarAvisos` | CU-06, CU-07, CU-09 | `RepositorioReservas`, `RepositorioBoletas`, `RepositorioPagos`, `RepositorioNotificaciones`, `ServicioMensajeria`, `UnidadDeTrabajo` |
 | `VencerReservas` | CU-08 | `RepositorioReservas`, `UnidadDeTrabajo`, `Reloj` |
 | `CancelarEvento` | CU-09 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
-| `EditarEvento` | CU-10 | `RepositorioEventos`, `UnidadDeTrabajo` |
+| `EditarEvento` | CU-10 | `RepositorioEventos`, `UnidadDeTrabajo`, `Reloj` |
 | `ConsultarReserva` | CU-11 | `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `Reloj` |
 | `IngresarOrganizador` | CU-12 | `RepositorioOrganizadores`, `VerificadorClave` |
 | `ConsultarBorradores` | CU-02, CU-10, CU-12 | `RepositorioEventos`, `UnidadDeTrabajo` |
@@ -96,7 +97,7 @@ Al aprobar una compra viable, CU-06 registra la solicitud pendiente en la misma 
 | Web del comprador | Cartelera, reserva, pago y estado | ADR-002, ADR-003 |
 | Web de confirmaciones | Recibe resultados de la pasarela | ADR-006 |
 | Web de demostración | Se habilita con `RelojControlable`. `main.py` inyecta la misma instancia que usan los casos de uso | ADR-008 |
-| Tarea periódica | Vence reservas y reintenta envíos y reembolsos | ADR-008, ADR-010 |
+| Tarea periódica | Vence reservas, retoma emisiones pendientes y reintenta envíos y reembolsos | ADR-008, ADR-010 |
 | `configuracion/` | Lee el entorno, carga y valida adaptadores | ADR-007 |
 | `datos/` | Esquema SQL y script de datos de demostración | ADR-011 |
 | `main.py` | Conecta servicios, puertos y adaptadores | ADR-001 |
