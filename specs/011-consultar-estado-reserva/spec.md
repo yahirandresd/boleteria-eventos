@@ -81,3 +81,28 @@ Característica: Consultar estado de la reserva
     Entonces ve que la reserva está pagada y que su último intento de pago fue aprobado
     Y puede ver las 2 boletas emitidas para esa reserva
     Y no se muestra el intento anterior rechazado
+
+  # Escenario 10
+  Esquema del escenario: Mostrar el mismo mensaje cuando la identificación no coincide
+    Cuando el comprador consulta "<identificador>" con el documento "<documento>"
+    Entonces ve el mensaje "No se encontró una reserva con esos datos"
+    Y no se muestra el estado de la reserva, sus pagos ni sus boletas
+
+    Ejemplos:
+      | identificador | documento  |
+      | inexistente   | 1053000111 |
+      | r-8e14a2      | 1053000222 |
+
+  # Escenario 11
+  Esquema del escenario: Consultar un reembolso por una aprobación tardía
+    Dado que la reserva venció a las "2026-12-10 10:10" y solo queda 1 cupo para las 2 boletas solicitadas
+    Y que CU-06 recibió la aprobación del último intento a las "2026-12-10 10:11" y solicitó su reembolso
+    Y que el pago quedó en estado "<estado_pago>"
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva sigue vencida y que el último intento figura como "<estado_visible>"
+    Y no se muestran boletas para esa reserva
+
+    Ejemplos:
+      | estado_pago         | estado_visible      |
+      | reembolso pendiente | reembolso en trámite |
+      | reembolsado         | reembolsado          |
