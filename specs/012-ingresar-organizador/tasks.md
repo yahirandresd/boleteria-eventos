@@ -1,6 +1,15 @@
 # Tareas: 012 Ingresar como organizador
 
-Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2 y su responsable es `yahirandresd`. Suman 5,5 h, frente a las 4 h estimadas para CU-12 en el issue #13: la diferencia es la lista de borradores (`ConsultarBorradores`), que el plan agregó y que también usa CU-10.
+Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. El reparto sigue el issue #13: `yahirandresd` desarrolla el acceso y la sesión (T-01 a T-28), `SotoCarlos12` hace la validación y la evidencia (T-29) y `jesucr1st0` hace la revisión técnica.
+
+| Responsable | Issue #13 | Este desglose |
+|---|---|---|
+| `yahirandresd` | 2,5 h | 5 h |
+| `SotoCarlos12` | 1 h | 1 h |
+| `jesucr1st0` | 0,5 h | 0,5 h (revisión técnica del plan y de este desglose, sin tarea propia) |
+| **Total** | **4 h** | **6,5 h** |
+
+La diferencia está en la parte de Yahir. Algo más de 1 h es la lista de borradores (`ConsultarBorradores`: T-09 a T-12, T-16 y T-21), que el plan agregó y que también usa CU-10. El resto sale de separar el trabajo en tareas de un solo archivo, con las tareas de seguridad (T-14, T-18 y T-25) estimadas aparte.
 
 Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, web del organizador, composición y validación. Algunas cambian archivos que también cambian CU-09 y CU-10 (`repositorio_eventos.py`, `repositorio_eventos_postgresql.py`, `esquema.sql`, `cargar_demostracion.py` y `main.py`); conviene no tenerlas abiertas a la vez.
 
@@ -212,5 +221,6 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Archivos: `specs/012-ingresar-organizador/validacion.md`
       Escenarios: 1–9
       Depende de: T-26, T-28
-      Estimación: 0,5 h
+      Estimación: 1 h
+      Responsable: `SotoCarlos12`
       Nota: sigue la «Validación prevista» del plan. Escenario 7 con dos borradores, a las 17:59 y a las 18:00 del reloj controlable. Escenarios 4–6 en cada ruta protegida, sin cookie y con una cookie alterada, comprobando en PostgreSQL que el evento sigue en «borrador» y que la hora no cambió. Escenario 8 después de `POST /salida`. Escenario 9 con la cartelera, la reserva y el pago sin sesión.
