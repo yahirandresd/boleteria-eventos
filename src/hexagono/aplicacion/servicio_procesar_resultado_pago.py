@@ -60,22 +60,26 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
                 reserva = unidad.reservas.obtener_por_identificador(pago.identificador_reserva)
                 if reserva is None:
                     raise ErrorPago("No existe la reserva del pago.")
-                if not reserva.esta_vigente(ahora) or not evento.esta_a_la_venta(ahora):
-                    if compra_tardia_viable(
-                        reserva,
-                        evento,
-                        unidad.reservas.listar_por_evento(evento.identificador),
-                        ahora,
-                    ):
-                        # La aprobación tardía viable requiere la emisión recuperable de CU-07.
-                        return ResultadoProcesarPago(estado=pago.estado.value)
+                if reserva.esta_vigente(ahora) and evento.esta_a_la_venta(ahora):
+                    reserva.marcar_pagada(ahora)
+                elif compra_tardia_viable(
+                    reserva,
+                    evento,
+                    unidad.reservas.listar_por_evento(evento.identificador),
+                    ahora,
+                ):
+                    reserva.marcar_pagada_tras_vencimiento(ahora)
+                else:
                     return self._registrar_reembolso(unidad, pago, reserva)
 
-                reserva.marcar_pagada(ahora)
                 pago.aprobar(ahora)
                 unidad.reservas.actualizar_estado(reserva)
 
             unidad.pagos.actualizar(pago)
+            if pago.estado == EstadoPago.APROBADO:
+                unidad.solicitudes_emision.registrar_pendiente(
+                    pago.identificador_reserva, pago.referencia
+                )
             unidad.confirmar()
             return ResultadoProcesarPago(estado=pago.estado.value)
 

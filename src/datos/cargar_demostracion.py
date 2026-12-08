@@ -120,6 +120,7 @@ RESERVAS = [
     ("demo-preferencial-5", "Preferencial", "1053000914", 3, "pagada", False),
 ]
 
+_solicitudes_emision = table("solicitudes_emision", column("identificador_reserva"))
 _notificaciones = table("notificaciones", column("identificador_reserva"))
 _pagos = table("pagos", column("identificador_reserva"))
 _eventos = table("eventos", column("identificador"), column("nombre"), column("lugar"), column("inicio"), column("estado"))
@@ -171,6 +172,12 @@ def borrar_demostracion(conexion: Connection) -> None:
         _reservas.c.identificador_evento.in_(identificadores)
     )
     esquema = inspect(conexion)
+    if esquema.has_table("solicitudes_emision"):
+        conexion.execute(
+            delete(_solicitudes_emision).where(
+                _solicitudes_emision.c.identificador_reserva.in_(reservas_demo)
+            )
+        )
     if esquema.has_table("notificaciones"):
         conexion.execute(
             delete(_notificaciones).where(_notificaciones.c.identificador_reserva.in_(reservas_demo))
