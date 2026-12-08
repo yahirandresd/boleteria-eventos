@@ -60,7 +60,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,1 h
       Nota: `actualizar(evento)` guarda nombre, lugar e inicio y reemplaza todas las localidades, en la transacción actual. Se integra junto con T-11.
 
-- [ ] T-08 Compartir la lectura de los datos del evento
+- [x] T-08 Compartir la lectura de los datos del evento
       Archivos: `src/hexagono/aplicacion/lectura_datos_evento.py`
       Escenarios: 6
       Depende de: ninguna
