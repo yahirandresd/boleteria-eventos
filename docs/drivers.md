@@ -15,7 +15,7 @@
 | **CU-07** | Emitir y entregar boletas | Sistema | Sí | Integración con mensajería intercambiable (EAC-02) y códigos seguros (EAC-06) | Pendiente |
 | **CU-08** | Vencer reservas | Sistema (tiempo) | Sí | Depende del reloj como puerto (EAC-05) y libera cupo | [specs/008](../specs/008-vencer-reservas/spec.md) |
 | **CU-09** | Cancelar evento | Organizador | Sí | Afecta reservas, reembolsos y notificaciones a la vez | Pendiente |
-| **CU-10** | Editar evento en borrador | Organizador | No | CRUD con una regla: solo en borrador | Pendiente |
+| **CU-10** | Editar evento en borrador | Organizador | No | Edición del evento y sus localidades mientras esté en borrador | Pendiente |
 | **CU-11** | Consultar estado de la reserva | Comprador | No | Consulta; permite saber si el pago sigue pendiente | Pendiente |
 | **CU-12** | Ingresar como organizador | Organizador | No | Autenticación estándar (S-01) | Pendiente |
 
