@@ -12,8 +12,10 @@
 # - Las boletas emitidas de una reserva anulada quedan "anuladas"; conservan su código y no se borran.
 # - Cancelar exige que el organizador confirme, porque no se puede deshacer; no se pide motivo.
 #   En los escenarios, "cancela el evento" incluye esa confirmación (escenario 14).
-# - Solo se avisa a quien tiene una compra pagada. Quien tiene una reserva sin pago aprobado la ve anulada
-#   al consultarla (CU-11); si su pago pendiente se aprueba después, CU-06 le avisa una sola vez (S-07).
+# - Al cancelar el evento, una reserva vigente o pagada pasa a "anulada". Una reserva vencida sigue "vencida".
+#   CU-11 muestra al comprador el estado que conserva su reserva.
+# - CU-09 solo avisa a quien tiene una compra pagada. Si un pago pendiente se aprueba después de cancelar,
+#   CU-06 solicita el reembolso y avisa al comprador una sola vez (S-07).
 # - Se puede cancelar hasta antes de la hora de inicio; desde la hora de inicio se rechaza (mismo límite de CU-04).
 # - El aviso de cancelación sigue la regla de reintentos de CU-07: 5 intentos en total y estados
 #   "pendiente", "enviada" y "atención manual" (DT-05).
@@ -78,15 +80,17 @@ Característica: Cancelar evento
     Y que la reserva está "<estado_antes>" con el pago "pago-demo-06" pendiente
     Cuando el organizador cancela el evento a las "2026-12-10 <hora>"
     Entonces la reserva queda "<estado_despues>"
+    Y al consultar su reserva en CU-11, el comprador ve "<estado_despues>"
     Y el pago sigue pendiente y no se solicita ningún reembolso, porque la pasarela no ha confirmado el cobro
     Y CU-09 no envía ningún aviso a ese comprador
-    # Si después llega la aprobación de "pago-demo-06", CU-06 solicita el reembolso y avisa una sola vez (S-07, escenarios 3 y 10 de CU-06).
+    Cuando la pasarela confirma después la aprobación de "pago-demo-06"
+    Entonces CU-06 solicita el reembolso y avisa al comprador una sola vez
+    Y al consultar de nuevo la reserva en CU-11, el comprador sigue viendo "<estado_despues>"
 
     Ejemplos:
       | estado_antes | hora  | estado_despues |
       | vigente      | 10:04 | anulada        |
       | vencida      | 10:12 | vencida        |
-    # Una reserva vencida no pasa a anulada: su único cambio válido es a pagada (vista lógica), y CU-06 no la paga en un evento cancelado.
 
   # Escenario 5
   Escenario: Flujo alterno: reembolso fallido
