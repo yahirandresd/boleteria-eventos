@@ -20,12 +20,12 @@ Rutas relativas a la estructura de la [vista de desarrollo](../../docs/vistas/03
 
 | Capa | Archivos o clases que intervienen | Escenarios |
 |---|---|---|
-| Entrada del núcleo | `src/hexagono/puertos/entrada/reservar_boletas.py`: puerto ABC `ReservarBoletas`. DTO de solicitud y resultado en archivos separados, como dataclasses de tipos simples. | 1–18 |
-| Aplicación y dominio | `src/hexagono/aplicacion/`: servicio de CU-04. `src/hexagono/dominio/`: `Evento`, `Localidad`, `Comprador`, `Reserva` y `Tarifa`. `src/hexagono/errores/`: errores del caso de uso. | 1–18 |
+| Entrada del núcleo | `src/hexagono/puertos/entrada/reservar_boletas.py`: puerto ABC `ReservarBoletas`. DTO de solicitud y resultado en archivos separados, como dataclasses de tipos simples. | 1–19 |
+| Aplicación y dominio | `src/hexagono/aplicacion/`: servicio de CU-04. `src/hexagono/dominio/`: `Evento`, `Localidad`, `Comprador`, `Reserva` y `Tarifa`. `src/hexagono/errores/`: errores del caso de uso. El servicio también rechaza el documento, el correo o el celular con formato no válido. | 1–19 |
 | Puertos de salida | En `src/hexagono/puertos/salida/`: `RepositorioEventos`, `RepositorioReservas`, `UnidadDeTrabajo`, `ConsultaSia`, `GeneradorCodigos` y `Reloj`. Los repositorios permiten leer el evento bloqueado y las reservas relevantes y guardar la nueva reserva. | 1–15, 17–18 |
 | Persistencia | En `src/adaptadores/salida/persistencia/`: repositorios PostgreSQL de eventos y reservas y `UnidadDeTrabajoPostgresql`. En `datos/`: esquema y datos de demostración según ADR-011. | 1, 4–5, 7–14, 17–18 |
 | Adaptadores externos | `SiaSimulado` para clasificación del público y falla del SIA, `RelojSistema` o `RelojControlable`, y `GeneradorCodigosSeguro`. | 1–5, 12–13, 15 |
-| Web y composición | En `src/adaptadores/entrada/web/`: formulario y resultado en la web del comprador, y uso de la pantalla de demostración para adelantar el reloj controlable. `src/configuracion/` carga los adaptadores y `src/main.py` conecta el servicio con ellos. | 1, 6, 10, 12–16, 18 |
+| Web y composición | En `src/adaptadores/entrada/web/`: formulario y resultado en la web del comprador, y uso de la pantalla de demostración para adelantar el reloj controlable. `src/configuracion/` carga los adaptadores y `src/main.py` conecta el servicio con ellos. La plantilla repite las reglas de formato como ayuda del navegador. | 1, 6, 10, 12–16, 18, 19 |
 
 ## Flujo
 

@@ -47,8 +47,9 @@
             <div class="campo">
                 <label for="documento">Documento del comprador</label>
                 <input id="documento" name="documento"
-                       value="{{ datos.documento | default('', true) }}" required autocomplete="off">
-                <span class="ayuda">El mismo con el que hiciste la reserva.</span>
+                       value="{{ datos.documento | default('', true) }}" required
+                       inputmode="numeric" pattern="[0-9]{5,12}" maxlength="12" title="Solo números, entre 5 y 12." autocomplete="off">
+                <span class="ayuda">El mismo con el que hiciste la reserva: solo números.</span>
             </div>
             <div class="acciones">
                 <button type="submit" class="boton con-flecha">{% if estado == 'rechazado' %}Intentar de nuevo{% else %}Pagar reserva{% endif %} {{ flecha() }}</button>
