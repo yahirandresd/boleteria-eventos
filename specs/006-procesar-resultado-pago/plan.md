@@ -16,7 +16,7 @@ Base: [especificación aprobada de CU-06](spec.md), [vista de desarrollo](../../
 
 | Capa | Componentes | Escenarios |
 |---|---|---|
-| Entrada y aplicación | Reutilizar ProcesarResultadoPago, SolicitudProcesarResultadoPago, ResultadoProcesarPago y ServicioProcesarResultadoPago. Mantener la invocación de PagarReserva y agregar el adaptador web de confirmaciones. | 1–10 |
+| Entrada y aplicación | Reutilizar ProcesarResultadoPago, SolicitudProcesarResultadoPago, ResultadoProcesarPago y ServicioProcesarResultadoPago. Mantener la invocación de PagarReserva y agregar el adaptador web de confirmaciones: `POST /confirmaciones-pago` recibe `referencia` y `resultado` definitivo (`aprobado` o `rechazado`) y arma el DTO existente. | 1–10 |
 | Dominio | Pago, EstadoPago, Reserva y Evento. Extender las transiciones necesarias para aprobar una reserva vencida viable y registrar un reembolso, respetando las invariantes del dominio. Reutilizar las reglas de cupo, límite y descuento de CU-04. | 1–6, 8–10 |
 | Puertos de salida | RepositorioEventos, RepositorioReservas, RepositorioPagos, UnidadDeTrabajo, Reloj y PasarelaPago. Incorporar RepositorioNotificaciones según la vista de desarrollo para persistir el aviso pendiente. | 1–10 |
 | Persistencia y adaptadores | Repositorios PostgreSQL de pagos, reservas y notificaciones, esquema versionado, EnrutadorPasarelas y tarea periódica de reintentos. La composición se configura en main.py. | 1–10 |
@@ -29,7 +29,13 @@ Base: [especificación aprobada de CU-06](spec.md), [vista de desarrollo](../../
 3. Ante un rechazo inicial, actualizar el pago y conservar el vencimiento original. Ante una aprobación con reserva vigente y venta abierta, confirmar pago y reserva juntos. Si venció y el evento sigue a la venta, recalcular cupo, límite y descuento bajo el mismo bloqueo antes de aprobar. Excluir la propia reserva del recálculo cuando corresponda. En ambos caminos viables, coordinar con CU-07 una sola emisión incluso si la confirmación se repite o si falla el proceso después de guardar el pago.
 4. Si no se puede cumplir la compra, conservar la reserva vencida o anulada y registrar que el pago requiere reembolso. La aprobación posterior a un rechazo también requiere devolver el cobro, sin cambiar la reserva por ese intento. Registrar una sola intención de reembolso y un solo aviso de la incidencia por referencia.
 5. Solicitar el reembolso mediante la pasarela original fuera de la transacción que bloquea el evento. Registrar la confirmación en una transacción corta. Si falla, mantener reembolso pendiente y dejar que la tarea periódica lo reintente. El aviso debe indicar que está en trámite si sigue pendiente y no se repite cuando se confirma.
-6. La implementación debe coordinar las confirmaciones concurrentes con la tarea periódica para que no envíen el mismo reembolso simultáneamente. Antes de implementar el reintento, acordar con el equipo qué garantía ofrece el adaptador cuando la pasarela procesa el reembolso pero se pierde su respuesta. La referencia original debe conservarse en todos los intentos.
+6. Coordinar la confirmación y la tarea periódica para evitar solicitudes simultáneas. El contrato de reembolso exige idempotencia por referencia original: las pasarelas simuladas deben efectuar un solo reembolso aunque se repita la solicitud. Si la pasarela reembolsó pero se perdió la respuesta, el reintento con la misma referencia reconoce el reembolso ya aplicado y permite confirmar el estado local sin un segundo desembolso.
+
+## Datos
+
+- **Pagos.** Reutilizar la tabla `pagos` y los estados existentes `reembolso_pendiente` y `reembolsado`. Persistir `reembolso_pendiente` antes de llamar a la pasarela: marca que el pago ya fue registrado para devolución y permite recuperarlo tras un fallo. Solo pasar a `reembolsado` al confirmar la devolución. Guardar el número de intentos de reembolso para aplicar el límite de DT-05. Reutilizar la referencia original y su asociación en `pasarelas_por_referencia`.
+- **Avisos.** Agregar una tabla de notificaciones pendientes detrás de `RepositorioNotificaciones`. Guardar la referencia del pago, el tipo de aviso, el destinatario, el contenido, el estado de envío y el contador de intentos. Una clave única por referencia y tipo identifica el aviso de compra incumplible. Conservar el registro en estado enviado para que una confirmación repetida o un reembolso confirmado más tarde no vuelva a encolarlo.
+- **Reservas.** Guardar la transición de `vencida` a `pagada` en la tabla `reservas` solo si la compra tardía es viable bajo el bloqueo del evento (escenario 2). Si no se puede cumplir, se conserva el estado `vencida` o `anulada`.
 
 ## Dependencias y validación
 
@@ -37,3 +43,9 @@ Base: [especificación aprobada de CU-06](spec.md), [vista de desarrollo](../../
 - **CU-07:** acordar la coordinación entre la persistencia del pago y la emisión recuperable antes de validar de punta a punta los escenarios 1, 2, 5 y 8. La emisión, los QR y el envío de boletas pertenecen a CU-07.
 - **CU-09:** los escenarios de cancelación consumen una reserva ya anulada. La operación que cancela eventos y anula reservas pertenece a CU-09.
 - Registrar posteriormente evidencia manual de los diez escenarios en validacion.md. Para repetición, verificar el número de efectos además del estado. Para rechazo y referencia desconocida, comprobar que no haya cambios indebidos. Para reembolso pendiente, verificar el aviso único, el reintento por la pasarela original y que la reserva conserva su estado.
+
+## Fuera de alcance
+
+- Emitir boletas, generar sus QR y entregarlas (CU-07). CU-06 coordina la emisión cuando la compra es viable.
+- Cancelar eventos y anular reservas como parte de la cancelación (CU-09).
+- Conciliar automáticamente los pagos consultando la pasarela si nunca llega la confirmación (DT-01).
