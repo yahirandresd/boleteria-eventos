@@ -58,7 +58,8 @@ CREATE TABLE pagos (
     creacion              TIMESTAMPTZ NOT NULL,
     estado                TEXT NOT NULL
         CHECK (estado IN ('pendiente', 'aprobado', 'rechazado', 'reembolso_pendiente', 'reembolsado')),
-    respuesta_pasarela    TIMESTAMPTZ
+    respuesta_pasarela    TIMESTAMPTZ,
+    intentos_reembolso    INTEGER NOT NULL DEFAULT 0 CHECK (intentos_reembolso >= 0)
 );
 
 -- Un solo pago pendiente por reserva, también con intentos simultáneos (ADR-004, ADR-005, EAC-04).
