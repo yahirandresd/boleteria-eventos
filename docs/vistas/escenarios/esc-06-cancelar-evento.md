@@ -11,6 +11,9 @@ sequenceDiagram
     participant D as PostgreSQL
     participant A as Puerto PasarelaPago
     participant P as Pasarela original
+    participant N as EnviarAvisos
+    participant M as ServicioMensajeria
+    participant T as Adaptador periódico
 
     O->>W: Solicitar y confirmar la cancelación
     alt Sin sesión o sin confirmación
@@ -39,10 +42,25 @@ sequenceDiagram
                     Note over C,U: Conservar reembolso pendiente para reintento periódico
                 end
             end
-            Note over C,U: Enviar después de confirmar. Un aviso de cancelación por reserva pagada.
+            loop Por cada reserva pagada, después de intentar su reembolso
+                C->>N: enviar_de_reserva(identificador_reserva)
+                N->>U: Tomar aviso pendiente y leer el estado actual del pago
+                N->>M: Enviar aviso de cancelación con el estado del reembolso
+                alt Envío exitoso
+                    N->>U: Registrar aviso enviado e intento
+                else Falla de mensajería
+                    N->>U: Conservar aviso pendiente con un intento
+                end
+            end
             C-->>W: Devolver evento cancelado y conteo de reembolsos
         end
         W-->>O: Mostrar resultado
+    end
+    opt Queda un aviso pendiente
+        T->>N: procesar_pendientes()
+        N->>U: Tomar el mismo aviso y releer el estado del pago
+        N->>M: Reintentar el envío
+        N->>U: Registrar resultado y pasar a atención manual al quinto fallo
     end
 ```
 
