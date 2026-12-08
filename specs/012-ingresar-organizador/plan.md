@@ -31,7 +31,7 @@ Rutas relativas a la estructura de la [vista de desarrollo](../../docs/vistas/03
 | Entrada | `src/hexagono/puertos/entrada/ingresar_organizador.py`: puerto ABC `IngresarOrganizador`. `solicitud_ingreso.py`: DTO con usuario y contraseña. `resultado_ingreso.py`: DTO con el usuario que ingresó. | 1–3 |
 | Salida | `src/hexagono/puertos/salida/repositorio_organizadores.py`: `RepositorioOrganizadores`, que busca un organizador por su usuario. `verificador_clave.py`: `VerificadorClave`, que dice si una contraseña coincide con su resumen. | 1–3 |
 | Aplicación | `src/hexagono/aplicacion/servicio_ingresar_organizador.py`: `ServicioIngresarOrganizador`. Busca al organizador y verifica la contraseña. Si el usuario no existe, la contraseña no coincide o falta un dato, rechaza con el mismo error. | 1–3 |
-| Consulta de borradores | `src/hexagono/puertos/entrada/consultar_borradores.py`: puerto ABC `ConsultarBorradores`. `resultado_borradores.py`: DTO con la lista de borradores (identificador, nombre e inicio de cada uno). `src/hexagono/aplicacion/servicio_consultar_borradores.py`: `ServicioConsultarBorradores`, que lee los eventos en estado `borrador` sin bloquearlos. `RepositorioEventos` agrega la operación `listar_borradores`. La reutiliza CU-10 para elegir qué borrador editar. | 1, 4 |
+| Consulta de borradores | `src/hexagono/puertos/entrada/consultar_borradores.py`: puerto ABC `ConsultarBorradores`. `resultado_borradores.py`: DTO con la lista de borradores; de cada uno, el identificador, el nombre, la fecha, la hora de inicio, el lugar y sus localidades (`DatosLocalidad`). La publicación muestra el nombre y el inicio, y CU-10 usa los datos completos para llenar el formulario de edición. `src/hexagono/aplicacion/servicio_consultar_borradores.py`: `ServicioConsultarBorradores`, que lee los eventos en estado `borrador` sin bloquearlos. `RepositorioEventos` agrega la operación `listar_borradores`. La reutiliza CU-10 para elegir qué borrador editar. | 1, 4 |
 | Errores | `src/hexagono/errores/error_ingreso.py`: `ErrorIngreso`, con el mensaje «El usuario o la contraseña no son correctos». | 2 |
 
 No hay contador de intentos fallidos: ningún componente guarda los intentos (escenario 3).
@@ -67,7 +67,7 @@ No hay un diagrama de secuencia de CU-12 en `docs/vistas/escenarios/`. El flujo 
 
 - `Organizador`: usuario y resumen de la contraseña. No guarda la contraseña en claro. Hay una sola cuenta, la de demostración.
 - Tabla `organizadores`: usuario (clave primaria), resumen y sal.
-- `Evento` en estado `borrador`: la publicación de eventos muestra su identificador, nombre e inicio. No cambia el esquema de eventos.
+- `Evento` en estado `borrador`: la consulta devuelve sus datos completos; la publicación de eventos muestra su nombre e inicio. No cambia el esquema de eventos.
 - Sesión (solo en la cookie, no en la base): usuario, hora de ingreso y firma. Por eso cerrar sesión no la invalida en el servidor, que es el límite aceptado en la especificación.
 
 ## Validación prevista
