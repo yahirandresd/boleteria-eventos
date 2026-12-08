@@ -65,7 +65,7 @@ Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos sim
 | `EntregarBoletas` | CU-07 | `RepositorioBoletas`, `RepositorioNotificaciones`, `GeneradorCodigos`, `GeneradorQr`, `ServicioMensajeria`, `UnidadDeTrabajo` |
 | `VencerReservas` | CU-08 | `RepositorioReservas`, `UnidadDeTrabajo`, `Reloj` |
 | `CancelarEvento` | CU-09 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
-| `EditarEvento` | CU-10 | `RepositorioEventos`, `UnidadDeTrabajo` |
+| `EditarEvento` | CU-10 | `RepositorioEventos`, `UnidadDeTrabajo`, `Reloj` |
 | `ConsultarReserva` | CU-11 | `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `Reloj` |
 | `IngresarOrganizador` | CU-12 | `RepositorioOrganizadores`, `VerificadorClave` |
 | `ConsultarBorradores` | CU-02, CU-10, CU-12 | `RepositorioEventos`, `UnidadDeTrabajo` |
