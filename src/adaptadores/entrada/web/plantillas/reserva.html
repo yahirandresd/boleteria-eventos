@@ -6,7 +6,7 @@
       localidades: las del evento, como en el detalle: lista de (nombre, precio, cupo_disponible).
                    Llega cuando se conoce el evento (desde el enlace del detalle). Con ella la localidad
                    se elige entre tarjetas (radios con estilo propio, sin JavaScript); sin ella queda el campo de texto.
-    Sin reglas de formato propias en documento, correo y celular: el núcleo decide qué datos admite. #}
+    Documento, correo y celular repiten las reglas de formato del núcleo (escenario 19 de CU-04) como ayuda del navegador. #}
 
 {% block titulo %}Reservar boletas{% endblock %}
 
@@ -135,18 +135,22 @@
                 <legend>Tus datos</legend>
                 <div class="campo">
                     <label for="documento">Documento</label>
-                    <input id="documento" name="documento" value="{{ datos.documento | default('', true) }}" required autocomplete="off">
-                    <span class="ayuda">Con él consultamos en el SIA si eres estudiante o egresado.</span>
+                    <input id="documento" name="documento" value="{{ datos.documento | default('', true) }}" required
+                           inputmode="numeric" pattern="[0-9]{5,12}" maxlength="12" title="Solo números, entre 5 y 12." autocomplete="off">
+                    <span class="ayuda">Solo números, entre 5 y 12. Con él consultamos en el SIA si eres estudiante o egresado.</span>
                 </div>
                 <div class="fila-campos">
                     <div class="campo">
                         <label for="correo">Correo</label>
-                        <input id="correo" name="correo" type="email" value="{{ datos.correo | default('', true) }}" required autocomplete="email">
+                        <input id="correo" name="correo" type="email" value="{{ datos.correo | default('', true) }}" required
+                               pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Un correo como nombre@dominio.com" autocomplete="email">
                         <span class="ayuda">Ej.: nombre@ucaldas.edu.co</span>
                     </div>
                     <div class="campo">
                         <label for="celular">Celular</label>
-                        <input id="celular" name="celular" type="tel" value="{{ datos.celular | default('', true) }}" required autocomplete="tel">
+                        <input id="celular" name="celular" type="tel" value="{{ datos.celular | default('', true) }}" required
+                               inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" title="10 dígitos que empiezan por 3." autocomplete="tel-national">
+                        <span class="ayuda">10 dígitos, empieza por 3.</span>
                     </div>
                 </div>
             </fieldset>
