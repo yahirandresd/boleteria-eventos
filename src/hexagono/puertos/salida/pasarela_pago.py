@@ -12,5 +12,5 @@ class PasarelaPago(ABC):
 
     @abstractmethod
     def reembolsar(self, referencia: str) -> None:
-        """Solicita el reembolso con la referencia original del cobro."""
+        """Reembolsa una sola vez por referencia original, aunque se repita la solicitud."""
         raise NotImplementedError
