@@ -2,11 +2,11 @@
 
 Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **SotoCarlos12**. Iteración: **2**. Estimación total: **4 h**. Las dependencias de Pago y Emisión se coordinan con los responsables de esos flujos.
 
-- [ ] T-01 Definir la solicitud de consulta de reserva (0,25 h)
+- [x] T-01 Definir la solicitud de consulta de reserva (0,25 h)
       Archivos: `src/hexagono/puertos/entrada/solicitud_consulta_reserva.py`
       Escenarios: 1–11. DTO con el identificador de reserva y el documento del comprador.
       Depende de: ninguna.
-- [ ] T-02 Definir el resultado de la consulta (0,25 h)
+- [x] T-02 Definir el resultado de la consulta (0,25 h)
       Archivos: `src/hexagono/puertos/entrada/resultado_consulta_reserva.py`
       Escenarios: 1–11. DTO con estados separados de reserva y último pago, vencimiento y datos públicos de las boletas. La salida sin coincidencia no contiene datos de la reserva.
       Depende de: ninguna.
