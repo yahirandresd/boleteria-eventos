@@ -1,13 +1,13 @@
 from collections import defaultdict
 
-from sqlalchemy import Connection, Row, column, select, table
+from sqlalchemy import Connection, Row, column, insert, select, table, update
 
 from hexagono.dominio.estado_evento import EstadoEvento
 from hexagono.dominio.evento import Evento
 from hexagono.dominio.localidad import Localidad
 from hexagono.puertos.salida.repositorio_eventos import RepositorioEventos
 
-# Columnas que este repositorio lee de src/datos/esquema.sql.
+# Columnas que este repositorio lee y escribe de src/datos/esquema.sql.
 _eventos = table(
     "eventos",
     column("identificador"),
@@ -28,10 +28,11 @@ _localidades = table(
 
 
 class RepositorioEventosPostgresql(RepositorioEventos):
-    """Lee eventos de PostgreSQL con SQLAlchemy Core (ADR-004, ADR-005).
+    """Lee y guarda eventos en PostgreSQL con SQLAlchemy Core (ADR-004, ADR-005).
 
     Recibe la conexión de la unidad de trabajo, que abre la transacción y la confirma
-    o revierte: el bloqueo dura hasta que esa transacción termina.
+    o revierte: el bloqueo dura hasta que esa transacción termina, y un evento nuevo
+    se guarda junto con sus localidades o no se guarda nada.
     """
 
     def __init__(self, conexion: Connection) -> None:
@@ -57,6 +58,44 @@ class RepositorioEventosPostgresql(RepositorioEventos):
 
         localidades = self._leer_localidades([fila.identificador for fila in filas])
         return [self._crear_evento(fila, localidades[fila.identificador]) for fila in filas]
+
+    def agregar(self, evento: Evento) -> None:
+        # Registrar no compite por cupo, así que no se bloquea nada (ADR-005). El evento
+        # va primero porque cada localidad lo referencia.
+        self._conexion.execute(
+            insert(_eventos).values(
+                identificador=evento.identificador,
+                nombre=evento.nombre,
+                lugar=evento.lugar,
+                inicio=evento.inicio,
+                estado=evento.estado.value,
+            )
+        )
+        # La clave interna de cada localidad la genera la base, en el orden de la lista:
+        # así se leen después en el mismo orden. Un nombre repetido dentro del evento lo
+        # rechaza también la restricción única del esquema (S-13).
+        self._conexion.execute(
+            insert(_localidades),
+            [
+                {
+                    "identificador_evento": evento.identificador,
+                    "nombre": localidad.nombre,
+                    "aforo": localidad.aforo,
+                    "precio": localidad.precio,
+                }
+                for localidad in evento.localidades
+            ],
+        )
+
+    def actualizar_estado(self, evento: Evento) -> None:
+        # Solo se escribe el estado: el nombre, el lugar, el inicio y las localidades no
+        # cambian al publicar. El servicio ya leyó el evento con obtener_con_bloqueo en
+        # esta misma unidad de trabajo, que tiene el bloqueo y confirma el cambio (ADR-005).
+        self._conexion.execute(
+            update(_eventos)
+            .where(_eventos.c.identificador == evento.identificador)
+            .values(estado=evento.estado.value)
+        )
 
     def _evento_con_localidades(self, fila: Row | None) -> Evento | None:
         if fila is None:

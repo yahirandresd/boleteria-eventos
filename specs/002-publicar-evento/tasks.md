@@ -10,7 +10,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el rechazo de la publicación de un evento
+- [x] T-01 Definir el rechazo de la publicación de un evento
       Archivos: `src/hexagono/errores/error_publicacion_evento.py`
       Escenarios: 3–6
       Depende de: ninguna
@@ -19,7 +19,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: indica el motivo: ya publicado, cancelado, ya llegó la hora de inicio o no existe.
 
-- [ ] T-02 Publicar el evento en borrador antes de su hora de inicio
+- [x] T-02 Publicar el evento en borrador antes de su hora de inicio
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 1, 3–5
       Depende de: T-01, CU-04 T-01, CU-04 T-03
@@ -28,7 +28,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: recibe la hora actual como dato. El estado se revisa antes que la hora. No agrega la regla de las localidades de un evento publicado (CU-10, iteración 2).
 
-- [ ] T-03 Agregar la operación para guardar el estado de un evento al puerto de eventos
+- [x] T-03 Agregar la operación para guardar el estado de un evento al puerto de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1, 6
       Depende de: CU-04 T-14
@@ -37,7 +37,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: si la lectura con bloqueo de CU-04 T-14 no indica que el evento no existe, esta tarea lo agrega.
 
-- [ ] T-04 Definir el DTO de solicitud de publicación
+- [x] T-04 Definir el DTO de solicitud de publicación
       Archivos: `src/hexagono/puertos/entrada/solicitud_publicacion_evento.py`
       Escenarios: 1, 3–6
       Depende de: ninguna
@@ -45,7 +45,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-05 Definir el DTO de resultado de la publicación
+- [x] T-05 Definir el DTO de resultado de la publicación
       Archivos: `src/hexagono/puertos/entrada/resultado_publicacion_evento.py`
       Escenarios: 1
       Depende de: ninguna
@@ -53,7 +53,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-06 Definir el puerto de entrada PublicarEvento
+- [x] T-06 Definir el puerto de entrada PublicarEvento
       Archivos: `src/hexagono/puertos/entrada/publicar_evento.py`
       Escenarios: 1, 3–6
       Depende de: T-04, T-05
@@ -61,7 +61,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-07 Orquestar la publicación con el evento bloqueado y la hora del reloj en una transacción
+- [x] T-07 Orquestar la publicación con el evento bloqueado y la hora del reloj en una transacción
       Archivos: `src/hexagono/aplicacion/servicio_publicar_evento.py`
       Escenarios: 1, 3–6
       Depende de: T-01, T-02, T-03, T-06, CU-04 T-16, CU-04 T-18
@@ -72,7 +72,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
 
 ## Etapa 2: persistencia
 
-- [ ] T-08 Guardar el estado del evento en PostgreSQL
+- [x] T-08 Guardar el estado del evento en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1, 6
       Depende de: T-03, CU-04 T-22
@@ -83,7 +83,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
 
 ## Etapa 3: web y composición
 
-- [ ] T-09 Crear la plantilla del resultado y del rechazo de la publicación
+- [x] T-09 Crear la plantilla del resultado y del rechazo de la publicación
       Archivos: `src/adaptadores/entrada/web/plantillas/publicacion_evento.html`
       Escenarios: 1, 3–6
       Depende de: T-05
@@ -91,7 +91,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-10 Conectar la ruta de publicación al caso de uso y presentar sus rechazos
+- [x] T-10 Conectar la ruta de publicación al caso de uso y presentar sus rechazos
       Archivos: `src/adaptadores/entrada/web/publicacion_evento.py`
       Escenarios: 1, 3–6
       Depende de: T-01, T-06, T-09
@@ -100,7 +100,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Iteración: 1
       Nota: la ruta no exige sesión en la iteración 1 (DT-08).
 
-- [ ] T-11 Agregar el botón «Publicar» al resultado del registro
+- [x] T-11 Agregar el botón «Publicar» al resultado del registro
       Archivos: `src/adaptadores/entrada/web/plantillas/registro_evento.html`
       Escenarios: 1, 3, 5
       Depende de: T-10, CU-01 T-12
@@ -108,7 +108,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
       Responsable: `yahirandresd`
       Iteración: 1
 
-- [ ] T-12 Componer el servicio de publicación y la ruta del organizador
+- [x] T-12 Componer el servicio de publicación y la ruta del organizador
       Archivos: `src/main.py`
       Escenarios: 1, 3–6
       Depende de: T-07, T-08, T-10, CU-04 T-24, CU-04 T-27, CU-04 T-34, CU-04 T-35
@@ -118,7 +118,7 @@ Algunas tareas cambian archivos que también cambian tareas de CU-01 y CU-03: `e
 
 ## Etapa 4: validación
 
-- [ ] T-13 Ejecutar y documentar la validación manual de CU-02
+- [x] T-13 Ejecutar y documentar la validación manual de CU-02
       Archivos: `specs/002-publicar-evento/validacion.md`
       Escenarios: 1–6
       Depende de: T-11, T-12, CU-01 T-14, CU-03 T-13, CU-04 T-28, CU-04 T-30, CU-04 T-33

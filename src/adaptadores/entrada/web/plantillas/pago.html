@@ -1,43 +1,69 @@
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pagar reserva</title>
-</head>
-<body>
-    <main>
-        <h1>Pagar reserva</h1>
+{% extends "base.html" %}
+{% from "_macros.html" import mensaje, flecha, icono, punto %}
+{% set seccion = "pago" %}
 
-        {% if error is defined and error %}
-        <p role="alert">{{ error }}</p>
-        {% endif %}
+{% block titulo %}Pagar reserva{% endblock %}
 
-        {% set estado = resultado.estado if resultado is defined and resultado is not none else none %}
-        {% if estado == 'aprobado' %}
-        <p role="status">Pago aprobado.</p>
-        {% elif estado == 'rechazado' %}
-        <p role="status">Pago rechazado.</p>
-        {% elif estado == 'pendiente' %}
-        <p role="status">Pago pendiente. Espera la respuesta de la pasarela de pago.</p>
-        {% endif %}
+{% set estado = resultado.estado if resultado is defined and resultado is not none else none %}
 
-        {% if estado is none or estado == 'rechazado' %}
-        {% set datos = solicitud | default({}) %}
-        <form method="post">
-            <p>
-                <label for="identificador_reserva">Identificador de la reserva</label>
+{% block escena %}
+<ol class="paso" aria-label="Pasos de la compra">
+    <li class="hecho"><b>{{ icono("palomita") }}</b>Reservar<span class="solo-lector"> (hecho)</span></li>
+    {% if estado == 'aprobado' %}<li class="hecho"><b>{{ icono("palomita") }}</b>Pagar<span class="solo-lector"> (hecho)</span></li>
+    {% else %}<li aria-current="step"><b>2</b>Pagar</li>{% endif %}
+</ol>
+{% if estado == 'aprobado' %}
+<h1>Pago aprobado</h1>
+<p class="bajada">Tus boletas quedaron pagadas. Te llegará la confirmación al correo de la reserva.</p>
+{% else %}
+<h1>Pagar reserva</h1>
+<p class="bajada">Paga con la pasarela antes de que venza tu reserva.</p>
+{% endif %}
+{% if error is defined and error %}
+{{ mensaje("error", "No pudimos iniciar el pago", error, "alert") }}
+{% endif %}
+{% if estado == 'aprobado' %}
+<div class="acciones mt-m"><a class="boton sobre-campo con-flecha" href="{{ url_for('cartelera') }}">Volver a la cartelera {{ flecha() }}</a></div>
+{% elif estado == 'pendiente' %}
+{{ mensaje("aviso", "Pago pendiente", "Espera la respuesta de la pasarela de pago.") }}
+{% elif estado == 'rechazado' %}
+{{ mensaje("error", "Pago rechazado", "La pasarela no aprobó el pago. Puedes intentarlo de nuevo mientras la reserva siga vigente.") }}
+{% endif %}
+{% endblock %}
+
+{% block contenido %}
+{% if estado is none or estado == 'rechazado' %}
+{% set datos = solicitud | default(request.query_params if request is defined else {}) %}
+<div class="dos-col">
+    <form method="post" class="panel aparece">
+        <div class="panel-in formulario">
+            <div class="panel-cabeza"><h2>Datos del pago</h2><p class="sub">Usa el código y el documento de tu reserva.</p></div>
+            <div class="campo">
+                <label for="identificador_reserva">Código de la reserva</label>
                 <input id="identificador_reserva" name="identificador_reserva"
-                       value="{{ datos.identificador_reserva | default('', true) }}" required>
-            </p>
-            <p>
+                       value="{{ datos.identificador_reserva | default('', true) }}" required autocomplete="off">
+                <span class="ayuda">Te lo mostramos al registrar la reserva.</span>
+            </div>
+            <div class="campo">
                 <label for="documento">Documento del comprador</label>
                 <input id="documento" name="documento"
-                       value="{{ datos.documento | default('', true) }}" required>
-            </p>
-            <button type="submit">Pagar reserva</button>
-        </form>
-        {% endif %}
-    </main>
-</body>
-</html>
+                       value="{{ datos.documento | default('', true) }}" required autocomplete="off">
+                <span class="ayuda">El mismo con el que hiciste la reserva.</span>
+            </div>
+            <div class="acciones">
+                <button type="submit" class="boton con-flecha">{% if estado == 'rechazado' %}Intentar de nuevo{% else %}Pagar reserva{% endif %} {{ flecha() }}</button>
+            </div>
+        </div>
+    </form>
+    <aside class="panel aparece">
+        <div class="panel-in">
+            <div class="panel-cabeza"><h2>Sobre el pago</h2><p class="sub">Cómo funciona el cobro.</p></div>
+            <ul class="lista-info">
+                <li>{{ punto("tarjeta") }}<span>El cobro lo hace la pasarela de pago. Si queda pendiente, hay que esperar su respuesta.</span></li>
+                <li>{{ punto("boleto") }}<span>Una reserva vencida no se puede pagar: haz una nueva desde la cartelera.</span></li>
+            </ul>
+        </div>
+    </aside>
+</div>
+{% endif %}
+{% endblock %}

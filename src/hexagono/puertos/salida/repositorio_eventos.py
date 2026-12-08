@@ -18,3 +18,13 @@ class RepositorioEventos(ABC):
     def obtener(self, identificador: str) -> Evento | None:
         """Lee un evento con sus localidades, sin bloqueo de escritura."""
         raise NotImplementedError
+
+    @abstractmethod
+    def agregar(self, evento: Evento) -> None:
+        """Guarda un evento nuevo con sus localidades en la unidad de trabajo actual."""
+        raise NotImplementedError
+
+    @abstractmethod
+    def actualizar_estado(self, evento: Evento) -> None:
+        """Guarda el estado de un evento existente en la transaccion actual."""
+        raise NotImplementedError

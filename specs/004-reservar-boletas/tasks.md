@@ -175,7 +175,7 @@
       Escenarios: 1–18
       Depende de: T-20, T-30, T-32, T-33, T-34
 
-- [ ] T-36 Documentar y ejecutar la validación manual de CU-04
+- [x] T-36 Documentar y ejecutar la validación manual de CU-04
       Archivos: `specs/004-reservar-boletas/validacion.md`
       Escenarios: 1–18
       Depende de: T-30, T-35
@@ -184,3 +184,8 @@
       Archivos: `src/adaptadores/entrada/web/plantillas/reloj_demostracion.html`
       Escenarios: 12, 13
       Depende de: T-33
+
+- [x] T-38 Validar el formato del documento, el correo y el celular del comprador
+      Archivos: `src/hexagono/aplicacion/servicio_reservar_boletas.py`, `src/adaptadores/entrada/web/plantillas/reserva.html`, `specs/004-reservar-boletas/validacion.md`
+      Escenarios: 19
+      Depende de: T-20, T-31

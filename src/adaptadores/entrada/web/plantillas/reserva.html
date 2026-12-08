@@ -1,64 +1,178 @@
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Reservar boletas</title>
-</head>
-<body>
-    <main>
-        <h1>Reservar boletas</h1>
-        {% if resultado is defined and resultado is not none %}
-        <h2>Reserva registrada</h2>
-        <dl>
-            <dt>Identificador de reserva</dt>
-            <dd>{{ resultado.identificador_reserva }}</dd>
-            <dt>Estado</dt>
-            <dd>{{ resultado.estado }}</dd>
-            <dt>Cantidad</dt>
-            <dd>{{ resultado.cantidad }}</dd>
-            <dt>Valor total</dt>
-            <dd>{{ resultado.valor }} pesos</dd>
-            <dt>Vencimiento</dt>
-            <dd>{{ resultado.vencimiento }}</dd>
-            <dt>Correo</dt>
-            <dd>{{ resultado.correo }}</dd>
-            <dt>Celular</dt>
-            <dd>{{ resultado.celular }}</dd>
-        </dl>
-        {% else %}
-        {% if error is defined and error %}
-        <p role="alert">{{ error }}</p>
-        {% endif %}
-        {% set datos = solicitud | default({}) %}
-        <form method="post">
-            <p>
-                <label for="identificador_evento">Identificador del evento</label>
-                <input id="identificador_evento" name="identificador_evento" value="{{ datos.identificador_evento | default('', true) }}" required>
-            </p>
-            <p>
-                <label for="nombre_localidad">Localidad</label>
-                <input id="nombre_localidad" name="nombre_localidad" value="{{ datos.nombre_localidad | default('', true) }}" required>
-            </p>
-            <p>
-                <label for="cantidad">Cantidad de boletas</label>
-                <input id="cantidad" name="cantidad" type="number" min="1" max="4" value="{{ datos.cantidad | default(1) }}" required>
-            </p>
-            <p>
-                <label for="documento">Documento</label>
-                <input id="documento" name="documento" value="{{ datos.documento | default('', true) }}" required>
-            </p>
-            <p>
-                <label for="correo">Correo</label>
-                <input id="correo" name="correo" type="email" value="{{ datos.correo | default('', true) }}" required>
-            </p>
-            <p>
-                <label for="celular">Celular</label>
-                <input id="celular" name="celular" type="tel" value="{{ datos.celular | default('', true) }}" required>
-            </p>
-            <button type="submit">Reservar boletas</button>
-        </form>
-        {% endif %}
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% from "_macros.html" import pesos, mensaje, hora_de, fecha_larga, flecha, icono, punto, color_localidad %}
+{% set seccion = "reserva" %}
+
+{#  Contexto que espera, además de solicitud / error / resultado:
+      localidades: las del evento, como en el detalle: lista de (nombre, precio, cupo_disponible).
+                   Llega cuando se conoce el evento (desde el enlace del detalle). Con ella la localidad
+                   se elige entre tarjetas (radios con estilo propio, sin JavaScript); sin ella queda el campo de texto.
+    Documento, correo y celular repiten las reglas de formato del núcleo (escenario 19 de CU-04) como ayuda del navegador. #}
+
+{% block titulo %}Reservar boletas{% endblock %}
+
+{% block escena %}
+{% if resultado is defined and resultado is not none %}
+<ol class="paso" aria-label="Pasos de la compra">
+    <li class="hecho"><b>{{ icono("palomita") }}</b>Reservar<span class="solo-lector"> (hecho)</span></li>
+    <li aria-current="step"><b>2</b>Pagar</li>
+</ol>
+<h1>Reserva registrada</h1>
+<p class="bajada">Tus boletas están apartadas. Págalas antes de que venza la reserva.</p>
+{% else %}
+<ol class="paso" aria-label="Pasos de la compra">
+    <li aria-current="step"><b>1</b>Reservar</li>
+    <li><b>2</b>Pagar</li>
+</ol>
+<h1>Reservar boletas</h1>
+<p class="bajada">Aparta de 1 a 4 boletas por 10 minutos mientras pagas.</p>
+{% if error is defined and error %}
+{{ mensaje("error", "No pudimos registrar la reserva", error, "alert") }}
+{% endif %}
+{% endif %}
+{% endblock %}
+
+{% block contenido %}
+{% if resultado is defined and resultado is not none %}
+<div class="dos-col">
+    <section class="panel resumen aparece" aria-labelledby="titulo-detalle">
+        <div class="panel-in">
+            <div class="panel-cabeza"><h2 id="titulo-detalle">Detalle de la reserva</h2><p class="sub">Revisa los datos antes de pagar.</p></div>
+            <dl>
+                <div class="par bloque"><dt>Código de reserva</dt><dd><span class="codigo grande">{{ resultado.identificador_reserva }}</span></dd></div>
+                <div class="par"><dt>Estado</dt><dd><span class="etiqueta ok">{{ resultado.estado | capitalize }}</span></dd></div>
+                <div class="par"><dt>Boletas</dt><dd>{{ resultado.cantidad }}</dd></div>
+                <div class="par"><dt>Correo</dt><dd>{{ resultado.correo }}</dd></div>
+                <div class="par"><dt>Celular</dt><dd>{{ resultado.celular }}</dd></div>
+                <div class="par total"><dt>Valor total</dt><dd>{{ pesos(resultado.valor) }}</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <aside class="panel aparece">
+        <div class="tiempo">
+            <p>Tu reserva vence a las</p>
+            <h2 class="hora"><time datetime="{{ resultado.vencimiento }}">{{ hora_de(resultado.vencimiento) }}</time></h2>
+            <p class="nota">{{ fecha_larga(resultado.vencimiento[:10]) }}</p>
+            <p class="nota">Si no pagas antes, las boletas vuelven al cupo.</p>
+        </div>
+        <div class="panel-in">
+            <a class="boton ancho con-flecha" href="{{ url_for('formulario_pago') }}?identificador_reserva={{ resultado.identificador_reserva | urlencode }}">Pagar ahora {{ flecha() }}</a>
+            <p class="dato mt-s">Guarda el código de reserva: lo necesitas para pagar.</p>
+        </div>
+    </aside>
+</div>
+
+{% else %}
+
+{% set datos = solicitud | default(request.query_params if request is defined else {}) %}
+<div class="dos-col">
+    <form method="post" class="panel aparece">
+        <div class="panel-in formulario">
+            <div class="panel-cabeza"><h2>Datos de la reserva</h2><p class="sub">Todos los campos son obligatorios.</p></div>
+            <fieldset class="grupo">
+                <legend>Boletas</legend>
+                {% set campo_evento %}
+                    <div class="campo">
+                        <label for="identificador_evento">Código del evento</label>
+                        {# Solo se bloquea si el código llegó desde el botón «Reservar» del detalle (marca desde_detalle=1).
+                           El formulario no tiene action, así que el POST conserva esa marca y un rechazo la mantiene.
+                           Si el comprador escribió el código, sigue editable aunque haya un error, para que lo corrija. #}
+                        {% if datos.identificador_evento and request is defined and request.query_params.get('desde_detalle') == '1' %}
+                        <input id="identificador_evento" name="identificador_evento" value="{{ datos.identificador_evento }}" required readonly autocomplete="off">
+                        <span class="ayuda">Para cambiar de evento, vuelve a la <a href="{{ url_for('cartelera') }}">cartelera</a>.</span>
+                        {% else %}
+                        <input id="identificador_evento" name="identificador_evento" value="{{ datos.identificador_evento or '' }}" required autocomplete="off">
+                        <span class="ayuda">Aparece en el detalle del evento.</span>
+                        {% endif %}
+                    </div>
+                {% endset %}
+                {% if localidades is defined and localidades %}
+                {{ campo_evento }}
+                <fieldset class="campo">
+                    <legend>Localidad</legend>
+                    <div class="opciones">
+                        {% for nombre_localidad, precio, cupo_disponible in localidades %}
+                        <label class="opcion{% if cupo_disponible == 0 %} agotada{% endif %}" style="{{ color_localidad(loop.index0) }}">
+                            <input type="radio" name="nombre_localidad" value="{{ nombre_localidad }}" required
+                                {%- if cupo_disponible == 0 %} disabled{% elif nombre_localidad == datos.nombre_localidad %} checked{% endif %}>
+                            <span class="codigo-color" aria-hidden="true"></span>
+                            <span class="opcion-texto">
+                                <b>{{ nombre_localidad }}</b>
+                                {% if cupo_disponible == 0 %}<small>Agotada</small>
+                                {% elif cupo_disponible <= 10 %}<small class="bajo">Quedan {{ cupo_disponible }}</small>
+                                {% else %}<small>{{ cupo_disponible }} boletas</small>{% endif %}
+                            </span>
+                            <span class="opcion-precio">{{ pesos(precio) }}</span>
+                            <span class="opcion-chulo" aria-hidden="true">{{ icono("palomita") }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+                {% else %}
+                <div class="fila-campos">
+                    {{ campo_evento }}
+                    <div class="campo">
+                        <label for="nombre_localidad">Localidad</label>
+                        <input id="nombre_localidad" name="nombre_localidad" value="{{ datos.nombre_localidad | default('', true) }}" required placeholder="Ej.: General">
+                    </div>
+                </div>
+                {% endif %}
+                {% set elegida = datos.cantidad | default(1, true) | string %}
+                <fieldset class="campo">
+                    <legend>Cantidad de boletas</legend>
+                    <div class="segmentos">
+                        {% for n in range(1, 5) %}
+                        <label><input type="radio" name="cantidad" value="{{ n }}" required{% if elegida == n | string %} checked{% endif %}><span>{{ n }}</span></label>
+                        {% endfor %}
+                    </div>
+                    <span class="ayuda">Máximo 4 por documento en el evento, sumando las que ya tengas.</span>
+                </fieldset>
+            </fieldset>
+
+            <hr class="separador">
+
+            <fieldset class="grupo">
+                <legend>Tus datos</legend>
+                <div class="campo">
+                    <label for="documento">Documento</label>
+                    <input id="documento" name="documento" value="{{ datos.documento | default('', true) }}" required
+                           inputmode="numeric" pattern="[0-9]{5,12}" maxlength="12" title="Solo números, entre 5 y 12." autocomplete="off">
+                    <span class="ayuda">Solo números, entre 5 y 12. Con él consultamos en el SIA si eres estudiante o egresado.</span>
+                </div>
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="correo">Correo</label>
+                        <input id="correo" name="correo" type="email" value="{{ datos.correo | default('', true) }}" required
+                               pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Un correo como nombre@dominio.com" autocomplete="email">
+                        <span class="ayuda">Ej.: nombre@ucaldas.edu.co</span>
+                    </div>
+                    <div class="campo">
+                        <label for="celular">Celular</label>
+                        <input id="celular" name="celular" type="tel" value="{{ datos.celular | default('', true) }}" required
+                               inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" title="10 dígitos que empiezan por 3." autocomplete="tel-national">
+                        <span class="ayuda">10 dígitos, empieza por 3.</span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="acciones">
+                <button type="submit" class="boton con-flecha">Reservar boletas {{ flecha() }}</button>
+                <a class="boton claro separada" href="{{ url_for('cartelera') }}">Volver a la cartelera</a>
+            </div>
+        </div>
+    </form>
+
+    <aside class="panel aparece">
+        <div class="panel-in">
+            <div class="panel-cabeza"><h2>Cómo se calcula el valor</h2><p class="sub">Según lo que informe el SIA.</p></div>
+            <ul class="lista-info">
+                <li>{{ punto("birrete") }}<span><strong>Estudiante:</strong> 50 % de descuento en una boleta.</span></li>
+                <li>{{ punto("diploma") }}<span><strong>Egresado:</strong> 30 % de descuento en una boleta.</span></li>
+                <li>{{ punto("persona") }}<span><strong>Público general:</strong> precio completo.</span></li>
+                <li>{{ punto("porcentaje") }}<span>El descuento se usa una vez por evento. Si esa reserva vence, puedes volver a usarlo.</span></li>
+            </ul>
+        </div>
+    </aside>
+</div>
+{% endif %}
+{% endblock %}
