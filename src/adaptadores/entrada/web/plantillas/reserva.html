@@ -6,7 +6,7 @@
       localidades: las del evento, como en el detalle: lista de (nombre, precio, cupo_disponible).
                    Llega cuando se conoce el evento (desde el enlace del detalle). Con ella la localidad
                    se elige entre tarjetas (radios con estilo propio, sin JavaScript); sin ella queda el campo de texto.
-    Las restricciones de formato (pattern) son solo ayuda del navegador: el servidor también debe validar. #}
+    Sin reglas de formato propias en documento, correo y celular: el núcleo decide qué datos admite. #}
 
 {% block titulo %}Reservar boletas{% endblock %}
 
@@ -49,11 +49,10 @@
     </section>
 
     <aside class="panel aparece">
-        <div class="tiempo" role="timer" aria-live="off">
+        <div class="tiempo">
             <p>Tu reserva vence a las</p>
             <h2 class="hora"><time datetime="{{ resultado.vencimiento }}">{{ hora_de(resultado.vencimiento) }}</time></h2>
             <p class="nota">{{ fecha_larga(resultado.vencimiento[:10]) }}</p>
-            <div class="barra-tiempo" aria-hidden="true"><span></span></div>
             <p class="nota">Si no pagas antes, las boletas vuelven al cupo.</p>
         </div>
         <div class="panel-in">
@@ -128,22 +127,18 @@
                 <legend>Tus datos</legend>
                 <div class="campo">
                     <label for="documento">Documento</label>
-                    <input id="documento" name="documento" value="{{ datos.documento | default('', true) }}" required
-                           inputmode="numeric" pattern="[0-9]+" title="Solo números, sin puntos ni espacios." autocomplete="off">
-                    <span class="ayuda">Solo números, sin puntos ni espacios. Con él consultamos en el SIA si eres estudiante o egresado.</span>
+                    <input id="documento" name="documento" value="{{ datos.documento | default('', true) }}" required autocomplete="off">
+                    <span class="ayuda">Con él consultamos en el SIA si eres estudiante o egresado.</span>
                 </div>
                 <div class="fila-campos">
                     <div class="campo">
                         <label for="correo">Correo</label>
-                        <input id="correo" name="correo" type="email" value="{{ datos.correo | default('', true) }}" required
-                               pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Un correo como nombre@dominio.com" autocomplete="email">
+                        <input id="correo" name="correo" type="email" value="{{ datos.correo | default('', true) }}" required autocomplete="email">
                         <span class="ayuda">Ej.: nombre@ucaldas.edu.co</span>
                     </div>
                     <div class="campo">
                         <label for="celular">Celular</label>
-                        <input id="celular" name="celular" type="tel" value="{{ datos.celular | default('', true) }}" required
-                               inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" title="10 dígitos que empiezan por 3." autocomplete="tel-national">
-                        <span class="ayuda">10 dígitos, empieza por 3.</span>
+                        <input id="celular" name="celular" type="tel" value="{{ datos.celular | default('', true) }}" required autocomplete="tel">
                     </div>
                 </div>
             </fieldset>

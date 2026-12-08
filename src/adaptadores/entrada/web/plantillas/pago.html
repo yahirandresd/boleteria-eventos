@@ -25,8 +25,7 @@
 {% if estado == 'aprobado' %}
 <div class="acciones mt-m"><a class="boton sobre-campo con-flecha" href="{{ url_for('cartelera') }}">Volver a la cartelera {{ flecha() }}</a></div>
 {% elif estado == 'pendiente' %}
-{{ mensaje("aviso", "Pago pendiente", "La pasarela todavía no responde. Recarga la página en un momento para ver el resultado.") }}
-<div class="acciones mt-m"><a class="boton sobre-campo" href="">Recargar</a></div>
+{{ mensaje("aviso", "Pago pendiente", "Espera la respuesta de la pasarela de pago.") }}
 {% elif estado == 'rechazado' %}
 {{ mensaje("error", "Pago rechazado", "La pasarela no aprobó el pago. Puedes intentarlo de nuevo mientras la reserva siga vigente.") }}
 {% endif %}
@@ -48,9 +47,8 @@
             <div class="campo">
                 <label for="documento">Documento del comprador</label>
                 <input id="documento" name="documento"
-                       value="{{ datos.documento | default('', true) }}" required
-                       inputmode="numeric" pattern="[0-9]+" title="Solo números, sin puntos ni espacios." autocomplete="off">
-                <span class="ayuda">El mismo con el que hiciste la reserva. Solo números.</span>
+                       value="{{ datos.documento | default('', true) }}" required autocomplete="off">
+                <span class="ayuda">El mismo con el que hiciste la reserva.</span>
             </div>
             <div class="acciones">
                 <button type="submit" class="boton con-flecha">{% if estado == 'rechazado' %}Intentar de nuevo{% else %}Pagar reserva{% endif %} {{ flecha() }}</button>
@@ -61,7 +59,7 @@
         <div class="panel-in">
             <div class="panel-cabeza"><h2>Sobre el pago</h2><p class="sub">Cómo funciona el cobro.</p></div>
             <ul class="lista-info">
-                <li>{{ punto("tarjeta") }}<span>El cobro lo hace la pasarela de pago. Si queda pendiente, recarga la página para ver el resultado.</span></li>
+                <li>{{ punto("tarjeta") }}<span>El cobro lo hace la pasarela de pago. Si queda pendiente, hay que esperar su respuesta.</span></li>
                 <li>{{ punto("boleto") }}<span>Una reserva vencida no se puede pagar: haz una nueva desde la cartelera.</span></li>
             </ul>
         </div>
