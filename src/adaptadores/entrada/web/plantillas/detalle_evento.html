@@ -1,32 +1,76 @@
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Detalle del evento</title>
-</head>
-<body>
-    <main>
-        {% if resultado.evento is not none %}
-        {% set identificador, nombre, fecha, hora_inicio, lugar, venta_abierta = resultado.evento %}
-        <h1>{{ nombre }}</h1>
-        <p>{{ fecha }} a las {{ hora_inicio }} · {{ lugar }}</p>
-        {% if not venta_abierta %}
-        <p>Venta cerrada</p>
-        {% endif %}
-        <h2>Localidades</h2>
-        <ul>
-            {% for nombre_localidad, precio, cupo_disponible in resultado.localidades %}
-            <li>
-                <h3>{{ nombre_localidad }}</h3>
-                <p>Precio: {{ precio }} pesos</p>
-                <p>Cupo disponible: {{ cupo_disponible }}</p>
-            </li>
-            {% endfor %}
-        </ul>
-        {% else %}
-        <h1>Evento no disponible</h1>
-        {% endif %}
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% from "_macros.html" import fecha_larga, pesos, flecha, color_localidad, icono, punto, ilustracion_vacio %}
+{% set seccion = "cartelera" %}
+
+{% block titulo %}{% if resultado.evento is not none %}{{ resultado.evento[1] }}{% else %}Evento no disponible{% endif %}{% endblock %}
+
+{% block escena %}
+{% if resultado.evento is not none %}
+{% set identificador, nombre, fecha, hora_inicio, lugar, venta_abierta = resultado.evento %}
+{% set con_cupo = resultado.localidades | selectattr("2", "gt", 0) | list %}
+<p class="miga"><a href="{{ url_for('cartelera') }}">Cartelera</a></p>
+{% if venta_abierta %}<span class="chip">Venta abierta hasta las {{ hora_inicio }}</span>
+{% else %}<span class="chip cerrada">Venta cerrada</span>{% endif %}
+<h1>{{ nombre }}</h1>
+<p class="bajada con-icono">{{ icono("lugar") }}{{ lugar }}</p>
+<div class="datos">
+    <div><small>{{ icono("calendario") }}Fecha</small><b>{{ fecha_larga(fecha) }}</b></div>
+    <div><small>{{ icono("reloj") }}Hora</small><b>{{ hora_inicio }}</b></div>
+    {% if venta_abierta and con_cupo %}<div><small>{{ icono("boleto") }}Desde</small><b>{{ pesos(con_cupo | map(attribute="1") | min) }}</b></div>{% endif %}
+</div>
+{% else %}
+<h1>Evento no disponible</h1>
+<p class="bajada">Puede que no esté publicado o que lo hayan cancelado.</p>
+{% endif %}
+{% endblock %}
+
+{% block contenido %}
+{% if resultado.evento is not none %}
+{% set identificador, nombre, fecha, hora_inicio, lugar, venta_abierta = resultado.evento %}
+<div class="dos-col">
+    <section class="panel aparece" aria-labelledby="titulo-localidades">
+        <div class="panel-in">
+            <div class="panel-cabeza"><h2 id="titulo-localidades">Elige tu localidad</h2>
+            <p class="sub">De 1 a 4 boletas por documento en este evento.</p></div>
+            <ul class="localidades">
+                {% for nombre_localidad, precio, cupo_disponible in resultado.localidades %}
+                <li class="localidad{% if cupo_disponible == 0 %} agotada{% endif %}">
+                    <span class="codigo-color" style="{{ color_localidad(loop.index0) }}" aria-hidden="true"></span>
+                    <div>
+                        <b>{{ nombre_localidad }}</b>
+                        {% if cupo_disponible == 0 %}<span class="cupo">{{ icono("agotado") }}Agotada</span>
+                        {% elif cupo_disponible <= 10 %}<span class="cupo bajo">{{ icono("alerta") }}Quedan {{ cupo_disponible }}</span>
+                        {% else %}<span class="cupo">{{ cupo_disponible }} boletas</span>{% endif %}
+                    </div>
+                    <span class="precio">{{ pesos(precio) }}</span>
+                    {% if venta_abierta and cupo_disponible > 0 %}
+                    <a class="boton chico con-flecha" href="{{ url_for('formulario_reserva') }}?identificador_evento={{ identificador | urlencode }}&amp;nombre_localidad={{ nombre_localidad | urlencode }}">Reservar <span class="solo-lector">{{ nombre_localidad }}</span>{{ flecha() }}</a>
+                    {% else %}
+                    <span class="boton chico" aria-disabled="true">No disponible</span>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    <aside class="panel aparece">
+        <div class="panel-in">
+            <div class="panel-cabeza"><h2>Antes de reservar</h2><p class="sub">Lo que conviene saber.</p></div>
+            <ul class="lista-info">
+                <li>{{ punto("reloj") }}<span><strong>10 minutos</strong> para pagar: después la reserva vence y las boletas vuelven al cupo.</span></li>
+                <li>{{ punto("birrete") }}<span><strong>Estudiantes y egresados</strong> tienen descuento en una boleta, según el SIA.</span></li>
+                <li>{{ punto("numeral") }}<span>Código del evento<br><span class="codigo">{{ identificador }}</span></span></li>
+            </ul>
+        </div>
+    </aside>
+</div>
+{% else %}
+<section class="panel vacio aparece">
+    {{ ilustracion_vacio() }}
+    <h2>No encontramos este evento</h2>
+    <p>Vuelve a la cartelera para ver los eventos que están a la venta.</p>
+    <p class="acciones centrado mt-m"><a class="boton con-flecha" href="{{ url_for('cartelera') }}">Ir a la cartelera {{ flecha() }}</a></p>
+</section>
+{% endif %}
+{% endblock %}

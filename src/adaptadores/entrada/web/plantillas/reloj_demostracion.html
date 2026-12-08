@@ -1,22 +1,38 @@
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <title>Reloj de demostraci&oacute;n</title>
-</head>
-<body>
-<main>
-    <h1>Reloj de demostraci&oacute;n</h1>
-    <p>Hora de Colombia: <time datetime="{{ hora.isoformat() }}">{{ hora.strftime('%Y-%m-%d %H:%M:%S') }}</time></p>
-    {% if aviso %}
-    <p role="alert">{{ aviso }}</p>
-    {% endif %}
-    <form method="post">
-        <label for="momento">Adelantar hasta</label>
-        <input id="momento" name="momento" type="datetime-local" step="1"
-               value="{{ hora.strftime('%Y-%m-%dT%H:%M:%S') }}" required>
-        <button type="submit">Adelantar reloj</button>
+{% extends "base.html" %}
+{% from "_macros.html" import mensaje, fecha_larga, flecha %}
+
+{% block titulo %}Reloj de demostración{% endblock %}
+
+{% block escena %}
+<h1>Reloj de demostración</h1>
+<p class="bajada">Adelanta la hora del sistema para mostrar el vencimiento de reservas y el cierre de la venta.</p>
+{% if aviso %}
+{{ mensaje("error", "No se pudo adelantar el reloj", aviso, "alert") }}
+{% endif %}
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dos-col">
+    <section class="panel aparece" aria-labelledby="titulo-hora">
+        <div class="panel-in">
+            <div class="panel-cabeza"><h2 id="titulo-hora">Hora del sistema</h2><p class="sub">Hora de Colombia que usa la aplicación.</p></div>
+            <p class="reloj"><time datetime="{{ hora.isoformat() }}">{{ hora.strftime('%H:%M:%S') }}</time></p>
+            <p class="reloj-fecha">{{ fecha_larga(hora.strftime('%Y-%m-%d')) }}</p>
+        </div>
+    </section>
+
+    <form method="post" class="panel aparece">
+        <div class="panel-in formulario">
+            <div class="panel-cabeza"><h2>Adelantar el reloj</h2><p class="sub">Elige la fecha y la hora de destino.</p></div>
+            <div class="campo">
+                <label for="momento">Adelantar hasta</label>
+                <input id="momento" name="momento" type="datetime-local" step="1"
+                       value="{{ hora.strftime('%Y-%m-%dT%H:%M:%S') }}" required>
+                <span class="ayuda">Solo hacia adelante. Para vencer una reserva, suma 10 minutos.</span>
+            </div>
+            <button type="submit" class="boton ancho con-flecha">Adelantar reloj {{ flecha() }}</button>
+        </div>
     </form>
-</main>
-</body>
-</html>
+</div>
+{% endblock %}
