@@ -9,49 +9,51 @@ sequenceDiagram
     participant C as GeneradorCodigos
     participant Q as GeneradorQr
     participant U as UnidadDeTrabajo y repositorios
+    participant A as EnviarAvisos
     participant M as ServicioMensajeria
     participant T as Adaptador periódico
 
-    P->>E: Emitir boletas tras una aprobación viable
-    E->>U: Abrir unidad de trabajo
-    loop Por cada boleta mientras se pueda completar el juego
-        loop Hasta tres intentos por boleta, mientras no haya un código único
+    P->>E: Emitir tras confirmar una aprobación viable
+    E->>U: Bloquear el evento y releer la solicitud y la reserva
+    alt Solicitud ausente o ya cerrada
+        Note over E,U: Terminar sin cambios
+    else Reserva anulada
+        E->>U: Marcar la solicitud descartada y confirmar
+    else Solicitud pendiente y reserva pagada
+        loop Por cada boleta, hasta tres intentos de código único
             E->>C: Generar código con al menos 128 bits aleatorios
-            C-->>E: Código
             E->>U: Comprobar unicidad del código
-        end
-        opt Código único obtenido
-            E->>Q: Generar QR de la boleta
-            Q-->>E: QR
-        end
-    end
-    alt Se agotan los tres intentos de alguna boleta
-        E->>U: Revertir la emisión sin guardar boletas ni aviso de entrega
-        E->>U: Conservar la emisión pendiente y la compra pagada
-    else Juego completo
-        E->>U: Guardar boletas y notificación pendiente
-        E->>U: Confirmar emisión
-        E->>M: Enviar las boletas al comprador
-        alt Envío exitoso
-            E->>U: Registrar envío e intento
-        else Falla de mensajería
-            Note over U: Se conservan la compra, las boletas y la notificación pendiente
-            E->>U: Registrar intento fallido
-            loop En cada ciclo, si está pendiente y la reserva sigue pagada
-                T->>M: Reintentar el envío de las mismas boletas
-                T->>U: Registrar intento y resultado
+            opt Código único obtenido
+                E->>Q: Generar QR de la boleta
             end
-            opt Se agotan cinco intentos sin éxito
-                T->>U: Dejar la notificación para atención manual
+        end
+        alt Se agotan los intentos de alguna boleta
+            E->>U: Revertir la emisión y conservar la solicitud pendiente
+        else Juego completo
+            E->>U: Guardar boletas, aviso pendiente y solicitud completada
+            E->>U: Confirmar emisión
+            E->>A: enviar_de_reserva(identificador_reserva)
+            A->>U: Tomar el aviso y leer la reserva y las boletas vigentes
+            A->>M: Enviar las boletas al comprador
+            alt Envío exitoso
+                A->>U: Registrar aviso enviado e intento
+            else Falla de mensajería
+                A->>U: Conservar aviso pendiente con un intento
             end
         end
     end
     opt Hay una emisión pendiente en un ciclo posterior
-        T->>U: Consultar estado de la reserva
-        alt La reserva sigue pagada
-            T->>E: Reintentar la emisión del juego completo
-        else La reserva fue anulada
-            T->>U: Descartar la emisión pendiente sin guardar boletas ni avisos
+        T->>E: procesar_pendientes()
+        Note over T,E: Repetir la emisión bajo el bloqueo del evento
+    end
+    opt Hay un aviso de entrega pendiente
+        T->>A: procesar_pendientes()
+        A->>U: Tomar el mismo aviso y releer la reserva
+        alt La reserva sigue pagada y el aviso sigue pendiente
+            A->>M: Reintentar el envío de las mismas boletas
+            A->>U: Registrar resultado y pasar a atención manual al quinto fallo
+        else La reserva está anulada o el aviso fue descartado
+            Note over A,U: Omitir la entrega
         end
     end
 ```
