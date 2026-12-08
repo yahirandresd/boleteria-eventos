@@ -139,7 +139,10 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Depende de: T-11, T-12, T-13, `EnviarAvisos` de CU-07
       Estimación: 0,25 h
       Responsable: `yahirandresd`
-      Nota: por cada reserva pagada, primero pide su reembolso (T-12) y luego llama a `EnviarAvisos.enviar_de_reserva` con esa reserva, para que el aviso diga si el reembolso ya se hizo. Si el reembolso o el envío fallan, la cancelación no se deshace: el pago queda `reembolso_pendiente` y el aviso «pendiente» con 1 intento, y la tarea periódica los retoma (escenarios 5 y 10). Llena el resultado con los reembolsos solicitados y los pendientes.
+      Nota: por cada reserva pagada, primero pide su reembolso (T-12) y luego llama a `EnviarAvisos.enviar_de_reserva` con esa reserva, para que el aviso diga si el reembolso ya se hizo. La cancelación no se deshace en ningún caso, y cada resultado se guarda por separado:
+      - Si el reembolso se confirma y falla la mensajería, el pago queda `reembolsado` y solo el aviso queda «pendiente» con 1 intento (escenario 10).
+      - Si falla el reembolso, el pago queda `reembolso_pendiente` y el aviso se envía igual, con el texto «el reembolso está en trámite», y conserva su propio resultado (escenario 5).
+      Los reembolsos pendientes los reintenta la tarea periódica de CU-06, y los avisos pendientes, `EnviarAvisos.procesar_pendientes`. Llena el resultado con los reembolsos solicitados y los pendientes.
 
 ## Etapa 2: infraestructura
 
