@@ -66,7 +66,8 @@ Característica: Emitir y entregar boletas
     Y se emiten exactamente 2 boletas
     Y ninguna boleta emitida comparte su código con otra
 
-  # Regla: ante un código repetido se obtiene otro, sin un límite aparte de intentos.
+  # Regla: ante un código repetido se obtiene otro, con un máximo de 3 intentos por boleta.
+  # Si se agotan, la emisión no se guarda y queda pendiente para la tarea periódica (escenario 13).
 
   # Escenario 6
   Escenario: EAC-06: códigos no predecibles y sin repetir
@@ -133,6 +134,20 @@ Característica: Emitir y entregar boletas
     Y que CU-09 anuló la reserva al cancelar el evento
     Cuando se reintenta el envío
     Entonces el servicio de mensajería no recibe ningún mensaje con las boletas de esa reserva
+
+  # Escenario 13
+  Escenario: Se agotan los intentos por código repetido y la emisión se recupera después
+    Dado que los 3 códigos obtenidos para la segunda boleta ya pertenecen a boletas emitidas
+    Cuando CU-06 aplica la aprobación de "pago-demo-06" a las "2026-12-10 10:05"
+    Entonces la emisión de esa reserva no se guarda: la reserva no tiene ninguna boleta emitida
+    Y no se crea ninguna notificación de entrega y el servicio de mensajería no recibe ningún mensaje
+    Y el pago sigue aprobado y la reserva sigue pagada
+    Y la emisión de la reserva queda "pendiente"
+    Cuando la tarea periódica reintenta la emisión pendiente y obtiene códigos libres
+    Entonces se emiten exactamente 2 boletas para la reserva, ninguna con un código repetido
+    Y la emisión deja de estar "pendiente"
+    Y el servicio de mensajería recibe 1 mensaje con las 2 boletas y la notificación queda "enviada" con 1 intento
+    # Así una compra pagada nunca se pierde (EAC-07) y nunca queda un juego parcial de boletas.
 
   # Regla transversal: la emisión la inicia CU-06 al aplicar una aprobación viable; hay una boleta por cupo pagado (docs/vistas/01-logica.md).
   # Regla transversal: CU-07 solo entrega boletas de reservas pagadas. El estado final de la notificación de una reserva anulada y el aviso de cancelación los define CU-09.
