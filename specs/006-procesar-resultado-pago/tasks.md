@@ -6,8 +6,8 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas co
   - Archivos: `src/hexagono/dominio/pago.py`, `src/hexagono/dominio/reserva.py` y `docs/vistas/01-logica.md`. La vista lógica debe reflejar que un pago rechazado puede pasar a `reembolso_pendiente` solo si luego se confirma el cobro de la misma referencia (escenario 9).
   - Escenarios: 2, 3, 6, 9 y 10. Permitir el pago tardío de una reserva vencida solo en el flujo viable. Registrar reembolso pendiente y confirmado, incluido el cobro aprobado tras un rechazo.
   - Depende de: CU-05 y CU-08 integrados.
-- [ ] T-02 Reutilizar las reglas de cupo, límite y descuento para una aprobación tardía (1,5 h)
-  - Archivos: `src/hexagono/aplicacion/servicio_reservar_boletas.py` y lógica de elegibilidad compartida del núcleo.
+- [x] T-02 Reutilizar las reglas de cupo, límite y descuento para una aprobación tardía (1,5 h)
+  - Archivos: `src/hexagono/aplicacion/servicio_reservar_boletas.py` y `src/hexagono/aplicacion/elegibilidad_reserva.py`.
   - Escenarios: 2 y 3. Volver a evaluar bajo bloqueo del evento, excluir la propia reserva cuando corresponda y conservar las reglas de CU-04.
   - Depende de: CU-04 integrado.
 - [ ] T-03 Persistir reembolsos pendientes y avisos únicos (2 h)
