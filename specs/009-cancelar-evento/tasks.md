@@ -19,6 +19,8 @@ El issue #10 estima 12 h. La diferencia está en que CU-09 reutiliza el reembols
 
 Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12 (`evento.py`, `repositorio_pagos.py`, `repositorio_notificaciones.py`, `esquema.sql`, `publicacion_evento.html` y `main.py`); conviene no tenerlas abiertas a la vez.
 
+**Integración conjunta.** Agregar un método abstracto a un puerto que la aplicación ya usa deja incompleto su adaptador, y la aplicación falla al crearlo. Por eso cada puerto de salida va en el mismo PR que su adaptador PostgreSQL, con un commit por tarea, y antes de unirlo se comprueba que la aplicación arranca: T-08 con T-16, T-09 con T-17 y T-10 con T-18.
+
 ## Etapa 1: núcleo
 
 - [ ] T-01 Definir el rechazo de la cancelación
@@ -82,7 +84,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Depende de: `RepositorioBoletas` de CU-07
       Estimación: 0,1 h
       Responsable: `yahirandresd`
-      Nota: listar las boletas de una reserva y guardar su estado.
+      Nota: listar las boletas de una reserva y guardar su estado. Se integra junto con T-16.
 
 - [ ] T-09 Listar los pagos de las reservas del evento
       Archivos: `src/hexagono/puertos/salida/repositorio_pagos.py`
@@ -90,7 +92,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Depende de: ninguna
       Estimación: 0,25 h
       Responsable: `jesucr1st0`
-      Nota: pagos aprobados y pendientes de las reservas de un evento. Conserva los contratos que usan CU-05, CU-06 y CU-11.
+      Nota: pagos aprobados y pendientes de las reservas de un evento. Conserva los contratos que usan CU-05, CU-06 y CU-11. Se integra junto con T-17.
 
 - [ ] T-10 Descartar la entrega pendiente de una reserva
       Archivos: `src/hexagono/puertos/salida/repositorio_notificaciones.py`
@@ -98,7 +100,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Depende de: ninguna
       Estimación: 0,1 h
       Responsable: `SotoCarlos12`
-      Nota: el aviso de cancelación usa `guardar_si_no_existe`, que ya existe.
+      Nota: el aviso de cancelación usa `guardar_si_no_existe`, que ya existe. Se integra junto con T-18.
 
 - [ ] T-11 Cancelar el evento en una sola transacción
       Archivos: `src/hexagono/aplicacion/servicio_cancelar_evento.py`
