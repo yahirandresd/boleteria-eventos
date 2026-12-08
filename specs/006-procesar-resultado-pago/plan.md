@@ -10,7 +10,7 @@ Base: [especificación aprobada de CU-06](spec.md), [vista de desarrollo](../../
 | ADR-004, ADR-005 | PostgreSQL y SQLAlchemy Core detrás de repositorios. Pago, reserva y aviso pendiente se coordinan mediante UnidadDeTrabajo. La fila del evento serializa las decisiones que afectan el cupo. |
 | ADR-006, ADR-007 | Se conserva ProcesarResultadoPago como entrada única. PasarelaPago, mediante EnrutadorPasarelas, usa la pasarela del cobro original aunque cambie la activa. |
 | ADR-008 | Reloj determina vigencia y cierre de venta. El reloj controlable permite reproducir las confirmaciones tardías. |
-| ADR-010, ADR-011 | Los fallos de reembolso quedan registrados y se reintentan con el límite de DT-05. Se valida manualmente con pasarelas simuladas y datos reproducibles en PostgreSQL. |
+| ADR-010, ADR-011 | Los fallos de reembolso quedan registrados y se reintentan según ADR-010. DT-05 aplica a notificaciones agotadas. Se valida manualmente con pasarelas simuladas y datos reproducibles en PostgreSQL. |
 
 ## Componentes
 
@@ -33,7 +33,7 @@ Base: [especificación aprobada de CU-06](spec.md), [vista de desarrollo](../../
 
 ## Datos
 
-- **Pagos.** Reutilizar la tabla `pagos` y los estados existentes `reembolso_pendiente` y `reembolsado`. Persistir `reembolso_pendiente` antes de llamar a la pasarela: marca que el pago ya fue registrado para devolución y permite recuperarlo tras un fallo. Solo pasar a `reembolsado` al confirmar la devolución. Guardar el número de intentos de reembolso para aplicar el límite de DT-05. Reutilizar la referencia original y su asociación en `pasarelas_por_referencia`.
+- **Pagos.** Reutilizar la tabla `pagos` y los estados existentes `reembolso_pendiente` y `reembolsado`. Persistir `reembolso_pendiente` antes de llamar a la pasarela: marca que el pago ya fue registrado para devolución y permite recuperarlo tras un fallo. Solo pasar a `reembolsado` al confirmar la devolución. Registrar los intentos de reembolso para seguimiento. Hasta que la pasarela confirme la devolución, el pago conserva el estado pendiente de reembolso. El límite de intentos y la atención manual de DT-05 corresponden a los avisos. Reutilizar la referencia original y su asociación en `pasarelas_por_referencia`.
 - **Avisos.** Agregar una tabla de notificaciones pendientes detrás de `RepositorioNotificaciones`. Guardar la referencia del pago, el tipo de aviso, el destinatario, el contenido, el estado de envío y el contador de intentos. Una clave única por referencia y tipo identifica el aviso de compra incumplible. Conservar el registro en estado enviado para que una confirmación repetida o un reembolso confirmado más tarde no vuelva a encolarlo.
 - **Reservas.** Guardar la transición de `vencida` a `pagada` en la tabla `reservas` solo si la compra tardía es viable bajo el bloqueo del evento (escenario 2). Si no se puede cumplir, se conserva el estado `vencida` o `anulada`.
 
@@ -42,7 +42,7 @@ Base: [especificación aprobada de CU-06](spec.md), [vista de desarrollo](../../
 - **CU-05 y CU-08:** reutilizar el flujo de pago inmediato, el enrutador de pasarelas, el reloj y el vencimiento existente. Verificar que el pago inmediato sigue funcionando tras extender el servicio.
 - **CU-07:** acordar la coordinación entre la persistencia del pago y la emisión recuperable antes de validar de punta a punta los escenarios 1, 2, 5 y 8. La emisión, los QR y el envío de boletas pertenecen a CU-07.
 - **CU-09:** los escenarios de cancelación consumen una reserva ya anulada. La operación que cancela eventos y anula reservas pertenece a CU-09.
-- Registrar posteriormente evidencia manual de los diez escenarios en validacion.md. Para repetición, verificar el número de efectos además del estado. Para rechazo y referencia desconocida, comprobar que no haya cambios indebidos. Para reembolso pendiente, verificar el aviso único, el reintento por la pasarela original y que la reserva conserva su estado.
+- Registrar posteriormente evidencia manual de los diez escenarios en validacion.md. Para repetición, verificar el número de efectos además del estado. Para rechazo y referencia desconocida, comprobar que no haya cambios indebidos. Para reembolso pendiente, verificar el aviso único, el reintento por la pasarela original y que la reserva conserva su estado. Simular una devolución aplicada cuya respuesta se pierde, reiniciar la aplicación y reintentar con la misma referencia. Comprobar un solo desembolso y que el pago local pasa a reembolsado al recibir la confirmación.
 
 ## Fuera de alcance
 
