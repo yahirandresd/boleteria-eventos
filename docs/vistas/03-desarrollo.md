@@ -61,8 +61,8 @@ Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos sim
 | `ConsultarCartelera` | CU-03 | `RepositorioEventos`, `RepositorioReservas`, `Reloj` |
 | `ReservarBoletas` | CU-04 | `RepositorioEventos`, `RepositorioReservas`, `ConsultaSia`, `UnidadDeTrabajo`, `GeneradorCodigos`, `Reloj` |
 | `PagarReserva` | CU-05 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `PasarelaPago`, `UnidadDeTrabajo`, `GeneradorCodigos`, `Reloj` |
-| `ProcesarResultadoPago` | CU-06 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioNotificaciones`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
-| `EntregarBoletas` | CU-07 | `RepositorioBoletas`, `RepositorioNotificaciones`, `GeneradorCodigos`, `GeneradorQr`, `ServicioMensajeria`, `UnidadDeTrabajo` |
+| `ProcesarResultadoPago` | CU-06 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioNotificaciones`, `RepositorioSolicitudesEmision`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
+| `EntregarBoletas` | CU-07 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioBoletas`, `RepositorioNotificaciones`, `RepositorioSolicitudesEmision`, `GeneradorCodigos`, `GeneradorQr`, `ServicioMensajeria`, `UnidadDeTrabajo` |
 | `VencerReservas` | CU-08 | `RepositorioReservas`, `UnidadDeTrabajo`, `Reloj` |
 | `CancelarEvento` | CU-09 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
 | `EditarEvento` | CU-10 | `RepositorioEventos`, `UnidadDeTrabajo`, `Reloj` |
@@ -76,7 +76,7 @@ Para aplicar una respuesta inmediata de la pasarela, `PagarReserva` invoca `Proc
 
 | Puerto de salida | Adaptadores | ADR |
 |------------------|-------------|-----|
-| `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `RepositorioOrganizadores` | Un repositorio PostgreSQL por puerto | ADR-004, ADR-005 |
+| `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `RepositorioSolicitudesEmision`, `RepositorioOrganizadores` | Un repositorio PostgreSQL por puerto | ADR-004, ADR-005 |
 | `UnidadDeTrabajo` | `UnidadDeTrabajoPostgresql` | ADR-005 |
 | `PasarelaPago` | `PasarelaInmediata`, `PasarelaDiferida`, `EnrutadorPasarelas` | ADR-006 |
 | `ServicioMensajeria` | `MensajeriaConsola`, `MensajeriaArchivo` | ADR-007, ADR-010 |
