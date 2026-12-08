@@ -2,7 +2,7 @@
 
 Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **SotoCarlos12**. Iteración: **2**. Estimación total: **4 h**. Las dependencias de Pago y Emisión se coordinan con los responsables de esos flujos.
 
-- [ ] T-01 Definir la solicitud de consulta de reserva (0,25 h)
+- [x] T-01 Definir la solicitud de consulta de reserva (0,25 h)
       Archivos: `src/hexagono/puertos/entrada/solicitud_consulta_reserva.py`
       Escenarios: 1–11. DTO con el identificador de reserva y el documento del comprador.
       Depende de: ninguna.
