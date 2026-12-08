@@ -1,9 +1,9 @@
 from hexagono.dominio.estado_pago import EstadoPago
 from hexagono.dominio.pago import Pago
-from hexagono.puertos.salida.pasarela_pago import PasarelaPago
+from adaptadores.salida.pagos.pasarela_simulada import PasarelaSimulada
 
 
-class PasarelaDiferida(PasarelaPago):
+class PasarelaDiferida(PasarelaSimulada):
     """Pasarela de demostración que no responde al cobrar: deja el pago pendiente y confirma después.
 
     Al cobrar devuelve la referencia que ya trae el pago (la genera GeneradorCodigos) y el estado
@@ -19,6 +19,3 @@ class PasarelaDiferida(PasarelaPago):
             "queda pendiente hasta la confirmación."
         )
         return pago.referencia, EstadoPago.PENDIENTE
-
-    def reembolsar(self, referencia: str) -> None:
-        print(f"[Pasarela diferida] Reembolso solicitado para la referencia {referencia}: aceptado.")

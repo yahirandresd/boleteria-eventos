@@ -5,13 +5,13 @@ from typing import NoReturn
 from hexagono.dominio.estado_pago import EstadoPago
 from hexagono.dominio.pago import Pago
 from hexagono.errores.error_pago import ErrorPago
-from hexagono.puertos.salida.pasarela_pago import PasarelaPago
+from adaptadores.salida.pagos.pasarela_simulada import PasarelaSimulada
 
 # Respuestas de la pasarela simulada, en la misma carpeta del adaptador.
 RESPUESTAS = Path(__file__).with_name("respuestas_pasarela_inmediata.json")
 
 
-class PasarelaInmediata(PasarelaPago):
+class PasarelaInmediata(PasarelaSimulada):
     """Pasarela de demostración que responde al cobrar, sin conectarse a una pasarela real (ADR-006).
 
     Formato del archivo de respuestas:
@@ -43,9 +43,6 @@ class PasarelaInmediata(PasarelaPago):
         )
         return pago.referencia, estado
 
-    def reembolsar(self, referencia: str) -> None:
-        # Los reembolsos reales llegan con CU-06 y CU-09: aquí solo se registra la solicitud.
-        print(f"[Pasarela inmediata] Reembolso solicitado del cobro con referencia {referencia}.")
 
     def _reservas_a_rechazar(self) -> set[str]:
         if not self._ruta_respuestas.exists():

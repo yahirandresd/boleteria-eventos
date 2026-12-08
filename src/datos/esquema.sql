@@ -94,3 +94,8 @@ CREATE UNIQUE INDEX notificaciones_por_pago ON notificaciones (tipo, referencia_
 
 CREATE UNIQUE INDEX notificaciones_por_reserva ON notificaciones (tipo, identificador_reserva)
     WHERE tipo IN ('entrega', 'cancelacion');
+
+-- Cada fila representa una devolución aplicada por las pasarelas de demostración.
+CREATE TABLE reembolsos_simulados (
+    referencia TEXT PRIMARY KEY REFERENCES pagos (referencia)
+);
