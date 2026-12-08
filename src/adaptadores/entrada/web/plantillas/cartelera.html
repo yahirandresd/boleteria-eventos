@@ -1,28 +1,41 @@
-<!doctype html>
-<html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Cartelera</title>
-</head>
-<body>
-    <main>
-        <h1>Cartelera</h1>
-        {% if resultado.eventos %}
-        <ul>
-            {% for identificador, nombre, fecha, hora_inicio, lugar, venta_abierta in resultado.eventos %}
-            <li>
-                <a href="{{ url_for('detalle_evento', identificador_evento=identificador) }}">{{ nombre }}</a>
-                <p>{{ fecha }} a las {{ hora_inicio }} · {{ lugar }}</p>
-                {% if not venta_abierta %}
-                <p>Venta cerrada</p>
-                {% endif %}
-            </li>
-            {% endfor %}
-        </ul>
-        {% else %}
-        <p>No hay eventos disponibles.</p>
-        {% endif %}
-    </main>
-</body>
-</html>
+{% extends "base.html" %}
+{% from "_macros.html" import bloque_fecha, flecha, icono, ilustracion_vacio %}
+{% set seccion = "cartelera" %}
+
+{% block titulo %}Cartelera{% endblock %}
+
+{% block escena %}
+<h1>Cartelera</h1>
+<p class="bajada">Conciertos, obras de teatro y conferencias de la universidad, abiertas al público.</p>
+{% endblock %}
+
+{% block contenido %}
+<section class="panel aparece" aria-labelledby="titulo-eventos">
+    <div class="panel-in cabeza-lista"><div class="panel-cabeza"><h2 id="titulo-eventos">Eventos</h2><p class="sub">Elige uno para ver sus localidades y precios.</p></div></div>
+    {% if resultado.eventos %}
+    <ul class="eventos">
+        {% for identificador, nombre, fecha, hora_inicio, lugar, venta_abierta in resultado.eventos %}
+        <li class="evento{% if not venta_abierta %} cerrado{% endif %}">
+            {{ bloque_fecha(fecha) }}
+            <div>
+                <h2><a href="{{ url_for('detalle_evento', identificador_evento=identificador) }}">{{ nombre }}</a></h2>
+                <p class="dato con-iconos"><span>{{ icono("reloj") }}{{ hora_inicio }}</span><span>{{ icono("lugar") }}{{ lugar }}</span></p>
+                {% if not venta_abierta %}<p class="mt-s"><span class="etiqueta neutra">Venta cerrada</span></p>{% endif %}
+            </div>
+            {% if venta_abierta %}
+            <a class="boton con-flecha" href="{{ url_for('detalle_evento', identificador_evento=identificador) }}">Ver boletas {{ flecha() }}</a>
+            {% else %}
+            <a class="boton claro" href="{{ url_for('detalle_evento', identificador_evento=identificador) }}">Ver detalle</a>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="vacio">
+        {{ ilustracion_vacio() }}
+        <h2>No hay eventos a la venta</h2>
+        <p>Cuando la universidad publique un concierto, una obra o una conferencia, aparecerá aquí.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
