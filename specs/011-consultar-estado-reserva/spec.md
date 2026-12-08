@@ -67,7 +67,17 @@ Característica: Consultar estado de la reserva
     Dado que son las "2026-12-10 10:05" y el primer intento de pago fue rechazado
     Y que el comprador volvió a intentar el pago y ese intento quedó pendiente
     Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
-    Entonces ve que la reserva está vigente y que el intento actual sigue pendiente
+    Entonces ve que la reserva está vigente y que el último intento de pago sigue pendiente
     Y no se muestran boletas emitidas
 
-  # [NECESITA ACLARACIÓN: Si hay varios intentos y ninguno está pendiente, ¿la consulta muestra solo el último intento o presenta el historial?]
+  # Regla: si hubo intentos de pago, la consulta muestra únicamente el estado del intento iniciado más recientemente.
+
+  # Escenario 9
+  Escenario: Consultar una reserva con varios intentos de pago y ninguno pendiente
+    Dado que un primer intento de pago se inició a las "2026-12-10 10:03" y fue rechazado
+    Y que el comprador inició un segundo intento a las "2026-12-10 10:05" y el pago fue aprobado
+    Y que ya se emitieron las 2 boletas de esa reserva
+    Cuando el comprador consulta "r-8e14a2" con el documento "1053000111"
+    Entonces ve que la reserva está pagada y que su último intento de pago fue aprobado
+    Y puede ver las 2 boletas emitidas para esa reserva
+    Y no se muestra el intento anterior rechazado
