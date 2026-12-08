@@ -86,7 +86,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: listar las boletas de una reserva y guardar su estado. Se integra junto con T-16.
 
-- [ ] T-09 Listar los pagos de las reservas del evento
+- [x] T-09 Listar los pagos de las reservas del evento
       Archivos: `src/hexagono/puertos/salida/repositorio_pagos.py`
       Escenarios: 1, 4, 5, 6
       Depende de: ninguna
@@ -161,7 +161,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Estimación: 0,25 h
       Responsable: `yahirandresd`
 
-- [ ] T-17 Listar los pagos del evento en PostgreSQL
+- [x] T-17 Listar los pagos del evento en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_pagos_postgresql.py`
       Escenarios: 1, 4, 5, 6
       Depende de: T-09
