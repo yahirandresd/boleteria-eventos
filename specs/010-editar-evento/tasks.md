@@ -83,7 +83,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 2: infraestructura
 
-- [ ] T-11 Actualizar el evento y sus localidades en PostgreSQL
+- [x] T-11 Actualizar el evento y sus localidades en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1–5, 11
       Depende de: T-07
