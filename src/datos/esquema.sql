@@ -74,3 +74,23 @@ CREATE TABLE pasarelas_por_referencia (
     referencia TEXT PRIMARY KEY,
     pasarela   TEXT NOT NULL
 );
+
+-- Un aviso por compra incumplible (CU-06), entrega (CU-07) o cancelación (CU-09).
+CREATE TABLE notificaciones (
+    identificador         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    tipo                  TEXT NOT NULL CHECK (tipo IN ('compra_incumplible', 'entrega', 'cancelacion')),
+    identificador_reserva TEXT NOT NULL REFERENCES reservas (identificador),
+    referencia_pago       TEXT REFERENCES pagos (referencia),
+    destinatario          TEXT NOT NULL,
+    contenido             TEXT NOT NULL,
+    estado                TEXT NOT NULL DEFAULT 'pendiente'
+        CHECK (estado IN ('pendiente', 'enviada', 'atencion_manual', 'descartada')),
+    intentos              INTEGER NOT NULL DEFAULT 0 CHECK (intentos >= 0),
+    CHECK (tipo <> 'compra_incumplible' OR referencia_pago IS NOT NULL)
+);
+
+CREATE UNIQUE INDEX notificaciones_por_pago ON notificaciones (tipo, referencia_pago)
+    WHERE tipo = 'compra_incumplible';
+
+CREATE UNIQUE INDEX notificaciones_por_reserva ON notificaciones (tipo, identificador_reserva)
+    WHERE tipo IN ('entrega', 'cancelacion');
