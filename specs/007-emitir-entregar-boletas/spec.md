@@ -148,6 +148,19 @@ Característica: Emitir y entregar boletas
     Y la emisión deja de estar "pendiente"
     Y el servicio de mensajería recibe 1 mensaje con las 2 boletas y la notificación queda "enviada" con 1 intento
     # Así una compra pagada nunca se pierde (EAC-07) y nunca queda un juego parcial de boletas.
+    # Una reserva «pagada» con la emisión pendiente sigue descontando su cupo (docs/vistas/01-logica.md).
+    # Al consultarla (CU-11), el comprador la ve pagada y todavía sin boletas.
+
+  # Escenario 14
+  Escenario: Se cancela el evento mientras la emisión está pendiente
+    Dado que la emisión de la reserva quedó "pendiente" como en el escenario 13
+    Y que todavía no existe ninguna boleta ni notificación de entrega para la reserva
+    Y que CU-09 anuló la reserva al cancelar el evento
+    Cuando la tarea periódica reintenta la emisión pendiente
+    Entonces no se emite ninguna boleta para la reserva
+    Y no se crea ninguna notificación de entrega y el servicio de mensajería no recibe ningún mensaje
+    Y la emisión deja de estar "pendiente"
+    # El reembolso y el aviso de la cancelación los define CU-09.
 
   # Regla transversal: la emisión la inicia CU-06 al aplicar una aprobación viable; hay una boleta por cupo pagado (docs/vistas/01-logica.md).
   # Regla transversal: CU-07 solo entrega boletas de reservas pagadas. El estado final de la notificación de una reserva anulada y el aviso de cancelación los define CU-09.

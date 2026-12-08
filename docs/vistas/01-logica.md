@@ -38,7 +38,7 @@ Ciclo de vida de la Reserva:
 |--------|-------------|----------------------|
 | vigente | Boletas apartadas dentro del plazo | pagada, vencida, anulada |
 | vencida | Terminó el plazo sin confirmación | pagada (confirmación tardía con cupo) |
-| pagada | Pago confirmado y boletas emitidas | anulada (cancelación del evento) |
+| pagada | Pago confirmado; sus boletas están emitidas o con la emisión pendiente (CU-07) | anulada (cancelación del evento) |
 | anulada | Se canceló el evento | (final) |
 
 Ciclo de vida del Pago:
