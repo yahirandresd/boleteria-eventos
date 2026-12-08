@@ -68,6 +68,7 @@ Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos sim
 | `EditarEvento` | CU-10 | `RepositorioEventos`, `UnidadDeTrabajo` |
 | `ConsultarReserva` | CU-11 | `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `Reloj` |
 | `IngresarOrganizador` | CU-12 | `RepositorioOrganizadores`, `VerificadorClave` |
+| `ConsultarBorradores` | CU-02, CU-10, CU-12 | `RepositorioEventos`, `UnidadDeTrabajo` |
 
 Para aplicar una respuesta inmediata de la pasarela, `PagarReserva` invoca `ProcesarResultadoPago` (puerto de entrada), como establece [ADR-006](../adr/ADR-006-integracion-pasarelas.md). El adaptador web de confirmaciones usa ese mismo puerto para los resultados posteriores.
 
