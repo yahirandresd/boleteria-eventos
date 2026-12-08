@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "_macros.html" import fecha_larga, flecha, hora_de, mensaje %}
+
+{% block titulo %}Consultar reserva{% endblock %}
+
+{% block escena %}
+<h1>Consultar reserva</h1>
+{% endblock %}
+
+{% block contenido %}
+{% set consulta_realizada = resultado is defined and resultado is not none %}
+{% set consulta_valida = consulta_realizada and resultado.estado_reserva is not none %}
+<div class="dos-col">
+    <form method="post" class="panel aparece">
+        <div class="panel-in formulario">
+            <div class="campo">
+                <label for="identificador_reserva">Código de la reserva</label>
+                <input id="identificador_reserva" name="identificador_reserva" required autocomplete="off">
+            </div>
+            <div class="campo">
+                <label for="documento">Documento del comprador</label>
+                <input id="documento" name="documento" required autocomplete="off">
+            </div>
+            <div class="acciones">
+                <button type="submit" class="boton con-flecha">Consultar {{ flecha() }}</button>
+            </div>
+        </div>
+    </form>
+
+    {% if consulta_valida %}
+    <section class="panel resumen aparece" aria-labelledby="estado-consulta">
+        <div class="panel-in">
+            <div class="panel-cabeza"><h2 id="estado-consulta">Estado de la reserva</h2></div>
+            <dl>
+                <div class="par"><dt>Reserva</dt><dd>{{ resultado.estado_reserva }}</dd></div>
+                {% if resultado.estado_reserva == 'vigente' and resultado.vencimiento %}
+                <div class="par">
+                    <dt>Vencimiento</dt>
+                    <dd>
+                        <time datetime="{{ resultado.vencimiento }}">
+                            {{ fecha_larga(resultado.vencimiento[:10]) }} a las {{ hora_de(resultado.vencimiento) }}
+                        </time>
+                    </dd>
+                </div>
+                {% endif %}
+                <div class="par">
+                    <dt>Último intento de pago</dt>
+                    <dd>
+                        {% if resultado.estado_pago is none %}
+                        Todavía no has iniciado un pago
+                        {% elif resultado.estado_pago == 'reembolso_pendiente' %}
+                        Reembolso en trámite
+                        {% else %}
+                        {{ resultado.estado_pago }}
+                        {% endif %}
+                    </dd>
+                </div>
+                {% if resultado.boletas %}
+                <div class="par bloque total">
+                    <dt id="boletas-reserva">Boletas</dt>
+                    <dd>
+                        <ul class="localidades localidades-campos">
+                            {% for codigo, qr_png_base64 in resultado.boletas %}
+                            <li class="campo">
+                                <code class="codigo">{{ codigo }}</code>
+                                <img src="data:image/png;base64,{{ qr_png_base64 }}" alt="Código QR de {{ codigo }}"
+                                     width="136" height="136">
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </dd>
+                </div>
+                {% endif %}
+            </dl>
+        </div>
+    </section>
+    {% elif consulta_realizada %}
+    {{ mensaje("error", "No se encontró una reserva con esos datos", rol="alert") }}
+    {% endif %}
+</div>
+{% endblock %}
