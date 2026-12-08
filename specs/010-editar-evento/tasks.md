@@ -33,7 +33,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,25 h
       Nota: `editar(nombre, inicio, lugar, localidades, ahora)`. Si el evento está `publicado` y sus localidades cambian, rechaza con el mensaje de las localidades; en cualquier otro estado distinto de `borrador`, con «Solo se puede editar un evento en borrador.». Luego aplica las reglas de T-02 y reemplaza los datos. Conserva el identificador y el estado `borrador`. Renombrar una localidad es reemplazarla por otra con el nombre nuevo (escenario 4).
 
-- [ ] T-04 Definir la solicitud de edición
+- [x] T-04 Definir la solicitud de edición
       Archivos: `src/hexagono/puertos/entrada/solicitud_edicion_evento.py`
       Escenarios: 1–15
       Depende de: ninguna
