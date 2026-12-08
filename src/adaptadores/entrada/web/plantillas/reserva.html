@@ -74,8 +74,14 @@
                 {% set campo_evento %}
                     <div class="campo">
                         <label for="identificador_evento">Código del evento</label>
-                        <input id="identificador_evento" name="identificador_evento" value="{{ datos.identificador_evento | default('', true) }}" required autocomplete="off">
+                        {% if datos.identificador_evento %}
+                        {# Llega lleno desde el detalle (o al volver con un error): se envía, pero no se edita. #}
+                        <input id="identificador_evento" name="identificador_evento" value="{{ datos.identificador_evento }}" required readonly autocomplete="off">
+                        <span class="ayuda">Para cambiar de evento, vuelve a la <a href="{{ url_for('cartelera') }}">cartelera</a>.</span>
+                        {% else %}
+                        <input id="identificador_evento" name="identificador_evento" value="" required autocomplete="off">
                         <span class="ayuda">Aparece en el detalle del evento.</span>
+                        {% endif %}
                     </div>
                 {% endset %}
                 {% if localidades is defined and localidades %}
