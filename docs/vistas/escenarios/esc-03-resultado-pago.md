@@ -2,7 +2,7 @@
 
 ## Alcance
 
-Secuencia de arquitectura basada en la [especificación aprobada de CU-06](../../../specs/006-procesar-resultado-pago/spec.md). CU-05 usa el mismo puerto de entrada para un resultado inmediato. La secuencia muestra la entrada web de una confirmación posterior.
+Secuencia de arquitectura basada en la [especificación aprobada de CU-06](../../../specs/006-procesar-resultado-pago/spec.md) y el [plan integrado de CU-06](../../../specs/006-procesar-resultado-pago/plan.md). CU-05 usa el mismo puerto de entrada para un resultado inmediato. La secuencia muestra la entrada web de una confirmación posterior.
 
 ```mermaid
 sequenceDiagram
