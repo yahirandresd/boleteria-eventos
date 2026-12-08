@@ -4,6 +4,8 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas so
 
 Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, web del organizador, composición y validación. Algunas cambian archivos que también cambian CU-09 y CU-10 (`repositorio_eventos.py`, `repositorio_eventos_postgresql.py`, `esquema.sql`, `cargar_demostracion.py` y `main.py`); conviene no tenerlas abiertas a la vez.
 
+**Integración conjunta.** T-11 agrega el método abstracto `listar_borradores` a `RepositorioEventos`, que ya usa la aplicación. Si se integrara sola, `RepositorioEventosPostgresql` quedaría incompleto y la aplicación fallaría al crearlo. Por eso T-11 y T-16 van en el mismo PR, con un commit por tarea, y antes de unirlo se comprueba que la aplicación arranca.
+
 ## Etapa 1: núcleo
 
 - [ ] T-01 Definir el rechazo del ingreso
@@ -78,7 +80,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Escenarios: 1, 4
       Depende de: ninguna
       Estimación: 0,1 h
-      Nota: operación `listar_borradores`, sin bloqueo.
+      Nota: operación `listar_borradores`, sin bloqueo. Se integra junto con T-16.
 
 - [ ] T-12 Implementar la consulta de borradores
       Archivos: `src/hexagono/aplicacion/servicio_consultar_borradores.py`
@@ -114,7 +116,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Escenarios: 1, 4
       Depende de: T-11
       Estimación: 0,25 h
-      Nota: eventos en estado `borrador` con sus localidades, sin `FOR UPDATE`.
+      Nota: eventos en estado `borrador` con sus localidades, sin `FOR UPDATE`. Se integra junto con T-11 y se comprueba que la aplicación arranca.
 
 - [ ] T-17 Crear la cuenta de demostración
       Archivos: `src/datos/cargar_demostracion.py`
