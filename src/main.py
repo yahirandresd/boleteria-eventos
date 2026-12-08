@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from adaptadores.entrada.periodico.reintentar_reembolsos import TareaReintentarReembolsos
 from adaptadores.entrada.periodico.vencer_reservas import TareaVencerReservas
 from adaptadores.entrada.web.cartelera import crear_router_cartelera
+from adaptadores.entrada.web.confirmaciones_pago import crear_router_confirmaciones_pago
 from adaptadores.entrada.web.demostracion import crear_router_demostracion
 from adaptadores.entrada.web.pago import crear_router_pago
 from adaptadores.entrada.web.publicacion_evento import crear_router_publicacion_evento
@@ -109,6 +110,7 @@ def crear_app() -> FastAPI:
     aplicacion.include_router(crear_router_reserva(reservar_boletas))
 
     aplicacion.include_router(crear_router_pago(pagar_reserva))
+    aplicacion.include_router(crear_router_confirmaciones_pago(procesar_resultado))
 
     registrar_evento = ServicioRegistrarEvento(
         crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
