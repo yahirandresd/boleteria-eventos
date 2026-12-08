@@ -14,6 +14,14 @@ class RepositorioPagos(ABC):
         """Busca el pago asociado a la referencia, si existe."""
         raise NotImplementedError
 
+    def obtener_ultimo_intento(self, identificador_reserva: str) -> Pago | None:
+        """Devuelve el intento más reciente, sin filtrar por estado, o None si no existe.
+
+        Ordena por hora de creación descendente y, en caso de empate, por número
+        de intento descendente.
+        """
+        raise NotImplementedError
+
     @abstractmethod
     def listar_referencias_reembolso_pendiente(self) -> list[str]:
         """Lista referencias que pueden recuperarse tras un reinicio."""
