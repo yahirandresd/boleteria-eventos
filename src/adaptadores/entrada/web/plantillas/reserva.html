@@ -74,12 +74,14 @@
                 {% set campo_evento %}
                     <div class="campo">
                         <label for="identificador_evento">Código del evento</label>
-                        {% if datos.identificador_evento %}
-                        {# Llega lleno desde el detalle (o al volver con un error): se envía, pero no se edita. #}
+                        {# Solo se bloquea si el código llegó desde el botón «Reservar» del detalle (marca desde_detalle=1).
+                           El formulario no tiene action, así que el POST conserva esa marca y un rechazo la mantiene.
+                           Si el comprador escribió el código, sigue editable aunque haya un error, para que lo corrija. #}
+                        {% if datos.identificador_evento and request is defined and request.query_params.get('desde_detalle') == '1' %}
                         <input id="identificador_evento" name="identificador_evento" value="{{ datos.identificador_evento }}" required readonly autocomplete="off">
                         <span class="ayuda">Para cambiar de evento, vuelve a la <a href="{{ url_for('cartelera') }}">cartelera</a>.</span>
                         {% else %}
-                        <input id="identificador_evento" name="identificador_evento" value="" required autocomplete="off">
+                        <input id="identificador_evento" name="identificador_evento" value="{{ datos.identificador_evento or '' }}" required autocomplete="off">
                         <span class="ayuda">Aparece en el detalle del evento.</span>
                         {% endif %}
                     </div>
