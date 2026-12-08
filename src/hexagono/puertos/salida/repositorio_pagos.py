@@ -14,6 +14,14 @@ class RepositorioPagos(ABC):
         """Busca el pago asociado a la referencia, si existe."""
         raise NotImplementedError
 
+    def obtener_ultimo_intento(self, identificador_reserva: str) -> Pago | None:
+        """Devuelve el intento más reciente, sin filtrar por estado, o None si no existe.
+
+        Ordena por hora de creación descendente y, en caso de empate, por número
+        de intento descendente.
+        """
+        raise NotImplementedError
+
     @abstractmethod
     def listar_por_evento(self, identificador_evento: str) -> list[Pago]:
         """Lista los pagos aprobados y pendientes de las reservas del evento."""
