@@ -53,7 +53,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Depende de: T-04, T-05
       Estimación: 0,1 h
 
-- [ ] T-07 Agregar la actualización al repositorio de eventos
+- [x] T-07 Agregar la actualización al repositorio de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1–5, 11
       Depende de: ninguna

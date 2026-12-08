@@ -28,3 +28,8 @@ class RepositorioEventos(ABC):
     def actualizar_estado(self, evento: Evento) -> None:
         """Guarda el estado de un evento existente en la transaccion actual."""
         raise NotImplementedError
+
+    @abstractmethod
+    def actualizar(self, evento: Evento) -> None:
+        """Guarda nombre, lugar e inicio de un evento existente y reemplaza todas sus localidades en la transaccion actual."""
+        raise NotImplementedError
