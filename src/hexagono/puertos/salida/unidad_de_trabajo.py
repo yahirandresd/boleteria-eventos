@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from hexagono.puertos.salida.repositorio_eventos import RepositorioEventos
+    from hexagono.puertos.salida.repositorio_notificaciones import RepositorioNotificaciones
     from hexagono.puertos.salida.repositorio_pagos import RepositorioPagos
     from hexagono.puertos.salida.repositorio_reservas import RepositorioReservas
 
@@ -14,6 +15,7 @@ class UnidadDeTrabajo(ABC):
     eventos: RepositorioEventos
     reservas: RepositorioReservas
     pagos: RepositorioPagos
+    notificaciones: RepositorioNotificaciones
 
     @abstractmethod
     def __enter__(self) -> UnidadDeTrabajo:

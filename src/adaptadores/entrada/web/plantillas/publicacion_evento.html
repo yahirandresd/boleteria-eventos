@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_macros.html" import mensaje, flecha %}
+{% set seccion = "organizador" %}
+
+{#  CU-02 T-09. Mismos nombres que la plantilla de la rama feat/cu02-t09-plantilla-publicacion. Contexto:
+      resultado: ResultadoPublicacionEvento (identificador_evento, nombre, estado)  → escenario 1
+      error:     mensaje del rechazo que arma la ruta de T-10                      → escenarios 3 a 6
+    Sin formulario: se publica con el botón «Publicar» del resultado del registro (T-11).
+    Rutas fijas propuestas, porque T-13 y T-10 todavía no existen: /registro-evento y /publicacion-evento. #}
+
+{% block titulo %}{% if resultado is defined and resultado is not none %}Evento publicado{% elif error is defined and error %}No se pudo publicar{% else %}Publicar evento{% endif %}{% endblock %}
+
+{% block escena %}
+{% if resultado is defined and resultado is not none %}
+<span class="chip">Venta abierta</span>
+<h1>Evento publicado</h1>
+<p class="bajada">«{{ resultado.nombre }}» ya aparece en la cartelera y se pueden reservar boletas.</p>
+<div class="acciones mt-m">
+    <a class="boton sobre-campo con-flecha" href="{{ url_for('cartelera') }}">Ver la cartelera {{ flecha() }}</a>
+    <a class="boton claro" href="/registro-evento">Registrar otro evento</a>
+</div>
+{% elif error is defined and error %}
+<h1>No se pudo publicar</h1>
+<p class="bajada">El evento sigue como estaba: no se cambió nada.</p>
+{{ mensaje("error", "Publicación rechazada", error, "alert") }}
+<div class="acciones mt-m">
+    <a class="boton sobre-campo con-flecha" href="/registro-evento">Registrar un evento {{ flecha() }}</a>
+    <a class="boton claro" href="{{ url_for('cartelera') }}">Ver la cartelera</a>
+</div>
+{% else %}
+<h1>Publicar evento</h1>
+<p class="bajada">Se publica con el botón «Publicar» que aparece al registrar un evento.</p>
+<div class="acciones mt-m">
+    <a class="boton sobre-campo con-flecha" href="/registro-evento">Registrar un evento {{ flecha() }}</a>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block contenido %}
+{% if resultado is defined and resultado is not none %}
+<section class="panel resumen aparece" aria-labelledby="titulo-publicacion">
+    <div class="panel-in">
+        <div class="panel-cabeza"><h2 id="titulo-publicacion">Detalle de la publicación</h2><p class="sub">El aforo y el precio ya no se pueden cambiar.</p></div>
+        <dl>
+            <div class="par"><dt>Evento</dt><dd>{{ resultado.nombre }}</dd></div>
+            <div class="par"><dt>Estado</dt><dd><span class="etiqueta ok">{{ resultado.estado | capitalize }}</span></dd></div>
+            <div class="par bloque"><dt>Identificador del evento</dt><dd><span class="codigo">{{ resultado.identificador_evento }}</span></dd></div>
+        </dl>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -5,6 +5,12 @@ from sqlalchemy import Connection, Engine, RootTransaction
 from adaptadores.salida.persistencia.repositorio_eventos_postgresql import (
     RepositorioEventosPostgresql,
 )
+from adaptadores.salida.persistencia.repositorio_notificaciones_postgresql import (
+    RepositorioNotificacionesPostgresql,
+)
+from adaptadores.salida.persistencia.repositorio_pagos_postgresql import (
+    RepositorioPagosPostgresql,
+)
 from adaptadores.salida.persistencia.repositorio_reservas_postgresql import (
     RepositorioReservasPostgresql,
 )
@@ -14,9 +20,10 @@ from hexagono.puertos.salida.unidad_de_trabajo import UnidadDeTrabajo
 class UnidadDeTrabajoPostgresql(UnidadDeTrabajo):
     """Abre una transacción de PostgreSQL con SQLAlchemy Core (ADR-004, ADR-005).
 
-    Los repositorios de eventos y reservas comparten la conexión de la transacción: el
-    bloqueo de la fila del evento dura hasta que se confirma o se revierte. Cada uso
-    abre una unidad nueva con el motor que recibe de la configuración.
+    Los repositorios de eventos, reservas y pagos comparten la conexión de la transacción:
+    el bloqueo de la fila del evento dura hasta que se confirma o se revierte, y el pago se
+    guarda junto con el estado de la reserva. Cada uso abre una unidad nueva con el motor
+    que recibe de la configuración.
     """
 
     def __init__(self, motor: Engine) -> None:
@@ -33,6 +40,8 @@ class UnidadDeTrabajoPostgresql(UnidadDeTrabajo):
             self._transaccion = self._conexion.begin()
             self.eventos = RepositorioEventosPostgresql(self._conexion)
             self.reservas = RepositorioReservasPostgresql(self._conexion)
+            self.pagos = RepositorioPagosPostgresql(self._conexion)
+            self.notificaciones = RepositorioNotificacionesPostgresql(self._conexion)
         except BaseException:
             # Si la preparación falla, Python no llama a __exit__: se devuelve aquí la
             # conexión al pool y la excepción original sigue su camino.

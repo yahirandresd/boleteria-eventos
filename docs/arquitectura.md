@@ -40,27 +40,31 @@ Dos personas usan el sistema: el comprador y el organizador. Se relaciona con tr
 
 ## 5. Vistas (4+1)
 
-[Lógica](vistas/01-logica.md) | [Desarrollo](vistas/03-desarrollo.md) | Procesos y física: pendientes (iteración 1)
+[Lógica](vistas/01-logica.md) | [Procesos](vistas/02-procesos.md) | [Desarrollo](vistas/03-desarrollo.md) | [Física](vistas/04-fisica.md)
 
-Escenarios (+1): pendientes (iteración 1). Inventario en [drivers.md](drivers.md#6-escenarios-1).
+El [inventario de escenarios (+1)](drivers.md#6-escenarios-1) enlaza los diagramas de secuencia integrados e indica cuáles faltan.
+
+Las dos vistas y los seis diagramas registrados en los issues #234 a #241 forman parte del cierre documental de la Iteración 0. Su seguimiento está en el [hito de Iteración 0](https://github.com/yahirandresd/boleteria-eventos/milestone/3) y sus estimaciones quedan fuera de la carga de la Iteración 2.
 
 ### Matriz de cobertura
 
+La marca ✓ indica que la vista documenta el elemento. Cuando una fila agrupa varios elementos, la celda identifica los que cubre esa vista.
+
 | Driver o ADR | Lógica | Desarrollo | Procesos | Física |
 |--------------|:------:|:----------:|:--------:|:------:|
-| CU-04 a CU-09 (primarios) | ✓ | ✓ | pendiente | |
+| CU-04 a CU-09 (primarios) | ✓ | ✓ | CU-04, CU-05 y CU-08. | |
 | EAC-01, EAC-02 | | ✓ | | |
-| EAC-03 | ✓ | ✓ | pendiente | |
+| EAC-03 | ✓ | ✓ | ✓ | |
 | EAC-04 | ✓ | ✓ | pendiente | |
-| EAC-05 | ✓ | ✓ | | |
+| EAC-05 | ✓ | ✓ | ✓ | |
 | EAC-06 | ✓ | ✓ | | |
 | EAC-07 | ✓ | ✓ | pendiente | |
 | RT-01, RT-04, RT-05 | | ✓ | | |
-| RT-02 | | ✓ | | pendiente |
-| RT-03 | ✓ | ✓ | | |
-| ADR-001, ADR-006, ADR-008, ADR-009, ADR-010 | ✓ | ✓ | pendiente | |
-| ADR-002, ADR-003, ADR-004, ADR-005, ADR-007 | | ✓ | | |
-| ADR-011 | | ✓ | | pendiente |
+| RT-02 | | ✓ | | ✓ |
+| RT-03 | ✓ | ✓ | ✓ | |
+| ADR-001, ADR-006, ADR-008, ADR-009, ADR-010 | ✓ | ✓ | ADR-001 y ADR-008. Flujo inmediato de ADR-006 implementado en CU-05. | ADR-001 |
+| ADR-002, ADR-003, ADR-004, ADR-005, ADR-007 | | ✓ | ADR-005 | ADR-002, ADR-003 y ADR-004 |
+| ADR-011 | | ✓ | | ✓ |
 
 RT-06, RN-01, RN-02 y RN-03 no tienen elemento en una vista: se verifican en los ADR y en el proceso.
 
@@ -80,7 +84,7 @@ RT-06, RN-01, RN-02 y RN-03 no tienen elemento en una vista: se verifican en los
 
 | ADR | Decisión | Estado | Drivers |
 |-----|----------|--------|---------|
-| [ADR-001](adr/ADR-001-estilo-arquitectonico.md) | Hexagonal | Propuesto | PA-01, RT-01, RT-04, EAC-01, EAC-02 |
+| [ADR-001](adr/ADR-001-estilo-arquitectonico.md) | Hexagonal | Aceptado | PA-01, RT-01, RT-04, EAC-01, EAC-02 |
 | [ADR-002](adr/ADR-002-backend-fastapi.md) | FastAPI | Propuesto | RT-01, RT-04, RT-05, RT-06, RN-01 |
 | [ADR-003](adr/ADR-003-frontend-jinja2.md) | Jinja2 | Propuesto | RT-05, RN-01 |
 | [ADR-004](adr/ADR-004-base-de-datos-postgresql.md) | PostgreSQL | Propuesto | RT-02, EAC-03, EAC-04, EAC-06, PA-03 |

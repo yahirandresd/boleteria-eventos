@@ -1,7 +1,8 @@
+import re
 from collections.abc import Callable
 
+from hexagono.aplicacion.elegibilidad_reserva import validar_cupo_y_limite
 from hexagono.dominio.comprador import Comprador
-from hexagono.dominio.estado_reserva import EstadoReserva
 from hexagono.dominio.reserva import Reserva
 from hexagono.dominio.tarifa import Tarifa
 from hexagono.dominio.tipo_publico import TipoPublico
@@ -14,6 +15,12 @@ from hexagono.puertos.salida.consulta_sia import ConsultaSia
 from hexagono.puertos.salida.generador_codigos import GeneradorCodigos
 from hexagono.puertos.salida.reloj import Reloj
 from hexagono.puertos.salida.unidad_de_trabajo import UnidadDeTrabajo
+
+
+# Formato de los datos del comprador (escenario 19 de la spec de CU-04).
+_DOCUMENTO = re.compile(r"[0-9]{5,12}")
+_CORREO = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+_CELULAR = re.compile(r"3[0-9]{9}")
 
 
 class ServicioReservarBoletas(ReservarBoletas):
@@ -45,6 +52,18 @@ class ServicioReservarBoletas(ReservarBoletas):
         if faltantes:
             raise ErrorReserva(f"Datos faltantes: {', '.join(faltantes)}.")
 
+        formato_invalido = [
+            f"{campo} ({regla})"
+            for campo, valor, patron, regla in (
+                ("documento", documento, _DOCUMENTO, "solo números, entre 5 y 12"),
+                ("correo", correo, _CORREO, "como nombre@dominio.com"),
+                ("celular", celular, _CELULAR, "10 dígitos que empiezan por 3"),
+            )
+            if not patron.fullmatch(valor)
+        ]
+        if formato_invalido:
+            raise ErrorReserva(f"Formato no válido: {', '.join(formato_invalido)}.")
+
         try:
             tipo_publico = self._consulta_sia.clasificar(documento)
         except ErrorConsultaSia as error:
@@ -63,24 +82,15 @@ class ServicioReservarBoletas(ReservarBoletas):
             if localidad is None:
                 raise ErrorReserva("La localidad no pertenece al evento.")
 
-            activas = [
-                reserva
-                for reserva in unidad.reservas.listar_por_evento(evento.identificador)
-                if reserva.estado == EstadoReserva.PAGADA or reserva.esta_vigente(ahora)
-            ]
-            if cantidad > localidad.cupo_disponible(activas, ahora):
-                raise ErrorReserva("No hay cupo suficiente en la localidad.")
-
-            del_comprador = [
-                reserva for reserva in activas if reserva.comprador.documento == documento
-            ]
-            if sum(reserva.cantidad for reserva in del_comprador) + cantidad > 4:
-                raise ErrorReserva("El documento supera el límite de 4 boletas en el evento.")
-
-            precio_primera = localidad.precio
-            aplica_descuento = tipo_publico != TipoPublico.GENERAL and not any(
-                reserva.descuento_aplicado for reserva in del_comprador
+            descuento_comprometido = validar_cupo_y_limite(
+                localidad,
+                cantidad,
+                documento,
+                unidad.reservas.listar_por_evento(evento.identificador),
+                ahora,
             )
+            precio_primera = localidad.precio
+            aplica_descuento = tipo_publico != TipoPublico.GENERAL and not descuento_comprometido
             if aplica_descuento:
                 precio_primera = Tarifa.calcular_precio(localidad.precio, tipo_publico)
 
