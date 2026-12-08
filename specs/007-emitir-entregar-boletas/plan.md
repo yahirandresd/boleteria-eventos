@@ -42,7 +42,7 @@ Rutas relativas a la estructura de la [vista de desarrollo](../../docs/vistas/03
 | Aplicación | `aplicacion/servicio_enviar_avisos.py`: `ServicioEnviarAvisos`. Arma cada mensaje según su tipo, lo envía por `ServicioMensajeria` y registra el intento. Entrega: nombre del evento y las boletas vigentes con su código y su QR. Compra incumplible: el contenido guardado por CU-06. Cancelación: el texto según el estado actual del pago, leído con `RepositorioPagos` (plan de CU-09). No envía notificaciones «descartadas» ni la entrega de una reserva anulada. | Carlos | 1, 7–9, 12 |
 | Salida | `puertos/salida/repositorio_boletas.py`: `RepositorioBoletas`. Agrega el juego de una reserva, dice si un código ya existe y lista las boletas vigentes de una reserva (`listar_vigentes_por_reserva`, la usan CU-09 y CU-11). | Carlos | 1, 4, 5, 7, 13 |
 | Salida | `puertos/salida/repositorio_solicitudes_emision.py`: `RepositorioSolicitudesEmision`. `registrar_pendiente` lo agrega Jesús en CU-06; CU-07 agrega listar las pendientes, leer una con su estado y marcarla `completada` o `descartada`. | Jesús y Carlos | 4, 13, 14 |
-| Salida | `RepositorioNotificaciones` (CU-06) agrega listar las notificaciones pendientes de una reserva y las de todas las reservas, y guardar el resultado de un intento (estado e intentos). El alta usa `guardar_si_no_existe`, que ya existe. | Carlos | 4, 7–9, 12 |
+| Salida | `RepositorioNotificaciones` (CU-06) agrega listar las notificaciones pendientes de una reserva y las de todas las reservas, tomar una pendiente para enviarla (`FOR UPDATE SKIP LOCKED`, ver «Flujo») y guardar el resultado de un intento (estado e intentos). El alta usa `guardar_si_no_existe`, que ya existe. | Carlos | 4, 7–9, 12 |
 | Salida | `UnidadDeTrabajo` agrega `boletas` y `solicitudes_emision`, para que se guarden en la misma transacción que la reserva y las notificaciones. | Carlos y Jesús | 1, 4, 13 |
 | Salida | `puertos/salida/generador_qr.py`: `GeneradorQr`, que recibe un código y devuelve el PNG del QR en Base64 puro. | Yahir | 1, 7 |
 | Salida | `puertos/salida/servicio_mensajeria.py`: `ServicioMensajeria`, que envía un mensaje (destinatario, asunto, texto e imágenes adjuntas) o lanza un error del núcleo si no pudo. `puertos/salida/mensaje.py`: DTO del mensaje. | Yahir | 1, 7–11 |
@@ -86,7 +86,16 @@ Sigue ESC-04 (PR #246).
 9. `EntregarBoletas.procesar_pendientes`: por cada solicitud de emisión `pendiente`, repite la emisión y el envío (pasos 1–8) (escenarios 13 y 14).
 10. `EnviarAvisos.procesar_pendientes`: por cada notificación `pendiente`, de cualquier tipo, vuelve a armar el mensaje y lo envía. Una entrega de una reserva anulada no se envía (escenario 12). Una entrega reenvía las mismas boletas, leídas con `listar_vigentes_por_reserva`, sin emitir otras (escenario 8). Al quinto intento fallido la deja en «atención manual» y no la vuelve a reintentar (escenario 9).
 
-Dos ciclos o una confirmación repetida que llegan a la vez se ordenan por el bloqueo del evento: el segundo encuentra la solicitud `completada` y no emite otra vez. El envío no bloquea el evento: si el primer envío y un ciclo coinciden, el comprador puede recibir el mismo mensaje dos veces, el costo que acepta ADR-010.
+Dos ciclos o una confirmación repetida que llegan a la vez se ordenan por el bloqueo del evento: el segundo encuentra la solicitud `completada` y no emite otra vez.
+
+**Un solo envío por aviso.** El envío no bloquea el evento, sino la fila de la notificación:
+
+- `EnviarAvisos` abre una transacción y toma la notificación pendiente con `SELECT ... FOR UPDATE SKIP LOCKED`. Si otra ejecución ya la tiene (el primer envío y un ciclo de la tarea periódica que coinciden), la salta sin enviar.
+- Con la fila tomada, vuelve a comprobar que sigue «pendiente», envía, registra el intento y confirma. Así el proveedor recibe una sola llamada y queda un solo intento registrado.
+- Si el proceso se detiene durante el envío, la transacción se revierte y la notificación sigue «pendiente» con sus intentos anteriores, así que el siguiente ciclo la retoma. Si se detuvo después de enviar y antes de confirmar, el comprador puede recibir el mismo mensaje dos veces: es el costo que acepta ADR-010.
+- La fila queda tomada solo mientras se envía ese aviso, sin el bloqueo del evento. Si CU-09 intenta descartar esa entrega al mismo tiempo, espera a que termine el envío y luego solo descarta las que siguen «pendientes».
+
+`RepositorioNotificaciones` agrega la operación que toma una notificación pendiente con ese bloqueo (Carlos).
 
 ## Datos
 
@@ -100,6 +109,7 @@ Dos ciclos o una confirmación repetida que llegan a la vez se ordenan por el bl
 - **Escenarios 1 y 2:** en PostgreSQL, 2 boletas por reserva con códigos distintos, valores 40000 y 40000 para el público general y 20000 y 40000 para estudiante. Leer cada QR y comprobar que devuelve su código.
 - **Escenarios 4 y 13–14:** tres confirmaciones de la misma aprobación y dos ciclos simultáneos de la tarea periódica: exactamente 2 boletas y 1 notificación. Para el 13, un generador de códigos de prueba que repite códigos ya emitidos; se configura solo en la copia de validación. Para la recuperación tras reinicio (acordada en el #8): detener la aplicación después de guardar el pago y antes de emitir, arrancarla de nuevo y comprobar que el ciclo emite las 2 boletas.
 - **Escenarios 7–9:** `MensajeriaArchivo` con `MENSAJERIA_FALLA=si`. Registrar los intentos y el paso a «atención manual» al quinto.
+- **Un solo envío:** dos ejecuciones simultáneas del mismo aviso pendiente, sin caída. Debe quedar una sola línea en `mensajes.jsonl` y un solo intento registrado.
 - **Escenarios 10 y 11:** cambiar `MENSAJERIA` de consola a archivo y registrar que `git diff` no muestra archivos de código ni del núcleo.
 - **Escenario 6:** revisar los 6 códigos y el generador.
 - **Escenario 12:** anular la reserva y comprobar que el reintento no escribe en el archivo.
