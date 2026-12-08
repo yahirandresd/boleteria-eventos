@@ -50,9 +50,15 @@ async def _ejecutar_periodicamente(
 def crear_app() -> FastAPI:
     adaptadores = cargar_adaptadores()
     pasarela = cargar_pasarela_pago(adaptadores.motor)
+    reembolsar_pago = ServicioReembolsarPago(
+        adaptadores.crear_unidad_de_trabajo,
+        pasarela,
+        BloqueoReembolsoPostgresql(adaptadores.motor),
+    )
     procesar_resultado = ServicioProcesarResultadoPago(
         crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
         reloj=adaptadores.reloj,
+        reembolsar=reembolsar_pago.ejecutar,
     )
     pagar_reserva = ServicioPagarReserva(
         crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
@@ -76,11 +82,6 @@ def crear_app() -> FastAPI:
         reloj=adaptadores.reloj,
     )
     tarea_vencimiento = TareaVencerReservas(vencer_reservas)
-    reembolsar_pago = ServicioReembolsarPago(
-        adaptadores.crear_unidad_de_trabajo,
-        pasarela,
-        BloqueoReembolsoPostgresql(adaptadores.motor),
-    )
     tarea_reembolsos = TareaReintentarReembolsos(
         adaptadores.crear_unidad_de_trabajo, reembolsar_pago
     )
