@@ -14,7 +14,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas co
   - Archivos: `src/hexagono/puertos/salida/` (pagos, notificaciones y unidad de trabajo), sus adaptadores PostgreSQL, `src/datos/esquema.sql`.
   - Escenarios: 3, 6, 9 y 10. Guardar intentos y estado de devolución. Persistir el aviso por referencia y tipo en la misma transacción que determina el reembolso. Coordinar el contrato de notificaciones con CU-07.
   - Depende de: T-01.
-- [ ] T-04 Aplicar confirmaciones e integrar la emisión de compras viables (2 h)
+- [x] T-04 Aplicar confirmaciones e integrar la emisión de compras viables (2 h)
   - Archivos: `src/hexagono/aplicacion/servicio_procesar_resultado_pago.py` y DTO del puerto de entrada si lo requiere el resultado.
   - Escenarios: 1–5 y 7–10. Ignorar referencias desconocidas, releer estados tras bloquear el evento y aplicar el primer resultado salvo la devolución por aprobación tras rechazo. Coordinar la emisión recuperable mediante EntregarBoletas.
   - Depende de: T-01 a T-03. Acordar el punto de integración con CU-07 antes de cerrar la emisión.

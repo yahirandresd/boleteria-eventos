@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from hexagono.puertos.salida.repositorio_notificaciones import RepositorioNotificaciones
     from hexagono.puertos.salida.repositorio_pagos import RepositorioPagos
     from hexagono.puertos.salida.repositorio_reservas import RepositorioReservas
+    from hexagono.puertos.salida.repositorio_solicitudes_emision import RepositorioSolicitudesEmision
 
 
 class UnidadDeTrabajo(ABC):
@@ -16,6 +17,7 @@ class UnidadDeTrabajo(ABC):
     reservas: RepositorioReservas
     pagos: RepositorioPagos
     notificaciones: RepositorioNotificaciones
+    solicitudes_emision: RepositorioSolicitudesEmision
 
     @abstractmethod
     def __enter__(self) -> UnidadDeTrabajo:

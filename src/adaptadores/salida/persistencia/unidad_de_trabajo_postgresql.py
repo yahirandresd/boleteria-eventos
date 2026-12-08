@@ -14,6 +14,9 @@ from adaptadores.salida.persistencia.repositorio_pagos_postgresql import (
 from adaptadores.salida.persistencia.repositorio_reservas_postgresql import (
     RepositorioReservasPostgresql,
 )
+from adaptadores.salida.persistencia.repositorio_solicitudes_emision_postgresql import (
+    RepositorioSolicitudesEmisionPostgresql,
+)
 from hexagono.puertos.salida.unidad_de_trabajo import UnidadDeTrabajo
 
 
@@ -42,6 +45,7 @@ class UnidadDeTrabajoPostgresql(UnidadDeTrabajo):
             self.reservas = RepositorioReservasPostgresql(self._conexion)
             self.pagos = RepositorioPagosPostgresql(self._conexion)
             self.notificaciones = RepositorioNotificacionesPostgresql(self._conexion)
+            self.solicitudes_emision = RepositorioSolicitudesEmisionPostgresql(self._conexion)
         except BaseException:
             # Si la preparación falla, Python no llama a __exit__: se devuelve aquí la
             # conexión al pool y la excepción original sigue su camino.
