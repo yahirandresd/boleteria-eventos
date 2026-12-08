@@ -1,6 +1,10 @@
 from collections.abc import Callable
 
+from hexagono.aplicacion.elegibilidad_reserva import compra_tardia_viable
 from hexagono.dominio.estado_pago import EstadoPago
+from hexagono.dominio.notificacion import Notificacion
+from hexagono.dominio.pago import Pago
+from hexagono.dominio.reserva import Reserva
 from hexagono.errores.error_pago import ErrorPago
 from hexagono.puertos.entrada.procesar_resultado_pago import ProcesarResultadoPago
 from hexagono.puertos.entrada.resultado_procesar_pago import ResultadoProcesarPago
@@ -22,12 +26,12 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
 
     def ejecutar(self, solicitud: SolicitudProcesarResultadoPago) -> ResultadoProcesarPago:
         if solicitud.resultado not in (EstadoPago.APROBADO.value, EstadoPago.RECHAZADO.value):
-            raise ErrorPago("El resultado inmediato debe ser aprobado o rechazado.")
+            raise ErrorPago("El resultado debe ser aprobado o rechazado.")
 
         with self._crear_unidad_de_trabajo() as unidad:
             pago = unidad.pagos.obtener_por_referencia(solicitud.referencia)
             if pago is None:
-                raise ErrorPago("No existe un pago con esa referencia.")
+                return ResultadoProcesarPago(estado=None)
 
             reserva = unidad.reservas.obtener_por_identificador(pago.identificador_reserva)
             if reserva is None:
@@ -40,7 +44,12 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
             # Leer de nuevo tras el bloqueo para ver lo confirmado por otra transacción.
             pago = unidad.pagos.obtener_por_referencia(solicitud.referencia)
             if pago is None:
-                raise ErrorPago("No existe un pago con esa referencia.")
+                return ResultadoProcesarPago(estado=None)
+            if (
+                pago.estado == EstadoPago.RECHAZADO
+                and solicitud.resultado == EstadoPago.APROBADO.value
+            ):
+                return self._registrar_reembolso(unidad, pago, reserva)
             if pago.estado != EstadoPago.PENDIENTE:
                 return ResultadoProcesarPago(estado=pago.estado.value)
 
@@ -52,7 +61,15 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
                 if reserva is None:
                     raise ErrorPago("No existe la reserva del pago.")
                 if not reserva.esta_vigente(ahora) or not evento.esta_a_la_venta(ahora):
-                    return ResultadoProcesarPago(estado=pago.estado.value)
+                    if compra_tardia_viable(
+                        reserva,
+                        evento,
+                        unidad.reservas.listar_por_evento(evento.identificador),
+                        ahora,
+                    ):
+                        # La aprobación tardía viable requiere la emisión recuperable de CU-07.
+                        return ResultadoProcesarPago(estado=pago.estado.value)
+                    return self._registrar_reembolso(unidad, pago, reserva)
 
                 reserva.marcar_pagada(ahora)
                 pago.aprobar(ahora)
@@ -61,3 +78,21 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
             unidad.pagos.actualizar(pago)
             unidad.confirmar()
             return ResultadoProcesarPago(estado=pago.estado.value)
+
+    @staticmethod
+    def _registrar_reembolso(
+        unidad: UnidadDeTrabajo, pago: Pago, reserva: Reserva
+    ) -> ResultadoProcesarPago:
+        pago.marcar_reembolso_pendiente()
+        unidad.pagos.actualizar(pago)
+        unidad.notificaciones.guardar_si_no_existe(
+            Notificacion(
+                tipo="compra_incumplible",
+                identificador_reserva=reserva.identificador,
+                referencia_pago=pago.referencia,
+                destinatario=reserva.comprador.correo,
+                contenido="La compra no se puede cumplir. El reembolso está en trámite.",
+            )
+        )
+        unidad.confirmar()
+        return ResultadoProcesarPago(estado=pago.estado.value)
