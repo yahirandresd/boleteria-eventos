@@ -92,7 +92,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 3: web del organizador
 
-- [ ] T-12 Compartir la lectura de las filas de localidades
+- [x] T-12 Compartir la lectura de las filas de localidades
       Archivos: `src/adaptadores/entrada/web/formulario_localidades.py`
       Escenarios: 2–4, 8
       Depende de: ninguna
