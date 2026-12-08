@@ -61,8 +61,8 @@ Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos sim
 | `ConsultarCartelera` | CU-03 | `RepositorioEventos`, `RepositorioReservas`, `Reloj` |
 | `ReservarBoletas` | CU-04 | `RepositorioEventos`, `RepositorioReservas`, `ConsultaSia`, `UnidadDeTrabajo`, `GeneradorCodigos`, `Reloj` |
 | `PagarReserva` | CU-05 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `PasarelaPago`, `UnidadDeTrabajo`, `GeneradorCodigos`, `Reloj` |
-| `ProcesarResultadoPago` | CU-06 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioNotificaciones`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
-| `EntregarBoletas` | CU-07 | `RepositorioBoletas`, `RepositorioNotificaciones`, `GeneradorCodigos`, `GeneradorQr`, `ServicioMensajeria`, `UnidadDeTrabajo` |
+| `ProcesarResultadoPago` | CU-06 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioNotificaciones`, `PasarelaPago`, `RepositorioSolicitudesEmision`, `UnidadDeTrabajo`, `Reloj` |
+| `EntregarBoletas` | CU-07 | `RepositorioBoletas`, `RepositorioNotificaciones`, `GeneradorCodigos`, `GeneradorQr`, `ServicioMensajeria`, `RepositorioSolicitudesEmision`, `UnidadDeTrabajo` |
 | `VencerReservas` | CU-08 | `RepositorioReservas`, `UnidadDeTrabajo`, `Reloj` |
 | `CancelarEvento` | CU-09 | `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `PasarelaPago`, `UnidadDeTrabajo`, `Reloj` |
 | `EditarEvento` | CU-10 | `RepositorioEventos`, `UnidadDeTrabajo` |
@@ -72,11 +72,13 @@ Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos sim
 
 Para aplicar una respuesta inmediata de la pasarela, `PagarReserva` invoca `ProcesarResultadoPago` (puerto de entrada), como establece [ADR-006](../adr/ADR-006-integracion-pasarelas.md). El adaptador web de confirmaciones usa ese mismo puerto para los resultados posteriores.
 
+Al aprobar una compra viable, CU-06 registra la solicitud pendiente en la misma `UnidadDeTrabajo` que guarda el pago aprobado y la reserva pagada. `RepositorioSolicitudesEmision.registrar_pendiente(identificador_reserva, referencia_pago)` conserva una sola solicitud por reserva en PostgreSQL. CU-07 recupera las pendientes después de reiniciar, vuelve a leer la reserva bajo el bloqueo del evento y confirma las boletas, el aviso y la finalización de la solicitud en una sola transacción. Si la reserva está anulada, descarta la solicitud.
+
 ### Puertos de salida y adaptadores
 
 | Puerto de salida | Adaptadores | ADR |
 |------------------|-------------|-----|
-| `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `RepositorioOrganizadores` | Un repositorio PostgreSQL por puerto | ADR-004, ADR-005 |
+| `RepositorioEventos`, `RepositorioReservas`, `RepositorioPagos`, `RepositorioBoletas`, `RepositorioNotificaciones`, `RepositorioSolicitudesEmision`, `RepositorioOrganizadores` | Un repositorio PostgreSQL por puerto | ADR-004, ADR-005 |
 | `UnidadDeTrabajo` | `UnidadDeTrabajoPostgresql` | ADR-005 |
 | `PasarelaPago` | `PasarelaInmediata`, `PasarelaDiferida`, `EnrutadorPasarelas` | ADR-006 |
 | `ServicioMensajeria` | `MensajeriaConsola`, `MensajeriaArchivo` | ADR-007, ADR-010 |
