@@ -5,6 +5,9 @@ from sqlalchemy import Connection, Engine, RootTransaction
 from adaptadores.salida.persistencia.repositorio_eventos_postgresql import (
     RepositorioEventosPostgresql,
 )
+from adaptadores.salida.persistencia.repositorio_notificaciones_postgresql import (
+    RepositorioNotificacionesPostgresql,
+)
 from adaptadores.salida.persistencia.repositorio_pagos_postgresql import (
     RepositorioPagosPostgresql,
 )
@@ -38,6 +41,7 @@ class UnidadDeTrabajoPostgresql(UnidadDeTrabajo):
             self.eventos = RepositorioEventosPostgresql(self._conexion)
             self.reservas = RepositorioReservasPostgresql(self._conexion)
             self.pagos = RepositorioPagosPostgresql(self._conexion)
+            self.notificaciones = RepositorioNotificacionesPostgresql(self._conexion)
         except BaseException:
             # Si la preparación falla, Python no llama a __exit__: se devuelve aquí la
             # conexión al pool y la excepción original sigue su camino.

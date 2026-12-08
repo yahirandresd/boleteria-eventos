@@ -10,7 +10,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas co
   - Archivos: `src/hexagono/aplicacion/servicio_reservar_boletas.py` y `src/hexagono/aplicacion/elegibilidad_reserva.py`.
   - Escenarios: 2 y 3. Volver a evaluar bajo bloqueo del evento, excluir la propia reserva cuando corresponda y conservar las reglas de CU-04.
   - Depende de: CU-04 integrado.
-- [ ] T-03 Persistir reembolsos pendientes y avisos únicos (2 h)
+- [x] T-03 Persistir reembolsos pendientes y avisos únicos (2 h)
   - Archivos: `src/hexagono/puertos/salida/` (pagos, notificaciones y unidad de trabajo), sus adaptadores PostgreSQL, `src/datos/esquema.sql`.
   - Escenarios: 3, 6, 9 y 10. Guardar intentos y estado de devolución. Persistir el aviso por referencia y tipo en la misma transacción que determina el reembolso. Coordinar el contrato de notificaciones con CU-07.
   - Depende de: T-01.

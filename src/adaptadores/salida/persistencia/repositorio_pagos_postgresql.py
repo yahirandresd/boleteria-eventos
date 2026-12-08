@@ -16,6 +16,7 @@ _pagos = table(
     column("creacion"),
     column("estado"),
     column("respuesta_pasarela"),
+    column("intentos_reembolso"),
 )
 
 # Índice único parcial de src/datos/esquema.sql: un solo pago pendiente por reserva.
@@ -60,6 +61,7 @@ class RepositorioPagosPostgresql(RepositorioPagos):
                     creacion=pago.creacion,
                     estado=pago.estado.value,
                     respuesta_pasarela=pago.respuesta_pasarela,
+                    intentos_reembolso=pago.intentos_reembolso,
                 )
             )
         except IntegrityError as error:
@@ -71,7 +73,7 @@ class RepositorioPagosPostgresql(RepositorioPagos):
             raise
 
     def actualizar(self, pago: Pago) -> None:
-        # Solo cambian el estado y la hora de respuesta de la pasarela: la reserva, la
+        # Se actualizan el estado, la hora de respuesta y los intentos de reembolso. La
         # referencia, el valor y la creación del pago no cambian después de guardarlo.
         self._conexion.execute(
             update(_pagos)
@@ -79,6 +81,7 @@ class RepositorioPagosPostgresql(RepositorioPagos):
             .values(
                 estado=pago.estado.value,
                 respuesta_pasarela=pago.respuesta_pasarela,
+                intentos_reembolso=pago.intentos_reembolso,
             )
         )
 
@@ -95,6 +98,7 @@ class RepositorioPagosPostgresql(RepositorioPagos):
             creacion=fila.creacion,
             estado=EstadoPago(fila.estado),
             respuesta_pasarela=fila.respuesta_pasarela,
+            intentos_reembolso=fila.intentos_reembolso,
         )
 
     @staticmethod

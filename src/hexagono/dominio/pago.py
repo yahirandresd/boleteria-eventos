@@ -13,6 +13,7 @@ class Pago:
     creacion: datetime
     estado: EstadoPago = EstadoPago.PENDIENTE
     respuesta_pasarela: datetime | None = None
+    intentos_reembolso: int = 0
 
     def aprobar(self, ahora: datetime) -> None:
         self._registrar_respuesta(EstadoPago.APROBADO, ahora)
@@ -34,6 +35,12 @@ class Pago:
         if self.estado != EstadoPago.REEMBOLSO_PENDIENTE:
             raise ValueError("El pago no tiene un reembolso pendiente.")
         self.estado = EstadoPago.REEMBOLSADO
+
+    def registrar_intento_reembolso(self) -> None:
+        """Cuenta un intento de devolución mientras el reembolso está pendiente."""
+        if self.estado != EstadoPago.REEMBOLSO_PENDIENTE:
+            raise ValueError("El pago no tiene un reembolso pendiente.")
+        self.intentos_reembolso += 1
 
 
     def _registrar_respuesta(self, estado: EstadoPago, ahora: datetime) -> None:
