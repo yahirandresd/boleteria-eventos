@@ -47,7 +47,7 @@ Ciclo de vida del Pago:
 |--------|----------------------|
 | pendiente | aprobado, rechazado, reembolso_pendiente |
 | aprobado | reembolso_pendiente |
-| rechazado | (final) |
+| rechazado | reembolso_pendiente (solo si después se confirma el cobro de la misma referencia) |
 | reembolso_pendiente | reembolsado |
 | reembolsado | (final) |
 
