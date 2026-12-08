@@ -3,7 +3,7 @@
 Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas corresponden a **jesucr1st0**, **iteración 2**. Estimación total: **12 h**. Las dependencias externas se usan para integrar y validar cada caso sin duplicar su implementación.
 
 - [ ] T-01 Modelar las transiciones de pago y reserva (1 h)
-  - Archivos: `src/hexagono/dominio/pago.py`, `src/hexagono/dominio/reserva.py`.
+  - Archivos: `src/hexagono/dominio/pago.py`, `src/hexagono/dominio/reserva.py` y `docs/vistas/01-logica.md`. La vista lógica debe reflejar que un pago rechazado puede pasar a `reembolso_pendiente` solo si luego se confirma el cobro de la misma referencia (escenario 9).
   - Escenarios: 2, 3, 6, 9 y 10. Permitir el pago tardío de una reserva vencida solo en el flujo viable. Registrar reembolso pendiente y confirmado, incluido el cobro aprobado tras un rechazo.
   - Depende de: CU-05 y CU-08 integrados.
 - [ ] T-02 Reutilizar las reglas de cupo, límite y descuento para una aprobación tardía (1,5 h)
@@ -28,5 +28,5 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas co
   - Depende de: T-04 y T-05.
 - [ ] T-07 Ejecutar y documentar la validación manual (2,5 h)
   - Archivos: `specs/006-procesar-resultado-pago/validacion.md` y datos de demostración si hacen falta.
-  - Escenarios: 1–10. Comprobar estados y cantidades de boletas, avisos y devoluciones en PostgreSQL. Incluir confirmaciones repetidas, reembolso aplicado con respuesta perdida, reinicio y reintento sin segundo desembolso, y verificar que el pago inmediato de CU-05 sigue funcionando.
+  - Escenarios: 1–10. Comprobar estados y cantidades de boletas, avisos y devoluciones en PostgreSQL. Incluir confirmaciones repetidas, reembolso aplicado con respuesta perdida, reinicio y reintento sin segundo desembolso, y verificar que el pago inmediato de CU-05 sigue funcionando. Con CU-07, simular una caída después de guardar el pago aprobado y antes de emitir las boletas. Al recuperar el proceso, comprobar que se emiten exactamente las dos boletas de la compra y que repetir la confirmación no crea otras.
   - Depende de: T-06. CU-07 habilita la emisión de punta a punta. Para los casos de cancelación, preparar una reserva anulada o usar CU-09 una vez disponible.
