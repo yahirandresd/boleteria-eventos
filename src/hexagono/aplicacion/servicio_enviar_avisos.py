@@ -87,7 +87,7 @@ class ServicioEnviarAvisos(EnviarAvisos):
                 ),
             )
 
-        if aviso.tipo != "entrega" or reserva.estado == EstadoReserva.ANULADA:
+        if aviso.tipo != "entrega" or reserva.estado != EstadoReserva.PAGADA:
             return None
 
         boletas = unidad.boletas.listar_vigentes_por_reserva(reserva.identificador)
