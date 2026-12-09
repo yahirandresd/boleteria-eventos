@@ -1,43 +1,71 @@
 {% extends "base.html" %}
-{% from "_macros.html" import mensaje, flecha %}
+{% from "_macros.html" import mensaje, flecha, bloque_fecha, icono, ilustracion_vacio %}
 {% set seccion = "organizador" %}
 
-{#  CU-02 T-09. Mismos nombres que la plantilla de la rama feat/cu02-t09-plantilla-publicacion. Contexto:
-      resultado: ResultadoPublicacionEvento (identificador_evento, nombre, estado)  → escenario 1
-      error:     mensaje del rechazo que arma la ruta de T-10                      → escenarios 3 a 6
-    Sin formulario: se publica con el botón «Publicar» del resultado del registro (T-11).
-    Rutas fijas propuestas, porque T-13 y T-10 todavía no existen: /registro-evento y /publicacion-evento. #}
+{#  CU-02 T-09, con la lista de borradores de CU-12 T-21. Contexto (la ruta es CU-12 T-22):
+      borradores: los eventos en borrador de ConsultarBorradores (lista de ResultadoRegistroEvento:
+                  identificador_evento, nombre, fecha, hora_inicio, lugar, estado, localidades).
+                  También se acepta el ResultadoBorradores completo.
+      resultado:  ResultadoPublicacionEvento (identificador_evento, nombre, estado) → escenario 1 de CU-02
+      error:      mensaje del rechazo de la publicación                          → escenarios 3 a 6 de CU-02
+    Después de publicar o de un rechazo, la ruta vuelve a mandar «borradores», así que la lista no se pierde.
+    Cada borrador publica con un POST a /publicacion-evento (identificador_evento oculto).
+    «Cerrar sesión» es un POST a /salida (CU-12 T-20).
+    La zona .publicacion-acciones de cada fila recibe después «Editar» (CU-10 T-16) y «Cancelar» (CU-09 T-22).
+    Los estilos propios de esta pantalla van en el bloque <style> de abajo, con el prefijo «publicacion-». #}
 
-{% block titulo %}{% if resultado is defined and resultado is not none %}Evento publicado{% elif error is defined and error %}No se pudo publicar{% else %}Publicar evento{% endif %}{% endblock %}
+{% set hay_resultado = resultado is defined and resultado is not none %}
+{% set hay_error = error is defined and error %}
+{% if borradores is defined and borradores is not none %}
+{% set lista = borradores.borradores if borradores.borradores is defined else borradores %}
+{% else %}
+{% set lista = [] %}
+{% endif %}
+
+{% block titulo %}{% if hay_resultado %}Evento publicado{% elif hay_error %}No se pudo publicar{% else %}Publicación de eventos{% endif %}{% endblock %}
 
 {% block escena %}
-{% if resultado is defined and resultado is not none %}
+{% if hay_resultado %}
 <span class="chip">Venta abierta</span>
 <h1>Evento publicado</h1>
 <p class="bajada">«{{ resultado.nombre }}» ya aparece en la cartelera y se pueden reservar boletas.</p>
-<div class="acciones mt-m">
-    <a class="boton sobre-campo con-flecha" href="{{ url_for('cartelera') }}">Ver la cartelera {{ flecha() }}</a>
-    <a class="boton claro" href="/registro-evento">Registrar otro evento</a>
-</div>
-{% elif error is defined and error %}
+{% elif hay_error %}
 <h1>No se pudo publicar</h1>
 <p class="bajada">El evento sigue como estaba: no se cambió nada.</p>
 {{ mensaje("error", "Publicación rechazada", error, "alert") }}
-<div class="acciones mt-m">
-    <a class="boton sobre-campo con-flecha" href="/registro-evento">Registrar un evento {{ flecha() }}</a>
-    <a class="boton claro" href="{{ url_for('cartelera') }}">Ver la cartelera</a>
-</div>
 {% else %}
-<h1>Publicar evento</h1>
-<p class="bajada">Se publica con el botón «Publicar» que aparece al registrar un evento.</p>
-<div class="acciones mt-m">
-    <a class="boton sobre-campo con-flecha" href="/registro-evento">Registrar un evento {{ flecha() }}</a>
-</div>
+<span class="chip cerrada">Organizador</span>
+<h1>Publicación de eventos</h1>
+<p class="bajada">Los eventos en borrador no aparecen en la cartelera hasta que los publicas.</p>
 {% endif %}
+<div class="acciones mt-m">
+    {% if hay_resultado %}
+    <a class="boton sobre-campo con-flecha" href="{{ url_for('cartelera') }}">Ver la cartelera {{ flecha() }}</a>
+    <a class="boton claro" href="/registro-evento">Registrar un evento</a>
+    {% else %}
+    <a class="boton sobre-campo con-flecha" href="/registro-evento">Registrar un evento {{ flecha() }}</a>
+    {% endif %}
+    {# usuario_sesion: el usuario de SesionOrganizador; lo pasa la ruta desde CU-12 T-22. Sin él no se muestra la salida. #}
+    {% if usuario_sesion is defined and usuario_sesion %}
+    <form method="post" action="/salida" class="publicacion-salida">
+        <button type="submit" class="boton claro">Cerrar sesión</button>
+    </form>
+    {% endif %}
+</div>
 {% endblock %}
 
 {% block contenido %}
-{% if resultado is defined and resultado is not none %}
+<style>
+    .publicacion-salida { margin: 0; }
+    .publicacion-acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
+    .publicacion-acciones form { margin: 0; }
+    .publicacion-lista + .publicacion-lista, .resumen + .publicacion-lista { margin-top: 1.5rem; }
+    @media (max-width: 48rem) {
+      .publicacion-acciones { grid-column: 1 / -1; }
+      .publicacion-acciones > *, .publicacion-acciones .boton { flex: 1 1 auto; width: 100%; justify-content: center; }
+    }
+</style>
+{% if hay_resultado %}
 <section class="panel resumen aparece" aria-labelledby="titulo-publicacion">
     <div class="panel-in">
         <div class="panel-cabeza"><h2 id="titulo-publicacion">Detalle de la publicación</h2><p class="sub">El aforo y el precio ya no se pueden cambiar.</p></div>
@@ -49,4 +77,37 @@
     </div>
 </section>
 {% endif %}
+
+<section class="panel aparece publicacion-lista" aria-labelledby="titulo-borradores">
+    <div class="panel-in cabeza-lista"><div class="panel-cabeza"><h2 id="titulo-borradores">Eventos en borrador</h2>
+        <p class="sub">{% if lista %}{{ lista | length }} {{ "evento" if lista | length == 1 else "eventos" }} sin publicar.{% else %}No tienes eventos sin publicar.{% endif %}</p></div></div>
+    {% if lista %}
+    <ul class="eventos">
+        {% for borrador in lista %}
+        <li class="evento">
+            {{ bloque_fecha(borrador.fecha | string) }}
+            <div>
+                <h2>{{ borrador.nombre }}</h2>
+                <p class="dato con-iconos"><span>{{ icono("reloj") }}{{ (borrador.hora_inicio | string)[:5] }}</span><span>{{ icono("lugar") }}{{ borrador.lugar }}</span></p>
+                {% set n = borrador.localidades | default([], true) | length %}
+                <p class="dato">{{ n }} {{ "localidad" if n == 1 else "localidades" }}</p>
+            </div>
+            <div class="publicacion-acciones">
+                <form method="post" action="/publicacion-evento">
+                    <input type="hidden" name="identificador_evento" value="{{ borrador.identificador_evento }}">
+                    <button type="submit" class="boton con-flecha">Publicar <span class="solo-lector">{{ borrador.nombre }}</span>{{ flecha() }}</button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="vacio">
+        {{ ilustracion_vacio() }}
+        <h2>No hay eventos en borrador</h2>
+        <p>Cuando registres un evento, aparecerá aquí para que lo publiques.</p>
+        <p class="acciones centrado mt-m"><a class="boton con-flecha" href="/registro-evento">Registrar evento {{ flecha() }}</a></p>
+    </div>
+    {% endif %}
+</section>
 {% endblock %}
