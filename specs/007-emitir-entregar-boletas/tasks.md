@@ -83,7 +83,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: el identificador de la reserva.
 
-- [ ] T-09 Definir el resultado de la entrega de boletas
+- [x] T-09 Definir el resultado de la entrega de boletas
       Archivos: `src/hexagono/puertos/entrada/resultado_entrega_boletas.py`
       Escenarios: 1, 4, 13, 14
       Depende de: ninguna
