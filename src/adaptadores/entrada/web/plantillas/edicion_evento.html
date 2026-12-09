@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% from "_macros.html" import mensaje, flecha, color_localidad, fecha_larga, pesos, icono %}
+{% set seccion = "organizador" %}
+
+{#  CU-10 T-14. El mismo formulario de filas de localidades del registro (registro_evento.html), con la plantilla base.
+    Contexto que espera (la ruta es CU-10 T-15):
+      evento:    datos actuales del borrador para llenar el formulario en el GET
+                 (identificador_evento, nombre, fecha, hora_inicio, lugar, estado, localidades)
+      solicitud: lo que envió el organizador, para no perderlo si hay rechazo
+                 (identificador_evento, nombre, fecha, hora_inicio, lugar, localidades: lista de {nombre, aforo, precio} o DatosLocalidad)
+      error:     mensaje del rechazo (ErrorRegistroEvento o ErrorEdicionEvento)
+      resultado: ResultadoEdicionEvento (identificador_evento, nombre, fecha, hora_inicio, lugar, estado, localidades)
+    Sin resultado, evento ni solicitud, el evento no está disponible: se muestra el aviso sin formulario.
+    Las localidades se envían como campos repetidos: nombre_localidad, aforo_localidad, precio_localidad.
+    Las filas vacías no cuentan: las descarta la ruta, no la plantilla.
+    Aforo y precio conservan un 0 escrito, para que el organizador vea qué corregir (escenario 8).
+    Sin required ni min a propósito: el núcleo es quien rechaza los datos (escenarios 6–10 y 15),
+    y la plantilla no valida reglas del negocio. #}
+
+{% set hay_resultado = resultado is defined and resultado is not none %}
+{% set datos = solicitud if solicitud is defined and solicitud else (evento if evento is defined and evento else none) %}
+
+{% block titulo %}{% if hay_resultado %}Evento editado{% elif datos is none %}Evento no disponible{% else %}Editar evento{% endif %}{% endblock %}
+
+{% block escena %}
+{% if hay_resultado %}
+<span class="chip cerrada">En {{ resultado.estado }}</span>
+<h1>{{ resultado.nombre }}</h1>
+<p class="bajada con-icono">{{ icono("lugar") }}{{ resultado.lugar }}</p>
+<div class="datos">
+    <div><small>{{ icono("calendario") }}Fecha</small><b>{{ fecha_larga(resultado.fecha | string) }}</b></div>
+    <div><small>{{ icono("reloj") }}Hora de inicio</small><b>{{ (resultado.hora_inicio | string)[:5] }}</b></div>
+</div>
+{{ mensaje("ok", "Cambios guardados", " El evento sigue en borrador: todavía no aparece en la cartelera.") }}
+<div class="acciones mt-m">
+    <a class="boton sobre-campo con-flecha" href="/edicion-evento?identificador_evento={{ resultado.identificador_evento | urlencode }}">Seguir editando {{ flecha() }}</a>
+    <a class="boton claro" href="/publicacion-evento">Volver a los borradores</a>
+</div>
+{% elif datos is none %}
+<h1>Editar evento</h1>
+<p class="bajada">Solo se editan los eventos en borrador.</p>
+{{ mensaje("aviso", "El evento no está disponible para editar", "", "alert") }}
+<div class="acciones mt-m">
+    <a class="boton sobre-campo con-flecha" href="/publicacion-evento">Volver a los borradores {{ flecha() }}</a>
+</div>
+{% else %}
+<span class="chip cerrada">En borrador</span>
+<h1>Editar evento</h1>
+<p class="bajada">Los cambios no lo publican: sigue en borrador hasta que lo publiques.</p>
+{% if error is defined and error %}
+{{ mensaje("error", "No se guardaron los cambios", error, "alert") }}
+{% endif %}
+{% endif %}
+{% endblock %}
+
+{% block contenido %}
+{% if hay_resultado %}
+<div class="dos-col">
+    <section class="panel aparece" aria-labelledby="titulo-localidades">
+        <div class="panel-in cabeza-lista"><div class="panel-cabeza"><h2 id="titulo-localidades">Localidades</h2><p class="sub">El aforo y el precio quedan fijos al publicar.</p></div></div>
+        <table class="tabla">
+            <thead>
+                <tr><th scope="col">Nombre</th><th scope="col" class="num">Aforo</th><th scope="col" class="num">Precio</th></tr>
+            </thead>
+            <tbody>
+                {% for localidad in resultado.localidades %}
+                <tr>
+                    <td class="completa"><span class="con-color"><span class="codigo-color" style="{{ color_localidad(loop.index0) }}" aria-hidden="true"></span><strong>{{ localidad.nombre }}</strong></span></td>
+                    <td class="num">{{ localidad.aforo }} boletas</td>
+                    <td class="num">{{ pesos(localidad.precio) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+    <aside class="panel resumen aparece">
+        <div class="panel-in">
+            <div class="panel-cabeza"><h2>Detalle del evento</h2><p class="sub">Conserva su identificador.</p></div>
+            <dl>
+                <div class="par"><dt>Estado</dt><dd><span class="etiqueta aviso">{{ resultado.estado | capitalize }}</span></dd></div>
+                <div class="par bloque"><dt>Identificador del evento</dt><dd><span class="codigo">{{ resultado.identificador_evento }}</span></dd></div>
+            </dl>
+        </div>
+    </aside>
+</div>
+
+{% elif datos is not none %}
+
+{% set localidades = datos.localidades | default([], true) %}
+{# Al menos cuatro filas, y siempre una vacía más después de las ya escritas. #}
+{% set filas_vacias = [4 - localidades | length, 1] | max %}
+<form method="post" action="/edicion-evento" class="panel aparece">
+    <input type="hidden" name="identificador_evento" value="{{ datos.identificador_evento }}">
+    <div class="panel-in formulario">
+        <div class="panel-cabeza"><h2>Datos del evento</h2><p class="sub">Llena una fila por localidad; las vacías no cuentan.</p></div>
+        <fieldset class="grupo">
+            <legend>Evento</legend>
+            <div class="campo">
+                <label for="nombre">Nombre del evento</label>
+                <input id="nombre" name="nombre" value="{{ datos.nombre | default('', true) }}" placeholder="Ej.: Concierto de fin de año">
+            </div>
+            <div class="fila-campos">
+                <div class="campo">
+                    <label for="fecha">Fecha</label>
+                    <input id="fecha" name="fecha" type="date" value="{{ datos.fecha | default('', true) }}">
+                </div>
+                <div class="campo">
+                    <label for="hora_inicio">Hora de inicio</label>
+                    <input id="hora_inicio" name="hora_inicio" type="time" value="{{ (datos.hora_inicio | default('', true) | string)[:5] }}">
+                    <span class="ayuda">La venta se cierra a esta hora.</span>
+                </div>
+            </div>
+            <div class="campo">
+                <label for="lugar">Lugar</label>
+                <input id="lugar" name="lugar" value="{{ datos.lugar | default('', true) }}" placeholder="Ej.: Teatro universitario">
+            </div>
+        </fieldset>
+
+        <hr class="separador">
+
+        <fieldset class="grupo">
+            <legend>Localidades</legend>
+            <p class="sub">Al menos una. Puedes cambiar su nombre, agregar o quitar filas; el aforo y el precio no se pueden cambiar después de publicar.</p>
+            <div class="localidades-campos">
+                {% for numero in range(1, localidades | length + filas_vacias + 1) %}
+                {% set localidad = localidades[numero - 1] if numero <= localidades | length else {} %}
+                <fieldset class="localidad-fila">
+                    <legend class="solo-lector">Localidad {{ numero }}</legend>
+                    <span class="codigo-color" style="{{ color_localidad(numero - 1) }}" aria-hidden="true"></span>
+                    <div class="campo">
+                        <label for="nombre_localidad_{{ numero }}">Localidad {{ numero }}</label>
+                        <input id="nombre_localidad_{{ numero }}" name="nombre_localidad" value="{{ localidad.nombre | default('', true) }}">
+                    </div>
+                    <div class="campo">
+                        <label for="aforo_localidad_{{ numero }}">Aforo</label>
+                        <input id="aforo_localidad_{{ numero }}" name="aforo_localidad" type="number" step="1" inputmode="numeric" value="{{ '' if localidad.aforo is not defined or localidad.aforo is none else localidad.aforo }}">
+                    </div>
+                    <div class="campo">
+                        <label for="precio_localidad_{{ numero }}">Precio en pesos</label>
+                        <input id="precio_localidad_{{ numero }}" name="precio_localidad" type="number" step="1" inputmode="numeric" value="{{ '' if localidad.precio is not defined or localidad.precio is none else localidad.precio }}">
+                    </div>
+                </fieldset>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <div class="acciones">
+            <button type="submit" class="boton con-flecha">Guardar cambios {{ flecha() }}</button>
+            <a class="boton claro separada" href="/publicacion-evento">Cancelar</a>
+        </div>
+    </div>
+</form>
+{% endif %}
+{% endblock %}
