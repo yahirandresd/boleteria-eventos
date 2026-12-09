@@ -131,7 +131,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: agrega listar las pendientes, leer una con su estado y marcarla `completada` o `descartada`. `registrar_pendiente` ya lo trae el #341. Se integra junto con T-26.
 
-- [ ] T-15 Listar, tomar y registrar los avisos pendientes
+- [x] T-15 Listar, tomar y registrar los avisos pendientes
       Archivos: `src/hexagono/puertos/salida/repositorio_notificaciones.py`
       Escenarios: 4, 7–9, 12
       Depende de: ninguna
