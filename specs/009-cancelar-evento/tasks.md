@@ -39,7 +39,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `cancelar(ahora)` pasa de `borrador` o `publicado` a `cancelado`. Revisa el estado antes que la hora, igual que `publicar`. A las 18:59 de un evento de las 19:00 se cancela (escenario 13).
 
-- [ ] T-03 Anular una reserva
+- [x] T-03 Anular una reserva
       Archivos: `src/hexagono/dominio/reserva.py`
       Escenarios: 1, 3, 4
       Depende de: ninguna

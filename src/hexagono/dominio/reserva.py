@@ -62,3 +62,8 @@ class Reserva:
         ):
             raise ValueError("La reserva vencida ya no se puede marcar como pagada.")
         self.estado = EstadoReserva.PAGADA
+
+    def anular(self) -> None:
+        """Anula una reserva vigente o pagada; conserva las vencidas."""
+        if self.estado in (EstadoReserva.VIGENTE, EstadoReserva.PAGADA):
+            self.estado = EstadoReserva.ANULADA
