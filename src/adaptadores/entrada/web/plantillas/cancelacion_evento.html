@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% from "_macros.html" import mensaje, flecha, fecha_larga, icono, punto %}
+{% set seccion = "organizador" %}
+
+{#  CU-09 T-20. Contexto que espera (la ruta es CU-09 T-21):
+      evento:              resumen del evento a cancelar, para la confirmación del GET
+                           (identificador_evento y, si los hay, nombre, fecha, hora_inicio, lugar, estado)
+      identificador_evento: alternativa a «evento» cuando solo se conoce el código
+      resultado:           ResultadoCancelacionEvento (identificador_evento, nombre, estado,
+                           reembolsos_solicitados, reembolsos_pendientes)                → escenarios 1 y 2
+      error:               motivo de ErrorCancelacionEvento (ya cancelado, ya inició o no existe) → escenario 7
+    Sin resultado, error, evento ni identificador: pide el código del evento (GET a /cancelacion-evento).
+    Confirmar es un POST a /cancelacion-evento con identificador_evento y confirmacion=si.
+    «No cancelar» solo vuelve a la publicación: no envía nada (escenario 14).
+    Los estilos propios de esta pantalla van en el bloque <style> de abajo, con el prefijo «cancelacion-». #}
+
+{% set hay_resultado = resultado is defined and resultado is not none %}
+{% set hay_error = error is defined and error %}
+{% set ev = evento if evento is defined and evento else none %}
+{% set codigo = (ev.identificador_evento if ev is not none else none) or (identificador_evento if identificador_evento is defined else none) %}
+
+{% block titulo %}{% if hay_resultado %}Evento cancelado{% elif hay_error %}No se pudo cancelar{% elif codigo %}Cancelar evento{% else %}Cancelar un evento{% endif %}{% endblock %}
+
+{% block escena %}
+{% if hay_resultado %}
+<span class="chip cerrada">{{ resultado.estado | capitalize }}</span>
+<h1>Evento cancelado</h1>
+<p class="bajada">«{{ resultado.nombre }}» ya no se vende y no aparece en la cartelera. Las reservas quedaron anuladas.</p>
+{% if resultado.reembolsos_pendientes %}
+{{ mensaje("aviso", "Hay reembolsos en trámite", " La pasarela no confirmó " ~ resultado.reembolsos_pendientes ~ (" reembolso" if resultado.reembolsos_pendientes == 1 else " reembolsos") ~ ". El sistema los vuelve a intentar; la cancelación no se deshace.") }}
+{% endif %}
+<div class="acciones mt-m">
+    <a class="boton sobre-campo con-flecha" href="/publicacion-evento">Volver a la publicación {{ flecha() }}</a>
+    <a class="boton claro" href="{{ url_for('cartelera') }}">Ver la cartelera</a>
+</div>
+{% elif hay_error %}
+<h1>No se pudo cancelar</h1>
+<p class="bajada">No se anuló ninguna reserva, no se pidió ningún reembolso y no se envió ningún aviso.</p>
+{{ mensaje("error", "Cancelación rechazada", error, "alert") }}
+<div class="acciones mt-m">
+    <a class="boton sobre-campo con-flecha" href="/publicacion-evento">Volver a la publicación {{ flecha() }}</a>
+</div>
+{% elif codigo %}
+<span class="chip cerrada">No se puede deshacer</span>
+<h1>Cancelar {{ ev.nombre if ev is not none and ev.nombre else "evento" }}</h1>
+{% if ev is not none and ev.lugar %}<p class="bajada con-icono">{{ icono("lugar") }}{{ ev.lugar }}</p>
+{% else %}<p class="bajada">Revisa el evento antes de confirmar.</p>{% endif %}
+{% if ev is not none and ev.fecha %}
+<div class="datos">
+    <div><small>{{ icono("calendario") }}Fecha</small><b>{{ fecha_larga(ev.fecha | string) }}</b></div>
+    {% if ev.hora_inicio %}<div><small>{{ icono("reloj") }}Hora de inicio</small><b>{{ (ev.hora_inicio | string)[:5] }}</b></div>{% endif %}
+</div>
+{% endif %}
+{% else %}
+<h1>Cancelar un evento</h1>
+<p class="bajada">Escribe el código del evento para revisar qué se va a cancelar.</p>
+{% endif %}
+{% endblock %}
+
+{% block contenido %}
+<style>
+    .cancelacion { max-width: 40rem; }
+    .cancelacion-confirmar { background: var(--error); }
+    .cancelacion-confirmar:hover { background: #8C1F16; }
+    .cancelacion-confirmar .flecha { background: rgba(255, 255, 255, .18); }
+    .cancelacion .acciones form { margin: 0; }
+    .cancelacion-cifra { font-size: 2.25rem; font-weight: 800; line-height: 1; }
+    @media (max-width: 48rem) {
+      .cancelacion .acciones > *, .cancelacion .acciones .boton { flex: 1 1 100%; width: 100%; justify-content: center; }
+    }
+</style>
+{% if hay_resultado %}
+<section class="panel resumen aparece cancelacion" aria-labelledby="titulo-cancelacion">
+    <div class="panel-in">
+        <div class="panel-cabeza"><h2 id="titulo-cancelacion">Detalle de la cancelación</h2><p class="sub">Cada compra pagada se reembolsa por su pasarela original y se avisa al comprador.</p></div>
+        <dl>
+            <div class="par"><dt>Evento</dt><dd>{{ resultado.nombre }}</dd></div>
+            <div class="par"><dt>Estado</dt><dd><span class="etiqueta error">{{ resultado.estado | capitalize }}</span></dd></div>
+            <div class="par"><dt>Reembolsos solicitados</dt><dd class="cancelacion-cifra">{{ resultado.reembolsos_solicitados }}</dd></div>
+            <div class="par"><dt>Reembolsos pendientes</dt><dd class="cancelacion-cifra">{{ resultado.reembolsos_pendientes }}</dd></div>
+            <div class="par bloque"><dt>Identificador del evento</dt><dd><span class="codigo">{{ resultado.identificador_evento }}</span></dd></div>
+        </dl>
+    </div>
+</section>
+
+{% elif hay_error %}
+{# El motivo ya está arriba; no hay nada más que confirmar. #}
+
+{% elif codigo %}
+<section class="panel aparece cancelacion" aria-labelledby="titulo-confirmar">
+    <div class="panel-in">
+        <div class="panel-cabeza"><h2 id="titulo-confirmar">Antes de confirmar</h2><p class="sub">Esto pasa al cancelar el evento.</p></div>
+        <ul class="lista-info">
+            <li>{{ punto("alerta") }}<span><strong>No se puede deshacer:</strong> el evento deja de venderse y sale de la cartelera.</span></li>
+            <li>{{ punto("boleto") }}<span>Las reservas vigentes y pagadas quedan <strong>anuladas</strong>, y sus boletas dejan de ser válidas.</span></li>
+            <li>{{ punto("tarjeta") }}<span>Cada compra pagada se reembolsa por la pasarela con la que se pagó.</span></li>
+            <li>{{ punto("info") }}<span>Cada comprador con una compra pagada recibe un aviso.</span></li>
+            <li>{{ punto("numeral") }}<span>Código del evento<br><span class="codigo">{{ codigo }}</span></span></li>
+        </ul>
+        <div class="acciones mt-m">
+            <form method="post" action="/cancelacion-evento">
+                <input type="hidden" name="identificador_evento" value="{{ codigo }}">
+                <input type="hidden" name="confirmacion" value="si">
+                <button type="submit" class="boton con-flecha cancelacion-confirmar">Confirmar cancelación {{ flecha() }}</button>
+            </form>
+            <a class="boton claro" href="/publicacion-evento">No cancelar</a>
+        </div>
+    </div>
+</section>
+
+{% else %}
+<form method="get" action="/cancelacion-evento" class="panel aparece cancelacion">
+    <div class="panel-in formulario">
+        <div class="panel-cabeza"><h2>Evento a cancelar</h2><p class="sub">Después verás el resumen y tendrás que confirmar.</p></div>
+        <div class="campo">
+            <label for="identificador_evento">Código del evento</label>
+            <input id="identificador_evento" name="identificador_evento" value="" autocomplete="off" spellcheck="false">
+            <span class="ayuda">Aparece en el detalle del evento y en la publicación de eventos.</span>
+        </div>
+        <div class="acciones">
+            <button type="submit" class="boton con-flecha">Revisar el evento {{ flecha() }}</button>
+            <a class="boton claro separada" href="/publicacion-evento">Volver</a>
+        </div>
+    </div>
+</form>
+{% endif %}
+{% endblock %}
