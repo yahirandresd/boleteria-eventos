@@ -212,7 +212,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: identificador, reserva, código `UNIQUE`, QR, valor y estado (`emitida` o `anulada`). Sin migraciones, las copias existentes recrean la base (DT-06).
 
-- [ ] T-25 Guardar y leer boletas en PostgreSQL
+- [x] T-25 Guardar y leer boletas en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_boletas_postgresql.py`
       Escenarios: 1, 4, 5, 7, 13
       Depende de: T-13, T-24
