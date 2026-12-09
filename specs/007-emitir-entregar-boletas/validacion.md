@@ -64,7 +64,7 @@ Todos los casos usan un evento publicado el **20 de diciembre de 2026 a las 19:0
 
 ### Carga en la copia de PostgreSQL
 
-Ejecutar en `psql`, con la aplicación detenida. Elegir el valor de `caso` de la tabla y usar una base de demostración limpia para repetir una variante. El bloque carga antecedentes, incluido un pago pendiente ya enrutado. La aprobación, el reembolso, la emisión y la mensajería se disparan desde la aplicación. Si la revisión ya exige `numero_intento` en `pagos`, incluir el valor 1 para cada uno de estos primeros intentos.
+Ejecutar en `psql`, con la aplicación detenida. Elegir el valor de `caso` de la tabla y usar una base de demostración limpia para repetir una variante. El bloque carga antecedentes, incluido un pago pendiente ya enrutado. La aprobación, el reembolso, la emisión y la mensajería se disparan desde la aplicación. El bloque guarda `numero_intento = 1` para cada primer intento de pago.
 
 ```sql
 \set ON_ERROR_STOP on
@@ -102,9 +102,9 @@ SELECT 'cu07-03-ocupacion', identificador_evento, identificador, '1053000999',
 FROM localidades
 WHERE :'caso' = '03' AND identificador_evento = 'cu07-03';
 
-INSERT INTO pagos (identificador, identificador_reserva, referencia, valor, creacion, estado)
+INSERT INTO pagos (identificador, identificador_reserva, referencia, numero_intento, valor, creacion, estado)
 SELECT identificador || '-intento-1', identificador, identificador || '-pago',
-       valor, '2026-12-10 10:03:00-05', 'pendiente'
+       1, valor, '2026-12-10 10:03:00-05', 'pendiente'
 FROM reservas
 WHERE identificador_evento = 'cu07-' || :'caso'
   AND identificador LIKE 'cu07-' || :'caso' || '-r%';
