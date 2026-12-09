@@ -99,7 +99,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,25 h
       Nota: lleva aquí, desde `registro_evento.py`, la lectura de las filas escritas del formulario y su conversión a `DatosLocalidad`. Las filas vacías no cuentan, igual que en CU-01.
 
-- [ ] T-13 Usar la lectura compartida de filas en el registro
+- [x] T-13 Usar la lectura compartida de filas en el registro
       Archivos: `src/adaptadores/entrada/web/registro_evento.py`
       Escenarios: 8 (regresión de CU-01)
       Depende de: T-12
