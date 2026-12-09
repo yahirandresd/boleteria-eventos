@@ -298,7 +298,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
 
 ## Etapa 4: validación
 
-- [ ] T-35 Ejecutar y documentar la validación manual
+- [x] T-35 Ejecutar y documentar la validación manual
       Archivos: `specs/007-emitir-entregar-boletas/validacion.md`
       Escenarios: 1–14
       Depende de: T-23, T-29, T-33, T-34
