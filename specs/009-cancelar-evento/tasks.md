@@ -146,13 +146,14 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
 
 ## Etapa 2: infraestructura
 
-- [ ] T-15 Agregar el estado anulada a las boletas
+- [x] T-15 Agregar el estado anulada a las boletas
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1
       Depende de: la tabla de boletas de CU-07
       Estimación: 0,1 h
       Responsable: `yahirandresd`
       Nota: sin migraciones, las copias existentes recrean la base (DT-06).
+      Cumplida: la tabla `boletas` que creó CU-07 en el PR #476 ya restringe `estado` a `emitida` o `anulada`, así que no hizo falta cambiar `esquema.sql`.
 
 - [ ] T-16 Leer y anular las boletas en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_boletas_postgresql.py`
