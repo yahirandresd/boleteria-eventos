@@ -217,7 +217,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
 
 ## Etapa 5: validación
 
-- [ ] T-29 Ejecutar y documentar la validación manual
+- [x] T-29 Ejecutar y documentar la validación manual
       Archivos: `specs/012-ingresar-organizador/validacion.md`
       Escenarios: 1–9
       Depende de: T-26, T-28
