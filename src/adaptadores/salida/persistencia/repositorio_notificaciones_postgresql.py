@@ -38,6 +38,17 @@ class RepositorioNotificacionesPostgresql(RepositorioNotificaciones):
         )
         return self._conexion.execute(insercion).scalar_one_or_none() is not None
 
+    def descartar_entrega_pendiente(self, identificador_reserva: str) -> None:
+        self._conexion.execute(
+            update(_notificaciones)
+            .where(
+                _notificaciones.c.identificador_reserva == identificador_reserva,
+                _notificaciones.c.tipo == "entrega",
+                _notificaciones.c.estado == "pendiente",
+            )
+            .values(estado="descartada")
+        )
+
     def confirmar_reembolso_en_aviso_pendiente(self, referencia_pago: str) -> None:
         self._conexion.execute(
             update(_notificaciones)

@@ -12,7 +12,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el rechazo de la edición
+- [x] T-01 Definir el rechazo de la edición
       Archivos: `src/hexagono/errores/error_edicion_evento.py`
       Escenarios: 12–14
       Depende de: ninguna
@@ -33,14 +33,14 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,25 h
       Nota: `editar(nombre, inicio, lugar, localidades, ahora)`. Si el evento está `publicado` y sus localidades cambian, rechaza con el mensaje de las localidades; en cualquier otro estado distinto de `borrador`, con «Solo se puede editar un evento en borrador.». Luego aplica las reglas de T-02 y reemplaza los datos. Conserva el identificador y el estado `borrador`. Renombrar una localidad es reemplazarla por otra con el nombre nuevo (escenario 4).
 
-- [ ] T-04 Definir la solicitud de edición
+- [x] T-04 Definir la solicitud de edición
       Archivos: `src/hexagono/puertos/entrada/solicitud_edicion_evento.py`
       Escenarios: 1–15
       Depende de: ninguna
       Estimación: 0,1 h
       Nota: identificador del evento, nombre, fecha, hora de inicio, lugar y la lista de `DatosLocalidad` de CU-01.
 
-- [ ] T-05 Definir el resultado de la edición
+- [x] T-05 Definir el resultado de la edición
       Archivos: `src/hexagono/puertos/entrada/resultado_edicion_evento.py`
       Escenarios: 1–5
       Depende de: ninguna
@@ -53,14 +53,14 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Depende de: T-04, T-05
       Estimación: 0,1 h
 
-- [ ] T-07 Agregar la actualización al repositorio de eventos
+- [x] T-07 Agregar la actualización al repositorio de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1–5, 11
       Depende de: ninguna
       Estimación: 0,1 h
       Nota: `actualizar(evento)` guarda nombre, lugar e inicio y reemplaza todas las localidades, en la transacción actual. Se integra junto con T-11.
 
-- [ ] T-08 Compartir la lectura de los datos del evento
+- [x] T-08 Compartir la lectura de los datos del evento
       Archivos: `src/hexagono/aplicacion/lectura_datos_evento.py`
       Escenarios: 6
       Depende de: ninguna
@@ -83,7 +83,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 2: infraestructura
 
-- [ ] T-11 Actualizar el evento y sus localidades en PostgreSQL
+- [x] T-11 Actualizar el evento y sus localidades en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1–5, 11
       Depende de: T-07
@@ -92,7 +92,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 3: web del organizador
 
-- [ ] T-12 Compartir la lectura de las filas de localidades
+- [x] T-12 Compartir la lectura de las filas de localidades
       Archivos: `src/adaptadores/entrada/web/formulario_localidades.py`
       Escenarios: 2–4, 8
       Depende de: ninguna

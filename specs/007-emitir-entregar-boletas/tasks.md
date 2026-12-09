@@ -43,7 +43,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: envía un `Mensaje` o lanza `ErrorMensajeria`.
 
-- [ ] T-04 Definir el puerto GeneradorQr
+- [x] T-04 Definir el puerto GeneradorQr
       Archivos: `src/hexagono/puertos/salida/generador_qr.py`
       Escenarios: 1
       Depende de: ninguna
