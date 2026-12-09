@@ -19,6 +19,11 @@ _pagos = table(
     column("intentos_reembolso"),
 )
 
+_reservas = table(
+    "reservas",
+    column("identificador"),
+    column("identificador_evento"),
+)
 # Índice único parcial de src/datos/esquema.sql: un solo pago pendiente por reserva.
 _INDICE_UN_PENDIENTE = "pagos_un_pendiente_por_reserva"
 
@@ -58,6 +63,16 @@ class RepositorioPagosPostgresql(RepositorioPagos):
         )
         return list(filas.scalars())
 
+    def listar_por_evento(self, identificador_evento: str) -> list[Pago]:
+        filas = self._conexion.execute(
+            select(_pagos)
+            .join(_reservas, _pagos.c.identificador_reserva == _reservas.c.identificador)
+            .where(
+                _reservas.c.identificador_evento == identificador_evento,
+                _pagos.c.estado.in_((EstadoPago.APROBADO.value, EstadoPago.PENDIENTE.value)),
+            )
+        )
+        return [self._crear_pago(fila) for fila in filas]
 
     def agregar(self, pago: Pago) -> None:
         try:

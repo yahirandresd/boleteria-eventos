@@ -15,6 +15,12 @@
 {% if estado == 'aprobado' %}
 <h1>Pago aprobado</h1>
 <p class="bajada">Tus boletas quedaron pagadas. Te llegará la confirmación al correo de la reserva.</p>
+{% elif estado == 'reembolso_pendiente' %}
+<h1>La compra no se pudo completar</h1>
+<p class="bajada">Tu reembolso está en trámite.</p>
+{% elif estado == 'reembolsado' %}
+<h1>La compra no se pudo completar</h1>
+<p class="bajada">Tu reembolso ya se confirmó.</p>
 {% else %}
 <h1>Pagar reserva</h1>
 <p class="bajada">Paga con la pasarela antes de que venza tu reserva.</p>

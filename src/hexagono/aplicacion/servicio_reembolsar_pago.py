@@ -45,6 +45,7 @@ class ServicioReembolsarPago:
                     raise ErrorPago("No existe un pago con esa referencia.")
                 pago.marcar_reembolsado()
                 unidad.pagos.actualizar(pago)
+                unidad.notificaciones.confirmar_reembolso_en_aviso_pendiente(referencia)
                 unidad.confirmar()
 
             return True

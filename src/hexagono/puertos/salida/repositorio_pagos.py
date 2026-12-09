@@ -27,6 +27,10 @@ class RepositorioPagos(ABC):
         """Lista referencias que pueden recuperarse tras un reinicio."""
         raise NotImplementedError
 
+    @abstractmethod
+    def listar_por_evento(self, identificador_evento: str) -> list[Pago]:
+        """Lista los pagos aprobados y pendientes de las reservas del evento."""
+        raise NotImplementedError
 
     @abstractmethod
     def agregar(self, pago: Pago) -> None:
