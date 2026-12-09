@@ -14,6 +14,7 @@ class RepositorioPagos(ABC):
         """Busca el pago asociado a la referencia, si existe."""
         raise NotImplementedError
 
+    @abstractmethod
     def obtener_ultimo_intento(self, identificador_reserva: str) -> Pago | None:
         """Devuelve el intento más reciente, sin filtrar por estado, o None si no existe.
 
