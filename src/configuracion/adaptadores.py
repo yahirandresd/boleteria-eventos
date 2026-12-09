@@ -1,4 +1,5 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from importlib import import_module
 from inspect import isabstract
@@ -14,6 +15,9 @@ from adaptadores.salida.codigos.generador_codigos_seguro import GeneradorCodigos
 from adaptadores.salida.pagos.enrutador_pasarelas import EnrutadorPasarelas
 from adaptadores.salida.pagos.pasarela_simulada import PasarelaSimulada
 from adaptadores.salida.pagos.registro_reembolsos_simulados import RegistroReembolsosSimulados
+from adaptadores.salida.persistencia.repositorio_organizadores_postgresql import (
+    RepositorioOrganizadoresPostgresql,
+)
 from adaptadores.salida.persistencia.unidad_de_trabajo_postgresql import (
     UnidadDeTrabajoPostgresql,
 )
@@ -23,13 +27,17 @@ from hexagono.puertos.salida.generador_codigos import GeneradorCodigos
 from hexagono.puertos.salida.generador_qr import GeneradorQr
 from hexagono.puertos.salida.pasarela_pago import PasarelaPago
 from hexagono.puertos.salida.reloj import Reloj
+from hexagono.puertos.salida.repositorio_organizadores import RepositorioOrganizadores
 from hexagono.puertos.salida.servicio_mensajeria import ServicioMensajeria
 from hexagono.puertos.salida.unidad_de_trabajo import UnidadDeTrabajo
+from hexagono.puertos.salida.verificador_clave import VerificadorClave
 
 
 MENSAJERIA_PREDETERMINADA = (
     "adaptadores.salida.mensajeria.mensajeria_consola.MensajeriaConsola"
 )
+
+MARCADOR_CLAVE_SESION = "CAMBIAR-POR-UN-SECRETO-PROPIO"
 
 
 @dataclass(frozen=True)
@@ -101,6 +109,30 @@ def cargar_pasarela_pago(motor: Engine) -> PasarelaPago:
         if isinstance(pasarela, PasarelaSimulada):
             pasarela.configurar_registro_reembolsos(registro_reembolsos)
     return EnrutadorPasarelas(pasarelas, activa, motor)
+
+
+def cargar_clave_sesion() -> str:
+    """Carga la clave de firma al iniciar la administración del organizador."""
+    load_dotenv()
+    clave = _valor_requerido("CLAVE_SESION")
+    if clave == MARCADOR_CLAVE_SESION:
+        raise ValueError("CLAVE_SESION debe reemplazar el marcador por un secreto propio.")
+    if len(clave) < 32:
+        raise ValueError("CLAVE_SESION debe tener al menos 32 caracteres.")
+    return clave
+
+
+def cargar_verificador_clave() -> VerificadorClave:
+    from adaptadores.salida.claves.verificador_clave_scrypt import VerificadorClaveScrypt
+
+    return VerificadorClaveScrypt()
+
+
+@contextmanager
+def crear_repositorio_organizadores(motor: Engine) -> Iterator[RepositorioOrganizadores]:
+    """Crea el repositorio con una conexión de lectura para cada uso."""
+    with motor.connect() as conexion:
+        yield RepositorioOrganizadoresPostgresql(conexion)
 
 
 def _valor_requerido(variable: str) -> str:
