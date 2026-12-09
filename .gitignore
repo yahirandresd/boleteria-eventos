@@ -17,6 +17,7 @@ venv/
 *.db
 *.sqlite3
 *.log
+mensajes.jsonl
 
 # IDE y sistema operativo
 .idea/

@@ -197,7 +197,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `MensajeriaArchivo` agrega cada mensaje como una línea JSON a `mensajes.jsonl`, con las imágenes en Base64. Con `MENSAJERIA_FALLA=si` lanza `ErrorMensajeria` sin escribir, para demostrar los escenarios 7–9.
 
-- [ ] T-23 Excluir el archivo de mensajes del repositorio
+- [x] T-23 Excluir el archivo de mensajes del repositorio
       Archivos: `.gitignore`
       Escenarios: 10
       Depende de: ninguna
