@@ -15,6 +15,11 @@ class RepositorioEventos(ABC):
         raise NotImplementedError
 
     @abstractmethod
+    def listar_borradores(self) -> list[Evento]:
+        """Lee los eventos en borrador con sus localidades, sin bloqueo de escritura."""
+        raise NotImplementedError
+
+    @abstractmethod
     def obtener(self, identificador: str) -> Evento | None:
         """Lee un evento con sus localidades, sin bloqueo de escritura."""
         raise NotImplementedError

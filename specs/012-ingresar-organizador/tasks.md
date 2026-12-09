@@ -84,7 +84,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Depende de: T-09
       Estimación: 0,1 h
 
-- [ ] T-11 Agregar la lectura de borradores al repositorio de eventos
+- [x] T-11 Agregar la lectura de borradores al repositorio de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1, 4
       Depende de: ninguna
@@ -120,7 +120,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Depende de: T-06, T-13
       Estimación: 0,25 h
 
-- [ ] T-16 Listar los borradores en PostgreSQL
+- [x] T-16 Listar los borradores en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1, 4
       Depende de: T-11
