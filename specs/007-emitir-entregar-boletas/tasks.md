@@ -99,7 +99,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `emitir(solicitud)` y `procesar_pendientes()`.
 
-- [ ] T-11 Definir la solicitud de envío de avisos
+- [x] T-11 Definir la solicitud de envío de avisos
       Archivos: `src/hexagono/puertos/entrada/solicitud_envio_avisos.py`
       Escenarios: 1, 7
       Depende de: ninguna
