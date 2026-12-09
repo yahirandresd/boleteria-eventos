@@ -260,7 +260,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `TareaEntregarBoletas` llama a `EntregarBoletas.procesar_pendientes()`.
 
-- [ ] T-31 Reintentar los avisos en la tarea periódica
+- [x] T-31 Reintentar los avisos en la tarea periódica
       Archivos: `src/adaptadores/entrada/periodico/enviar_avisos.py`
       Escenarios: 8, 9, 12
       Depende de: T-12
