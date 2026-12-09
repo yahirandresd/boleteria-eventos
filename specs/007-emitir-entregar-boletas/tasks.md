@@ -115,7 +115,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `enviar_de_reserva(solicitud)` y `procesar_pendientes()`. Lo usan CU-06, CU-07 y CU-09.
 
-- [ ] T-13 Definir el repositorio de boletas
+- [x] T-13 Definir el repositorio de boletas
       Archivos: `src/hexagono/puertos/salida/repositorio_boletas.py`
       Escenarios: 1, 4, 5, 7, 13
       Depende de: T-07
@@ -212,7 +212,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: identificador, reserva, código `UNIQUE`, QR, valor y estado (`emitida` o `anulada`). Sin migraciones, las copias existentes recrean la base (DT-06).
 
-- [ ] T-25 Guardar y leer boletas en PostgreSQL
+- [x] T-25 Guardar y leer boletas en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_boletas_postgresql.py`
       Escenarios: 1, 4, 5, 7, 13
       Depende de: T-13, T-24
@@ -244,7 +244,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: se integra junto con T-16.
 
-- [ ] T-29 Borrar las boletas al recargar la demostración
+- [x] T-29 Borrar las boletas al recargar la demostración
       Archivos: `src/datos/cargar_demostracion.py`
       Escenarios: 1
       Depende de: T-24
