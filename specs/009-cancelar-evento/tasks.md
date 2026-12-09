@@ -94,7 +94,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `jesucr1st0`
       Nota: pagos aprobados y pendientes de las reservas de un evento. Conserva los contratos que usan CU-05, CU-06 y CU-11. Se integra junto con T-17.
 
-- [ ] T-10 Descartar la entrega pendiente de una reserva
+- [x] T-10 Descartar la entrega pendiente de una reserva
       Archivos: `src/hexagono/puertos/salida/repositorio_notificaciones.py`
       Escenarios: 11
       Depende de: ninguna
