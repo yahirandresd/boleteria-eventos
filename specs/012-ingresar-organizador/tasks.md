@@ -150,7 +150,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,25 h
       Nota: usuario y contraseña con la plantilla base y el CSS propio. Muestra el mensaje del rechazo y no devuelve la contraseña escrita.
 
-- [ ] T-20 Conectar el ingreso y la salida
+- [x] T-20 Conectar el ingreso y la salida
       Archivos: `src/adaptadores/entrada/web/ingreso.py`
       Escenarios: 1, 2, 8
       Depende de: T-05, T-18, T-19
