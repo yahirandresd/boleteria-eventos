@@ -1,6 +1,6 @@
 # Guion de validación manual · CU-07 Emitir y entregar boletas
 
-Estado: **ejecución parcial registrada**. Los escenarios 6, 10 y 11 y el cotejo de los QR de esas ejecuciones constan en la [evidencia de Yahir](#evidencia-de-yahir). Este guion cubre [T-35 #470](https://github.com/yahirandresd/boleteria-eventos/issues/470), la [especificación](spec.md) y la validación prevista en el [plan](plan.md).
+Estado: **ejecución parcial registrada**. Los escenarios 6, 10 y 11 y el cotejo de sus QR constan en la [evidencia de Yahir](#evidencia-de-yahir). Las variantes de los escenarios 1–5, 7–9 y 12–14 constan en la [evidencia de Carlos](#evidencia-de-carlos), con sus respectivos entornos y alcances. Este guion cubre [T-35 #470](https://github.com/yahirandresd/boleteria-eventos/issues/470), la [especificación](spec.md) y la validación prevista en el [plan](plan.md).
 
 Carlos ejecuta los escenarios 1–5, 7–9 y 12–14. Yahir ejecuta 6, 10 y 11, y coteja los QR con sus códigos. Coordinar con Jesús la recuperación tras reinicio y comparar la evidencia con el [PR #345 de CU-06](https://github.com/yahirandresd/boleteria-eventos/pull/345).
 
@@ -198,7 +198,7 @@ Se usó `PasarelaDiferida` y el reloj controlable del guion, inicializado el 10 
 | 10 | `10b` | **cumple** | Se detuvo la aplicación, se cargó la segunda compra en la misma base y se reinició cambiando únicamente `MENSAJERIA` a `MensajeriaArchivo`. `mensajes.jsonl` pasó de 0 a 1 línea, dirigida a `cu07-10b-r1@example.com`, con el nombre del evento, ambos códigos y dos adjuntos con el mismo Base64 que en PostgreSQL. La consola registró 0 entregas de `10b`. `git status --short -- src` devolvió 0 archivos. [Códigos y lectura](#cotejo-de-qr). |
 | 11 | `11` | **cumple** | Se agregó la clase temporal `MensajeriaValidacionCu07`, fuera del repositorio y disponible en `PYTHONPATH`. Implementó `ServicioMensajeria.enviar` para guardar destinatario, asunto, texto y adjuntos en `mensajes-validacion.jsonl`. Al elegirla con `MENSAJERIA`, su registro pasó de 0 a 1 línea para `cu07-11-r1@example.com`, con los dos códigos y dos adjuntos idénticos a los persistidos. La consola y `mensajes.jsonl` registraron 0 entregas. `git diff --exit-code HEAD -- src/hexagono/` terminó con código 0 y `git status --short -- src/hexagono/` devolvió 0 archivos. [Códigos y lectura](#cotejo-de-qr). |
 
-Esta ejecución cubre la confirmación de CU-06 y la entrega de CU-07 a través del ciclo periódico de `main`. La invocación inmediata de los puertos de emisión y envío desde CU-06 queda pendiente de validar con la integración del [PR #478](https://github.com/yahirandresd/boleteria-eventos/pull/478). Los escenarios asignados a Carlos y la recuperación coordinada con Jesús quedan pendientes en este registro.
+Esta ejecución cubre la confirmación de CU-06 y la entrega de CU-07 a través del ciclo periódico de `main`. La invocación inmediata de los puertos de emisión y envío desde CU-06 queda pendiente de validar con la integración del [PR #478](https://github.com/yahirandresd/boleteria-eventos/pull/478). La parte de Carlos y la recuperación coordinada con Jesús se documentan por separado.
 
 #### Cotejo de QR
 
@@ -218,3 +218,45 @@ Esta ejecución cubre la confirmación de CU-06 y la entrega de CU-07 a través 
 | `cu07-10b-r1` | 4 | `ef7e48906494950072b86d6e9d48b208` | `ef7e48906494950072b86d6e9d48b208` |
 | `cu07-11-r1` | 1 | `39057127d86a0a1b033567ae390183a7` | `39057127d86a0a1b033567ae390183a7` |
 | `cu07-11-r1` | 2 | `5c1c1ae32ac9af62aca8de6278871eff` | `5c1c1ae32ac9af62aca8de6278871eff` |
+
+### Evidencia de Carlos
+
+Ejecución manual en la revisión `2f67abea6e2f5b97d549bdff02fed29c820e8bba`, con Python 3.12.16, las dependencias fijadas en `requirements.txt` y PostgreSQL 18.4. Se arrancaron dos aplicaciones FastAPI sobre bases temporales separadas, con `PasarelaDiferida`, `MensajeriaArchivo` sin fallos y el reloj del guion. Se agrupó por hora en bases independientes: las confirmaciones de las 10:05 en una base y las de las 10:11 en otra. Cada variante usó su propio evento y reserva. Ambas aplicaciones usaron el ciclo periódico de 30 segundos sin modificarlo.
+
+En cada pago viable se observó, antes del ciclo, una reserva pagada con el pago aprobado, una solicitud `pendiente`, cero boletas y cero avisos de entrega. Tras el ciclo, la solicitud quedó `completada`. Los cinco mensajes de entrega incluyeron los códigos persistidos y dos adjuntos PNG cuyo Base64 coincidió con PostgreSQL. El cotejo del texto que contiene cada QR queda para el registro de Yahir.
+
+| Escenario | Variante | Acción y resultado observado |
+|---|---|---|
+| 1 | `01a` | Confirmación a las 10:05, HTTP 204. Boletas 1 y 2, códigos diferentes, ambas emitidas. Un aviso de entrega `enviada` con 1 intento y un mensaje. |
+| 1 | `01b` | Confirmación a las 10:11, HTTP 204, con cupo suficiente. Boletas 1 y 2 de la segunda base, códigos diferentes, ambas emitidas. Un aviso de entrega `enviada` con 1 intento y un mensaje. |
+| 2 | `02a` | Confirmación a las 10:05, HTTP 204. Valores de las boletas 3 y 4: 40000 y 40000. Total 80000. |
+| 2 | `02b` | Confirmación a las 10:05, HTTP 204. Valores de las boletas 5 y 6: 20000 y 40000. Total 60000. El descuento quedó aplicado solo a la primera. |
+| 3 | `03` | Confirmación a las 10:11, HTTP 204, con un cupo libre. Se registró un reembolso y el pago quedó `reembolsado`. Se envió un aviso de `compra_incumplible`. Cero solicitudes de emisión, cero boletas y cero avisos o mensajes de entrega. |
+| 4 | `04` | Tres confirmaciones a las 10:05, 10:06 y 10:07, todas HTTP 204. Quedaron las boletas 7 y 8, un aviso de entrega con 1 intento y un mensaje. Una cuarta confirmación a las 10:08, después del ciclo, dejó iguales las filas y el conteo de mensajes. |
+
+Los escenarios 1–4 quedan registrados para el recorrido de `main` con recuperación periódica. Queda pendiente repetir los pasos que dependen de la invocación inmediata de Pago al integrar el [PR #478](https://github.com/yahirandresd/boleteria-eventos/pull/478). Los escenarios adicionales se registran a continuación.
+
+#### Colisiones y reintentos de mensajería
+
+Ejecución manual con Python 3.12.16 y PostgreSQL 18.4, sobre el commit `f901e67beefb79d3c148b3a11792843f8dd849a6` del [PR #478](https://github.com/yahirandresd/boleteria-eventos/pull/478). Se probó la invocación inmediata por HTTP y el ciclo real de 30 segundos. Las bases y los archivos de mensajes fueron temporales. En 5 y 13 se sustituyó únicamente el generador de códigos en la copia de validación. El código duplicado ya existía en una boleta emitida de un evento de control.
+
+| Escenario | Acción y resultado observado |
+|---|---|
+| 5 | La segunda boleta recibió el código duplicado y se obtuvo otro. La compra dejó dos boletas emitidas, un aviso `enviada` con 1 intento y un mensaje con los dos adjuntos persistidos. |
+| 7 | Con `MENSAJERIA_FALLA=si`, la confirmación devolvió HTTP 204. Pago `aprobado`, reserva `pagada`, dos boletas emitidas y un aviso `pendiente` con 1 intento. Cero mensajes de entrega escritos. Falta consultar las boletas desde CU-11. |
+| 8a | Con una falla previa, se reinició conservando la base y la hora de prueba, con la mensajería funcional. El aviso pasó a `enviada` con 2 intentos. Se escribió un mensaje y los adjuntos coincidieron con los QR persistidos. Se conservaron los identificadores y códigos de ambas boletas. |
+| 8b | Con la falla activa, el siguiente ciclo dejó el aviso `pendiente` con 2 intentos y cero mensajes. Se conservaron las mismas dos boletas. |
+| 9 | El aviso pasó de `pendiente` con 4 intentos a `atencion_manual` con 5. Tras otro ciclo de 30 segundos, siguió en 5 sin escribir mensajes. El pago siguió aprobado y la reserva pagada, con las mismas dos boletas. Falta consultarlas desde CU-11. |
+| 13 | Los tres intentos de la segunda boleta chocaron con un código existente. La respuesta HTTP fue 204, con pago aprobado, reserva pagada, solicitud pendiente y cero boletas, avisos o mensajes de entrega. Se reinició con la misma base, el reloj a las 10:05 y el generador real. El ciclo completó la solicitud, emitió dos boletas distintas y dejó un solo aviso `enviada` con 1 intento y un mensaje. |
+
+#### Cancelación y concurrencia
+
+Ejecución manual con los servicios de `main` en `006b7be1fab10954613a0e33344da63e2df623ad`, Python 3.12.16 y PostgreSQL 18.4 aislado. Se invocaron los servicios de Pago y Cancelación y las tareas periódicas directamente, sin pasar por el formulario de cancelación.
+
+| Comprobación | Resultado observado |
+|---|---|
+| Escenario 12 | Antes de cancelar había dos boletas emitidas y un aviso de entrega pendiente con 1 intento. La cancelación conservó los códigos al anular ambas boletas. El siguiente ciclo dejó el aviso de entrega `descartada` con 1 intento y no envió boletas. El único mensaje fue el aviso de cancelación, sin adjuntos. |
+| Escenario 14 | Antes de cancelar había un pago aprobado, una reserva pagada, una solicitud pendiente y cero boletas o avisos. Después de cancelar, la recuperación dejó la solicitud `descartada`, cero boletas y cero avisos o mensajes de entrega. El único mensaje fue el aviso de cancelación, sin adjuntos. |
+| Dos envíos simultáneos | Las dos ejecuciones leyeron el mismo aviso pendiente antes de competir por su bloqueo, con conexiones independientes. Quedó un aviso `enviada` con 2 intentos, uno previo y uno nuevo. Se escribió una sola línea con dos adjuntos y se conservaron las mismas dos boletas. |
+
+Para cerrar T-35 quedan el cotejo del contenido de los QR que faltan, la consulta de CU-11 en los escenarios 7 y 9, y la confirmación del recorrido completo en la revisión integrada. La prueba coordinada de interrupción tras confirmar Pago y dos recuperaciones está documentada por Jesús en el [PR #345](https://github.com/yahirandresd/boleteria-eventos/pull/345).
