@@ -114,7 +114,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,25 h
       Nota: seguridad. `hashlib.scrypt` con sal por cuenta y comparación de tiempo constante (`hmac.compare_digest`). Ofrece también cómo calcular el resumen y la sal, para los datos de demostración.
 
-- [ ] T-15 Buscar organizadores en PostgreSQL
+- [x] T-15 Buscar organizadores en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_organizadores_postgresql.py`
       Escenarios: 1–3
       Depende de: T-06, T-13
