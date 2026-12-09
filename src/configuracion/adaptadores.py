@@ -17,11 +17,19 @@ from adaptadores.salida.pagos.registro_reembolsos_simulados import RegistroReemb
 from adaptadores.salida.persistencia.unidad_de_trabajo_postgresql import (
     UnidadDeTrabajoPostgresql,
 )
+from adaptadores.salida.qr.generador_qr_imagen import GeneradorQrImagen
 from hexagono.puertos.salida.consulta_sia import ConsultaSia
 from hexagono.puertos.salida.generador_codigos import GeneradorCodigos
+from hexagono.puertos.salida.generador_qr import GeneradorQr
 from hexagono.puertos.salida.pasarela_pago import PasarelaPago
 from hexagono.puertos.salida.reloj import Reloj
+from hexagono.puertos.salida.servicio_mensajeria import ServicioMensajeria
 from hexagono.puertos.salida.unidad_de_trabajo import UnidadDeTrabajo
+
+
+MENSAJERIA_PREDETERMINADA = (
+    "adaptadores.salida.mensajeria.mensajeria_consola.MensajeriaConsola"
+)
 
 
 @dataclass(frozen=True)
@@ -31,6 +39,8 @@ class Adaptadores:
     reloj: Reloj
     generador_codigos: GeneradorCodigos
     motor: Engine
+    servicio_mensajeria: ServicioMensajeria
+    generador_qr: GeneradorQr
 
 
 Puerto = TypeVar("Puerto")
@@ -49,6 +59,11 @@ def cargar_adaptadores() -> Adaptadores:
     if url.drivername not in ("postgresql", "postgresql+psycopg"):
         raise ValueError("DATABASE_URL debe indicar PostgreSQL con psycopg.")
 
+    ruta_mensajeria = getenv("MENSAJERIA", MENSAJERIA_PREDETERMINADA).strip()
+    servicio_mensajeria = _instanciar_adaptador(
+        "MENSAJERIA", ruta_mensajeria, ServicioMensajeria
+    )
+
     motor = create_engine(
         url.set(drivername="postgresql+psycopg"), isolation_level="READ COMMITTED"
     )
@@ -56,7 +71,15 @@ def cargar_adaptadores() -> Adaptadores:
     def crear_unidad_de_trabajo() -> UnidadDeTrabajo:
         return UnidadDeTrabajoPostgresql(motor)
 
-    return Adaptadores(crear_unidad_de_trabajo, consulta_sia, reloj, GeneradorCodigosSeguro(), motor)
+    return Adaptadores(
+        crear_unidad_de_trabajo=crear_unidad_de_trabajo,
+        consulta_sia=consulta_sia,
+        reloj=reloj,
+        generador_codigos=GeneradorCodigosSeguro(),
+        motor=motor,
+        servicio_mensajeria=servicio_mensajeria,
+        generador_qr=GeneradorQrImagen(),
+    )
 
 
 def cargar_pasarela_pago(motor: Engine) -> PasarelaPago:
