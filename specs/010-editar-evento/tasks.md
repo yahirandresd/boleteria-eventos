@@ -105,7 +105,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Depende de: T-12
       Estimación: 0,1 h
 
-- [ ] T-14 Crear la pantalla de edición
+- [x] T-14 Crear la pantalla de edición
       Archivos: `src/adaptadores/entrada/web/plantillas/edicion_evento.html`
       Escenarios: 1–15
       Depende de: T-05
