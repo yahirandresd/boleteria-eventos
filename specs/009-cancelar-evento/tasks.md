@@ -133,7 +133,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `EnviarAvisos` es el único que envía avisos (acuerdo del issue #8). Para el tipo «cancelación», el texto se arma al enviar, leyendo con `RepositorioPagos` el estado del pago en ese momento: «se reembolsan 80000» si ya está `reembolsado`, o «el reembolso está en trámite» si sigue `reembolso_pendiente`. Lleva el nombre del evento y dice que las boletas ya no son válidas. Un aviso por reserva, a su contacto (S-16). Confirmar el reembolso después no genera otro aviso.
 
-- [ ] T-14 Pedir los reembolsos y los avisos después de confirmar
+- [x] T-14 Pedir los reembolsos y los avisos después de confirmar
       Archivos: `src/hexagono/aplicacion/servicio_cancelar_evento.py`
       Escenarios: 1, 5, 6, 10
       Depende de: T-11, T-12, T-13, `EnviarAvisos` de CU-07

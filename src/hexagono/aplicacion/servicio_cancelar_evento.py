@@ -1,3 +1,4 @@
+import logging
 from collections import defaultdict
 from collections.abc import Callable
 
@@ -9,10 +10,15 @@ from hexagono.dominio.pago import Pago
 from hexagono.dominio.reserva import Reserva
 from hexagono.errores.error_cancelacion_evento import ErrorCancelacionEvento
 from hexagono.puertos.entrada.cancelar_evento import CancelarEvento
+from hexagono.puertos.entrada.enviar_avisos import EnviarAvisos
 from hexagono.puertos.entrada.resultado_cancelacion_evento import ResultadoCancelacionEvento
 from hexagono.puertos.entrada.solicitud_cancelacion_evento import SolicitudCancelacionEvento
+from hexagono.puertos.entrada.solicitud_envio_avisos import SolicitudEnvioAvisos
 from hexagono.puertos.salida.reloj import Reloj
 from hexagono.puertos.salida.unidad_de_trabajo import UnidadDeTrabajo
+
+
+logger = logging.getLogger(__name__)
 
 
 class ServicioCancelarEvento(CancelarEvento):
@@ -20,22 +26,42 @@ class ServicioCancelarEvento(CancelarEvento):
         self,
         crear_unidad_de_trabajo: Callable[[], UnidadDeTrabajo],
         reloj: Reloj,
+        reembolsar: Callable[[str], bool],
+        enviar_avisos: EnviarAvisos,
     ) -> None:
         self._crear_unidad_de_trabajo = crear_unidad_de_trabajo
         self._reloj = reloj
+        self._reembolsar = reembolsar
+        self._enviar_avisos = enviar_avisos
 
     def ejecutar(self, solicitud: SolicitudCancelacionEvento) -> ResultadoCancelacionEvento:
         evento, referencias_por_reserva = self._cancelar_en_transaccion(
             solicitud.identificador_evento
         )
+        reembolsos_solicitados = 0
+        reembolsos_pendientes = 0
+        for identificador_reserva, referencias in referencias_por_reserva.items():
+            for referencia in referencias:
+                reembolsos_solicitados += 1
+                try:
+                    reembolsado = self._reembolsar(referencia)
+                except Exception:
+                    logger.exception("Falló el reembolso de %s tras cancelar el evento.", referencia)
+                    reembolsado = False
+                if not reembolsado:
+                    reembolsos_pendientes += 1
+
+            try:
+                self._enviar_avisos.enviar_de_reserva(SolicitudEnvioAvisos(identificador_reserva))
+            except Exception:
+                logger.exception("Falló el envío de avisos de la reserva %s.", identificador_reserva)
+
         return ResultadoCancelacionEvento(
             identificador_evento=evento.identificador,
             nombre=evento.nombre,
             estado=evento.estado.value,
-            reembolsos_solicitados=0,
-            reembolsos_pendientes=sum(
-                len(referencias) for referencias in referencias_por_reserva.values()
-            ),
+            reembolsos_solicitados=reembolsos_solicitados,
+            reembolsos_pendientes=reembolsos_pendientes,
         )
 
     def _cancelar_en_transaccion(
