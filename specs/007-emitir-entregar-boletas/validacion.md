@@ -1,6 +1,6 @@
 # Guion de validación manual · CU-07 Emitir y entregar boletas
 
-Estado: **ejecución parcial registrada**. Los escenarios 6, 10 y 11 y el cotejo de sus QR constan en la [evidencia de Yahir](#evidencia-de-yahir). Las variantes de los escenarios 1–5, 7–9 y 12–14 constan en la [evidencia de Carlos](#evidencia-de-carlos), con sus respectivos entornos y alcances. Este guion cubre [T-35 #470](https://github.com/yahirandresd/boleteria-eventos/issues/470), la [especificación](spec.md) y la validación prevista en el [plan](plan.md).
+Estado: **validación completa en `main`**. La [validación de cierre](#validación-de-cierre-en-main) reúne los escenarios 1–14, el cotejo final de QR y la evidencia de recuperación y concurrencia. Se conservan las ejecuciones previas de [Yahir](#evidencia-de-yahir) y [Carlos](#evidencia-de-carlos). Este guion cubre [T-35 #470](https://github.com/yahirandresd/boleteria-eventos/issues/470), la [especificación](spec.md) y la validación prevista en el [plan](plan.md).
 
 Carlos ejecuta los escenarios 1–5, 7–9 y 12–14. Yahir ejecuta 6, 10 y 11, y coteja los QR con sus códigos. Coordinar con Jesús la recuperación tras reinicio y comparar la evidencia con el [PR #345 de CU-06](https://github.com/yahirandresd/boleteria-eventos/pull/345).
 
@@ -64,7 +64,7 @@ Todos los casos usan un evento publicado el **20 de diciembre de 2026 a las 19:0
 
 ### Carga en la copia de PostgreSQL
 
-Ejecutar en `psql`, con la aplicación detenida. Elegir el valor de `caso` de la tabla y usar una base de demostración limpia para repetir una variante. El bloque carga antecedentes, incluido un pago pendiente ya enrutado. La aprobación, el reembolso, la emisión y la mensajería se disparan desde la aplicación. Si la revisión ya exige `numero_intento` en `pagos`, incluir el valor 1 para cada uno de estos primeros intentos.
+Ejecutar en `psql`, con la aplicación detenida. Elegir el valor de `caso` de la tabla y usar una base de demostración limpia para repetir una variante. El bloque carga antecedentes, incluido un pago pendiente ya enrutado. La aprobación, el reembolso, la emisión y la mensajería se disparan desde la aplicación. Se guarda `numero_intento = 1` para cada uno de estos primeros intentos.
 
 ```sql
 \set ON_ERROR_STOP on
@@ -102,9 +102,9 @@ SELECT 'cu07-03-ocupacion', identificador_evento, identificador, '1053000999',
 FROM localidades
 WHERE :'caso' = '03' AND identificador_evento = 'cu07-03';
 
-INSERT INTO pagos (identificador, identificador_reserva, referencia, valor, creacion, estado)
+INSERT INTO pagos (identificador, identificador_reserva, referencia, numero_intento, valor, creacion, estado)
 SELECT identificador || '-intento-1', identificador, identificador || '-pago',
-       valor, '2026-12-10 10:03:00-05', 'pendiente'
+       1, valor, '2026-12-10 10:03:00-05', 'pendiente'
 FROM reservas
 WHERE identificador_evento = 'cu07-' || :'caso'
   AND identificador LIKE 'cu07-' || :'caso' || '-r%';
@@ -292,4 +292,39 @@ Ejecución manual con los servicios de `main` en `006b7be1fab10954613a0e33344da6
 | Escenario 14 | Antes de cancelar había un pago aprobado, una reserva pagada, una solicitud pendiente y cero boletas o avisos. Después de cancelar, la recuperación dejó la solicitud `descartada`, cero boletas y cero avisos o mensajes de entrega. El único mensaje fue el aviso de cancelación, sin adjuntos. |
 | Dos envíos simultáneos | Las dos ejecuciones leyeron el mismo aviso pendiente antes de competir por su bloqueo, con conexiones independientes. Quedó un aviso `enviada` con 2 intentos, uno previo y uno nuevo. Se escribió una sola línea con dos adjuntos y se conservaron las mismas dos boletas. |
 
-Para cerrar T-35 quedan el cotejo de los QR de los escenarios 5 y 13, la consulta de CU-11 en el escenario 9 y la confirmación del recorrido completo en la revisión integrada. Los QR de 1, 2, 4, 7 y 8a y la consulta de CU-11 del escenario 7 constan en la [evidencia de Yahir](#cotejo-de-qr-en-la-revisión-integrada). La prueba coordinada de interrupción tras confirmar Pago y dos recuperaciones está documentada por Jesús en el [PR #345](https://github.com/yahirandresd/boleteria-eventos/pull/345).
+Los pendientes de estas comprobaciones se retomaron en la [validación de cierre en main](#validación-de-cierre-en-main).
+
+## Validación de cierre en main
+
+El 9 de diciembre de 2026 se ejecutaron los escenarios 1–14 y sus variantes sobre `main` (`a4a89d0`), con Python 3.12.5, FastAPI 0.165.0 y PostgreSQL 18.7 en un contenedor temporal. Cada variante usó su propia base creada con `src/datos/esquema.sql`. Las confirmaciones, consultas y cancelaciones pasaron por las rutas de la aplicación. Para observar los intentos por separado, se usaron las tareas periódicas que compone `main.py`. En los escenarios 8a y 13 se recreó la aplicación sobre la misma base y se observó el ciclo periódico. El reloj, el generador con colisiones y el adaptador de prueba se configuraron solo para esta ejecución. `git diff -- src` quedó vacío.
+
+| Escenario | Resultado observado en `main` |
+|---|---|
+| 1 y 2 | Las cuatro variantes quedaron con solicitud completada, dos boletas y una entrega con un intento al responder la confirmación HTTP 204. Los valores fueron 40000 y 40000 para general, y 20000 y 40000 con descuento. |
+| 3 | Cuando faltó cupo para la compra vencida, quedó el pago reembolsado y un aviso de compra incumplible. Cero boletas y cero avisos de entrega. |
+| 4 | Tres confirmaciones de la misma referencia conservaron los dos identificadores, los dos códigos y un solo mensaje de entrega. |
+| 5 | Se forzó un código que ya pertenecía a otra boleta. El generador lo reemplazó por uno libre y quedaron dos boletas con códigos distintos y un solo aviso de entrega. Se leyeron los dos QR. |
+| 6 | Tres compradores de un mismo evento recibieron seis códigos distintos y no consecutivos. Se cotejaron los seis QR. El [generador seguro](../../src/adaptadores/salida/codigos/generador_codigos_seguro.py) usa 16 bytes aleatorios por código. |
+| 7 y 8 | El primer fallo dejó las boletas consultables y el aviso pendiente con un intento. Con el proveedor recuperado, el segundo intento escribió un solo mensaje con las mismas boletas. Con la falla activa, el aviso siguió pendiente con dos intentos y cero mensajes. |
+| 9 | El quinto fallo dejó el aviso en `atencion_manual`. Un ciclo adicional conservó el contador en cinco y el archivo siguió sin mensajes. CU-11 devolvió ambas boletas con sus mismos códigos y QR. Coincide con la [evidencia de CU-11 sobre main](../011-consultar-estado-reserva/validacion.md#repetición-en-main), integrada en el [#528](https://github.com/yahirandresd/boleteria-eventos/pull/528). |
+| 10 y 11 | Se observó una entrega en consola, otra en archivo al cambiar solo `MENSAJERIA` y otra con el adaptador temporal seleccionado por configuración. Se conservaron los códigos y los adjuntos correspondientes. |
+| 12 | La cancelación por HTTP anuló las dos boletas. El siguiente ciclo conservó el aviso de entrega como `descartada` con un intento. El único mensaje fue el aviso de cancelación, sin adjuntos de boletas. |
+| 13 | Después de tres colisiones quedaron el pago aprobado y la solicitud pendiente, sin boletas ni avisos de entrega. Al recrear la aplicación con el generador habitual, el ciclo emitió dos boletas y envió un aviso. Se leyeron los dos QR. |
+| 14 | Se canceló por HTTP antes de recuperar la emisión. La solicitud quedó `descartada`, sin boletas ni avisos de entrega. Se registró por separado el aviso de cancelación. |
+
+### Cotejo final de QR
+
+ZXing (`zxing-cpp` 3.2.1) leyó un solo QR por imagen. Los cuatro textos leídos coincidieron con `boletas.codigo` y los cuatro PNG coincidieron con los adjuntos de los mensajes de sus reservas.
+
+| Escenario | ID de boleta | Código en PostgreSQL | Texto leído del QR |
+|---|---:|---|---|
+| 5 | 3 | `1f386253cf63509d32460866c0be991e` | `1f386253cf63509d32460866c0be991e` |
+| 5 | 4 | `6ed7aee9c434dd49c72708f2c5eb6e7a` | `6ed7aee9c434dd49c72708f2c5eb6e7a` |
+| 13 | 3 | `3d7b9935e37adc8f76d5cf7816ab7fe8` | `3d7b9935e37adc8f76d5cf7816ab7fe8` |
+| 13 | 4 | `70d40972f66687e43a82e5f7745982e6` | `70d40972f66687e43a82e5f7745982e6` |
+
+### Recuperación y concurrencia
+
+En una base nueva, dos ejecuciones simultáneas de la tarea de emisión leyeron la misma solicitud pendiente. Quedó una solicitud completada, dos boletas y un solo aviso de entrega. En otra base, dos ejecuciones simultáneas leyeron el mismo aviso con un intento fallido previo. Se escribió una sola línea y el contador pasó de uno a dos. Se verificó que ambas ejecuciones leyeran la fila antes de competir por el bloqueo.
+
+La interrupción del proceso justo después de confirmar Pago y antes de emitir se conserva como evidencia coordinada de [CU-06](../006-procesar-resultado-pago/validacion.md#recuperación-de-punta-a-punta-tras-reinicio-y-dos-reintentos-simultáneos), integrada en el [#345](https://github.com/yahirandresd/boleteria-eventos/pull/345).
