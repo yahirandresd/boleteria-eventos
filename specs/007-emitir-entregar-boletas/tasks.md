@@ -139,7 +139,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: listar las pendientes de una reserva y las de todas, tomar una pendiente para enviarla (con bloqueo, sin esperar si otra ejecución ya la tiene) y guardar el resultado de un intento. Se integra junto con T-27.
 
-- [ ] T-16 Agregar boletas y solicitudes a la unidad de trabajo
+- [x] T-16 Agregar boletas y solicitudes a la unidad de trabajo
       Archivos: `src/hexagono/puertos/salida/unidad_de_trabajo.py`
       Escenarios: 1, 4, 13
       Depende de: T-13, T-14
