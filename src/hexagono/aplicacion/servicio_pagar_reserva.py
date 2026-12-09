@@ -70,4 +70,6 @@ class ServicioPagarReserva(PagarReserva):
         resultado = self._procesar_resultado.ejecutar(
             SolicitudProcesarResultadoPago(referencia=referencia, resultado=estado.value)
         )
+        if resultado.estado is None:
+            raise ErrorPago("No existe un pago con esa referencia.")
         return ResultadoPago(estado=resultado.estado)

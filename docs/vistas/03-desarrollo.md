@@ -73,6 +73,8 @@ Los puertos son clases abstractas (`ABC`). Los DTO son `dataclass` con tipos sim
 
 Para aplicar una respuesta inmediata de la pasarela, `PagarReserva` invoca `ProcesarResultadoPago` (puerto de entrada), como establece [ADR-006](../adr/ADR-006-integracion-pasarelas.md). El adaptador web de confirmaciones usa ese mismo puerto para los resultados posteriores.
 
+Al aprobar una compra viable, CU-06 registra la solicitud pendiente en la misma `UnidadDeTrabajo` que guarda el pago aprobado y la reserva pagada. `RepositorioSolicitudesEmision.registrar_pendiente(identificador_reserva, referencia_pago)` conserva una sola solicitud por reserva en PostgreSQL. CU-07 recupera las pendientes después de reiniciar, vuelve a leer la reserva bajo el bloqueo del evento y confirma las boletas, el aviso y la finalización de la solicitud en una sola transacción. Si la reserva está anulada, descarta la solicitud.
+
 ### Puertos de salida y adaptadores
 
 | Puerto de salida | Adaptadores | ADR |
