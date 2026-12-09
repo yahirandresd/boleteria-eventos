@@ -18,3 +18,8 @@ class RepositorioBoletas(ABC):
     def listar_vigentes_por_reserva(self, identificador_reserva: str) -> list[Boleta]:
         """Devuelve las boletas emitidas y no anuladas de la reserva."""
         raise NotImplementedError
+
+    @abstractmethod
+    def actualizar_estado(self, boleta: Boleta) -> None:
+        """Guarda el estado de una boleta existente en la transacción actual; el código no cambia."""
+        raise NotImplementedError

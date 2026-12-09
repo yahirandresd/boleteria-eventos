@@ -78,7 +78,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Estimación: 0,1 h
       Responsable: `yahirandresd`
 
-- [ ] T-08 Leer y guardar las boletas de una reserva
+- [x] T-08 Leer y guardar las boletas de una reserva
       Archivos: `src/hexagono/puertos/salida/repositorio_boletas.py`
       Escenarios: 1
       Depende de: `RepositorioBoletas` de CU-07
