@@ -31,7 +31,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: usuario y resumen de la contraseña, con su sal. Nunca la contraseña en claro.
 
-- [ ] T-03 Definir la solicitud de ingreso
+- [x] T-03 Definir la solicitud de ingreso
       Archivos: `src/hexagono/puertos/entrada/solicitud_ingreso.py`
       Escenarios: 1–3
       Depende de: ninguna
