@@ -278,7 +278,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: lee `MENSAJERIA` y carga la clase como hace con las pasarelas, validando al arrancar que implemente `ServicioMensajeria`. Crea `GeneradorQrImagen`.
 
-- [ ] T-33 Agregar la variable de la mensajería
+- [x] T-33 Agregar la variable de la mensajería
       Archivos: `.env.example`
       Escenarios: 10
       Depende de: T-32
