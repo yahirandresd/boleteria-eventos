@@ -57,7 +57,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: buscar un organizador por su usuario.
 
-- [ ] T-07 Definir el puerto VerificadorClave
+- [x] T-07 Definir el puerto VerificadorClave
       Archivos: `src/hexagono/puertos/salida/verificador_clave.py`
       Escenarios: 1–3
       Depende de: ninguna
