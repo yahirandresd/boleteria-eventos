@@ -40,7 +40,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,1 h
       Nota: identificador del evento, nombre, fecha, hora de inicio, lugar y la lista de `DatosLocalidad` de CU-01.
 
-- [ ] T-05 Definir el resultado de la edición
+- [x] T-05 Definir el resultado de la edición
       Archivos: `src/hexagono/puertos/entrada/resultado_edicion_evento.py`
       Escenarios: 1–5
       Depende de: ninguna
