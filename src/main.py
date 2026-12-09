@@ -13,6 +13,7 @@ from adaptadores.entrada.periodico.reintentar_reembolsos import TareaReintentarR
 from adaptadores.entrada.periodico.vencer_reservas import TareaVencerReservas
 from adaptadores.entrada.web.cartelera import crear_router_cartelera
 from adaptadores.entrada.web.confirmaciones_pago import crear_router_confirmaciones_pago
+from adaptadores.entrada.web.consulta_reserva import crear_router_consulta_reserva
 from adaptadores.entrada.web.demostracion import crear_router_demostracion
 from adaptadores.entrada.web.pago import crear_router_pago
 from adaptadores.entrada.web.publicacion_evento import crear_router_publicacion_evento
@@ -22,6 +23,7 @@ from adaptadores.salida.persistencia.bloqueo_reembolso_postgresql import Bloqueo
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from configuracion.adaptadores import cargar_adaptadores, cargar_pasarela_pago
 from hexagono.aplicacion.servicio_consultar_cartelera import ServicioConsultarCartelera
+from hexagono.aplicacion.servicio_consultar_reserva import ServicioConsultarReserva
 from hexagono.aplicacion.servicio_entregar_boletas import ServicioEntregarBoletas
 from hexagono.aplicacion.servicio_enviar_avisos import ServicioEnviarAvisos
 from hexagono.aplicacion.servicio_pagar_reserva import ServicioPagarReserva
@@ -136,6 +138,11 @@ def crear_app() -> FastAPI:
     aplicacion.mount("/estaticos", StaticFiles(directory=Path(__file__).parent / "adaptadores" / "entrada" / "web" / "estaticos"), name="estaticos")
     aplicacion.include_router(crear_router_cartelera(consultar_cartelera))
     aplicacion.include_router(crear_router_reserva(reservar_boletas))
+    consultar_reserva = ServicioConsultarReserva(
+        crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
+        reloj=adaptadores.reloj,
+    )
+    aplicacion.include_router(crear_router_consulta_reserva(consultar_reserva))
 
     aplicacion.include_router(crear_router_pago(pagar_reserva))
     aplicacion.include_router(crear_router_confirmaciones_pago(procesar_resultado))

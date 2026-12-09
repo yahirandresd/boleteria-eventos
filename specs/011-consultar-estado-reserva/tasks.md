@@ -35,7 +35,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **Soto
       Archivos: `src/adaptadores/entrada/web/plantillas/consulta_reserva.html`
       Escenarios: 1–11. Mostrar el formulario y los estados aprobados en la especificación, incluido «reembolso en trámite» y «reembolsado». Mostrar el código y el QR de las boletas disponibles. La respuesta sin coincidencia usa el mensaje común y no muestra pagos ni boletas.
       Depende de: T-02 y del formato de boletas de CU-07.
-- [ ] T-09 Componer la consulta con el reloj y los repositorios (0,25 h)
+- [x] T-09 Componer la consulta con el reloj y los repositorios (0,25 h)
       Archivos: `src/main.py`
       Escenarios: 1–11. Montar la ruta del comprador e inyectar la unidad de trabajo y el reloj configurados, con el repositorio de boletas que integra CU-07.
       Depende de: T-05, T-06 y T-07.
