@@ -236,7 +236,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: tomar un aviso con `SELECT ... FOR UPDATE SKIP LOCKED` (plan, «Un solo envío por aviso»). Se integra junto con T-15.
 
-- [ ] T-28 Crear los repositorios nuevos en la unidad de trabajo
+- [x] T-28 Crear los repositorios nuevos en la unidad de trabajo
       Archivos: `src/adaptadores/salida/persistencia/unidad_de_trabajo_postgresql.py`
       Escenarios: 1, 4, 13
       Depende de: T-16, T-25, T-26

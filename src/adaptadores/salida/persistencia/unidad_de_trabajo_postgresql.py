@@ -2,6 +2,9 @@ from types import TracebackType
 
 from sqlalchemy import Connection, Engine, RootTransaction
 
+from adaptadores.salida.persistencia.repositorio_boletas_postgresql import (
+    RepositorioBoletasPostgresql,
+)
 from adaptadores.salida.persistencia.repositorio_eventos_postgresql import (
     RepositorioEventosPostgresql,
 )
@@ -41,6 +44,7 @@ class UnidadDeTrabajoPostgresql(UnidadDeTrabajo):
         self._conexion = self._motor.connect()
         try:
             self._transaccion = self._conexion.begin()
+            self.boletas = RepositorioBoletasPostgresql(self._conexion)
             self.eventos = RepositorioEventosPostgresql(self._conexion)
             self.reservas = RepositorioReservasPostgresql(self._conexion)
             self.pagos = RepositorioPagosPostgresql(self._conexion)
