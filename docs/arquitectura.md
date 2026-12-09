@@ -42,7 +42,7 @@ Dos personas usan el sistema: el comprador y el organizador. Se relaciona con tr
 
 [Lógica](vistas/01-logica.md) | [Procesos](vistas/02-procesos.md) | [Desarrollo](vistas/03-desarrollo.md) | [Física](vistas/04-fisica.md)
 
-El [inventario de escenarios (+1)](drivers.md#6-escenarios-1) enlaza los diagramas de secuencia integrados e indica cuáles faltan.
+El [inventario de escenarios (+1)](drivers.md#6-escenarios-1) enlaza los seis diagramas de secuencia en el repositorio.
 
 Las dos vistas y los seis diagramas registrados en los issues #234 a #241 forman parte del cierre documental de la Iteración 0. Su seguimiento está en el [hito de Iteración 0](https://github.com/yahirandresd/boleteria-eventos/milestone/3) y sus estimaciones quedan fuera de la carga de la Iteración 2.
 
@@ -52,13 +52,13 @@ La marca ✓ indica que la vista documenta el elemento. Cuando una fila agrupa v
 
 | Driver o ADR | Lógica | Desarrollo | Procesos | Física |
 |--------------|:------:|:----------:|:--------:|:------:|
-| CU-04 a CU-09 (primarios) | ✓ | ✓ | CU-04, CU-05 y CU-08. | |
-| EAC-01, EAC-02 | | ✓ | | |
+| CU-04 a CU-09 (primarios) | ✓ | ✓ | CU-04 a CU-09 | CU-07 y CU-08 |
+| EAC-01, EAC-02 | | ✓ | ✓ | ✓ |
 | EAC-03 | ✓ | ✓ | ✓ | |
-| EAC-04 | ✓ | ✓ | pendiente | |
+| EAC-04 | ✓ | ✓ | ✓ | |
 | EAC-05 | ✓ | ✓ | ✓ | |
 | EAC-06 | ✓ | ✓ | | |
-| EAC-07 | ✓ | ✓ | pendiente | |
+| EAC-07 | ✓ | ✓ | ✓ | |
 | RT-01, RT-04, RT-05 | | ✓ | | |
 | RT-02 | | ✓ | | ✓ |
 | RT-03 | ✓ | ✓ | ✓ | |
@@ -114,7 +114,7 @@ Los riesgos R-01 a R-06 están en [vision.md](vision.md#6-supuestos-y-riesgos-in
 
 | ID | Deuda | Origen | Impacto | Respuesta |
 |----|-------|--------|---------|-----------|
-| DT-01 | El pago queda pendiente si el proceso cae entre el cobro y el registro del resultado. En la iteración 1 también queda pendiente si la aprobación llega cuando la reserva ya venció o el evento ya inició. En ese caso la reserva conserva su estado. | ADR-006 y acuerdo de iteración en PR #105 | Puede quedar un cobro aprobado en la pasarela mientras el sistema muestra el pago como pendiente. | CU-06 resolverá las confirmaciones tardías en la iteración 2, comprobando cupo e inicio y aplicando el reembolso y el aviso cuando corresponda. La conciliación automática queda fuera del alcance. |
+| DT-01 | El pago puede quedar pendiente si el proceso cae entre el cobro y el registro del resultado. | ADR-006 y acuerdo de iteración en PR #105 | Puede quedar un cobro aprobado en la pasarela mientras el sistema muestra el pago como pendiente. | [CU-06](../specs/006-procesar-resultado-pago/spec.md) aplica las confirmaciones recibidas. Ante una aprobación tardía, reevalúa la compra y solicita un reembolso con aviso si no se puede cumplir. La conciliación automática queda fuera del alcance. |
 | DT-02 | Las confirmaciones simuladas no están firmadas | ADR-006 | Alguien podría enviar una falsa | Se acepta con simuladas; obligatorio con una pasarela real |
 | DT-03 | No hay recuperación de contraseña del organizador | ADR-009 | Se restablece con el script | Se acepta en esta etapa |
 | DT-04 | El comprador no demuestra ser titular del documento | Enunciado, ADR-009 | Uso indebido de un descuento | La impone el enunciado |
