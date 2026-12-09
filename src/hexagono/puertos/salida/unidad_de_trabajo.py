@@ -5,6 +5,7 @@ from types import TracebackType
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from hexagono.puertos.salida.repositorio_boletas import RepositorioBoletas
     from hexagono.puertos.salida.repositorio_eventos import RepositorioEventos
     from hexagono.puertos.salida.repositorio_notificaciones import RepositorioNotificaciones
     from hexagono.puertos.salida.repositorio_pagos import RepositorioPagos
@@ -13,6 +14,7 @@ if TYPE_CHECKING:
 
 
 class UnidadDeTrabajo(ABC):
+    boletas: RepositorioBoletas
     eventos: RepositorioEventos
     reservas: RepositorioReservas
     pagos: RepositorioPagos

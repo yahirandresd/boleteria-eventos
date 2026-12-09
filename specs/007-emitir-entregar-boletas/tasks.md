@@ -139,7 +139,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: listar las pendientes de una reserva y las de todas, tomar una pendiente para enviarla (con bloqueo, sin esperar si otra ejecución ya la tiene) y guardar el resultado de un intento. Se integra junto con T-27.
 
-- [ ] T-16 Agregar boletas y solicitudes a la unidad de trabajo
+- [x] T-16 Agregar boletas y solicitudes a la unidad de trabajo
       Archivos: `src/hexagono/puertos/salida/unidad_de_trabajo.py`
       Escenarios: 1, 4, 13
       Depende de: T-13, T-14
@@ -147,7 +147,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: atributos `boletas` y `solicitudes_emision`. Si el #341 ya agregó `solicitudes_emision`, solo se agrega `boletas`. Se integra junto con T-28.
 
-- [ ] T-17 Enviar y reintentar los avisos
+- [x] T-17 Enviar y reintentar los avisos
       Archivos: `src/hexagono/aplicacion/servicio_enviar_avisos.py`
       Escenarios: 1, 7–9, 12
       Depende de: T-03, T-12, T-13, T-15, T-16. Para integrarla y validarla con PostgreSQL, también T-28, que conecta el repositorio de boletas en la unidad de trabajo.
@@ -155,7 +155,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: por cada aviso pendiente, en su propia transacción: lo toma, comprueba que sigue «pendiente», arma el mensaje según su tipo, lo envía, registra el intento y confirma. Entrega: nombre del evento y boletas vigentes con código y QR; no se envía si la reserva está anulada (escenario 12). Compra incumplible: el contenido guardado por CU-06. Cancelación: texto según el estado actual del pago (plan de CU-09). Al quinto intento fallido, «atención manual» (escenario 9). Si otra ejecución ya tomó el aviso, lo salta.
 
-- [ ] T-18 Emitir el juego completo y retomar las emisiones pendientes
+- [x] T-18 Emitir el juego completo y retomar las emisiones pendientes
       Archivos: `src/hexagono/aplicacion/servicio_entregar_boletas.py`
       Escenarios: 1–5, 13, 14
       Depende de: T-04, T-05, T-07, T-10, T-12, T-13, T-14, T-16
@@ -236,7 +236,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: tomar un aviso con `SELECT ... FOR UPDATE SKIP LOCKED` (plan, «Un solo envío por aviso»). Se integra junto con T-15.
 
-- [ ] T-28 Crear los repositorios nuevos en la unidad de trabajo
+- [x] T-28 Crear los repositorios nuevos en la unidad de trabajo
       Archivos: `src/adaptadores/salida/persistencia/unidad_de_trabajo_postgresql.py`
       Escenarios: 1, 4, 13
       Depende de: T-16, T-25, T-26
@@ -252,7 +252,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: borra primero las boletas de sus propias reservas (ADR-011).
 
-- [ ] T-30 Retomar las emisiones en la tarea periódica
+- [x] T-30 Retomar las emisiones en la tarea periódica
       Archivos: `src/adaptadores/entrada/periodico/entregar_boletas.py`
       Escenarios: 13, 14
       Depende de: T-10
@@ -260,7 +260,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `TareaEntregarBoletas` llama a `EntregarBoletas.procesar_pendientes()`.
 
-- [ ] T-31 Reintentar los avisos en la tarea periódica
+- [x] T-31 Reintentar los avisos en la tarea periódica
       Archivos: `src/adaptadores/entrada/periodico/enviar_avisos.py`
       Escenarios: 8, 9, 12
       Depende de: T-12

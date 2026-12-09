@@ -125,7 +125,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `jesucr1st0`
       Nota: por cada referencia, pide el reembolso a la pasarela original con `EnrutadorPasarelas` y fuera de la transacción del evento. Si se confirma, deja el pago `reembolsado` en una transacción corta; si falla, lo deja `reembolso_pendiente` para la tarea periódica. Es idempotente por referencia, así que un reintento no devuelve dos veces. Informa cuántos quedaron pendientes.
 
-- [ ] T-13 Armar el aviso de cancelación al enviarlo
+- [x] T-13 Armar el aviso de cancelación al enviarlo
       Archivos: `src/hexagono/aplicacion/servicio_enviar_avisos.py` (`EnviarAvisos`, de CU-07)
       Escenarios: 1, 5, 6, 10
       Depende de: `ServicioEnviarAvisos` de CU-07
