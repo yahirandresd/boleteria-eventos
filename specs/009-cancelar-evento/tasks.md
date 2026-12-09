@@ -187,7 +187,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
 
 ## Etapa 3: web del organizador
 
-- [ ] T-20 Crear la pantalla de cancelación
+- [x] T-20 Crear la pantalla de cancelación
       Archivos: `src/adaptadores/entrada/web/plantillas/cancelacion_evento.html`
       Escenarios: 1, 7, 14
       Depende de: T-06
