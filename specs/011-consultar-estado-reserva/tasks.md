@@ -27,7 +27,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **Soto
       Escenarios: 1–3, 7–9 y 11. Filtrar por reserva y tomar el primer resultado por creación descendente y consecutivo descendente. Verificar el contrato con los datos de Pago y el tratamiento histórico acordado en el plan.
       Depende de: T-04 y del consecutivo persistido en el flujo de Pago ([#346](https://github.com/yahirandresd/boleteria-eventos/issues/346)), incluida la restricción única por reserva y número de intento.
       Integración: T-04 y T-06 son una excepción a integrar cada puerto con su adaptador. T-04 publica la operación sin `@abstractmethod` mientras se incorpora el consecutivo. En T-06, agregar `@abstractmethod` a `obtener_ultimo_intento` e implementar la consulta PostgreSQL en el mismo PR. Verificar que `RepositorioPagosPostgresql` se puede instanciar al arrancar la aplicación.
-- [ ] T-07 Conectar el formulario a ConsultarReserva (0,25 h)
+- [x] T-07 Conectar el formulario a ConsultarReserva (0,25 h)
       Archivos: `src/adaptadores/entrada/web/consulta_reserva.py`
       Escenarios: 1–11. Servir el formulario por GET y recibir identificador y documento por POST. Usar el mismo resultado web para reserva inexistente y documento incorrecto, antes de renderizar información de compra.
       Depende de: T-03 y T-08.
