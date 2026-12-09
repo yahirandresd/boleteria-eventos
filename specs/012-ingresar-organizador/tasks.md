@@ -136,7 +136,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
 
 ## Etapa 3: web del organizador
 
-- [ ] T-18 Firmar y verificar la sesión del organizador
+- [x] T-18 Firmar y verificar la sesión del organizador
       Archivos: `src/adaptadores/entrada/web/sesion_organizador.py`
       Escenarios: 4–8
       Depende de: ninguna
