@@ -51,7 +51,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: recibe un código y devuelve el PNG del QR en Base64 puro.
 
-- [ ] T-05 Definir el error de la emisión
+- [x] T-05 Definir el error de la emisión
       Archivos: `src/hexagono/errores/error_emision.py`
       Escenarios: 13
       Depende de: ninguna
