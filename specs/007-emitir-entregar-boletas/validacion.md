@@ -202,7 +202,7 @@ Esta ejecución cubre la confirmación de CU-06 y la entrega de CU-07 a través 
 
 #### Cotejo de QR
 
-**Cumple para las 12 boletas de `06`, `10a`, `10b` y `11`.** Se decodificó el Base64 de PostgreSQL a PNG y se leyeron las imágenes con ZXing (`zxing-cpp` 2.3.0). Cada PNG contenía un único QR cuyo texto coincidió exactamente con `boletas.codigo` y con el código mostrado en el mensaje. En `10b` y `11` también se leyeron los cuatro adjuntos de los mensajes y se verificó que su Base64 coincidiera con PostgreSQL. En `06` y `10a`, la consola mostró los códigos y los nombres de los adjuntos. El cotejo de QR de los demás escenarios queda pendiente.
+**Cumple para las 12 boletas de `06`, `10a`, `10b` y `11`.** Se decodificó el Base64 de PostgreSQL a PNG y se leyeron las imágenes con ZXing (`zxing-cpp` 2.3.0). Cada PNG contenía un único QR cuyo texto coincidió exactamente con `boletas.codigo` y con el código mostrado en el mensaje. En `10b` y `11` también se leyeron los cuatro adjuntos de los mensajes y se verificó que su Base64 coincidiera con PostgreSQL. En `06` y `10a`, la consola mostró los códigos y los nombres de los adjuntos. Los QR de los escenarios 1, 2, 4, 7 y 8a se cotejan en la [revisión integrada](#cotejo-de-qr-en-la-revisión-integrada).
 
 | Reserva | ID de boleta | Código en PostgreSQL y en el mensaje | Texto leído del QR |
 |---|---:|---|---|
@@ -218,6 +218,39 @@ Esta ejecución cubre la confirmación de CU-06 y la entrega de CU-07 a través 
 | `cu07-10b-r1` | 4 | `ef7e48906494950072b86d6e9d48b208` | `ef7e48906494950072b86d6e9d48b208` |
 | `cu07-11-r1` | 1 | `39057127d86a0a1b033567ae390183a7` | `39057127d86a0a1b033567ae390183a7` |
 | `cu07-11-r1` | 2 | `5c1c1ae32ac9af62aca8de6278871eff` | `5c1c1ae32ac9af62aca8de6278871eff` |
+
+#### Cotejo de QR en la revisión integrada
+
+Ejecución del **9 de diciembre de 2026** sobre `7b90a684187e7072208affced29b023e708299f3` (`origin/main`, ya con la invocación inmediata del [PR #478](https://github.com/yahirandresd/boleteria-eventos/pull/478)), con Python 3.12.5, las versiones de `requirements.txt` y PostgreSQL 18.7. Se usaron tres bases nuevas con `esquema.sql` y los datos del guion (con `numero_intento` 1 en cada pago), `PasarelaDiferida`, `MensajeriaArchivo` con un `mensajes.jsonl` por base y el reloj de validación del guion. Las confirmaciones se enviaron por `POST /confirmaciones-pago`.
+
+| Escenario | Variante | Estado | Resultado observado |
+|---|---|---|---|
+| 1 | `01a` | **cumple** | Confirmación a las 10:05, HTTP 204. En la misma respuesta, sin esperar el ciclo: pago `aprobado`, reserva `pagada`, solicitud `completada`, 2 boletas de 40000 y un aviso de entrega `enviada` con 1 intento. |
+| 1 | `01b` | **cumple** | Confirmación a las 10:11, con cupo suficiente, HTTP 204. Mismo resultado que `01a`, con el pago aprobado a las 10:11. Un mensaje. |
+| 2 | `02a` | **cumple** | Boletas de 40000 y 40000. |
+| 2 | `02b` | **cumple** | Boletas de 20000 y 40000, total 60000. |
+| 4 | `04` | **cumple** | Tres confirmaciones a las 10:05, 10:06 y 10:07, todas HTTP 204. Después de cada una seguían las boletas 7 y 8 con los mismos códigos, un aviso de entrega con 1 intento y un mensaje para la reserva. |
+| 7 | `07` | **cumple** | Con `MENSAJERIA_FALLA=si`, HTTP 204: pago `aprobado`, reserva `pagada`, 2 boletas emitidas, aviso de entrega `pendiente` con 1 intento y 0 mensajes. La consulta de CU-11 (`POST /consulta-reserva` con la reserva y el documento `1053000111`) devolvió HTTP 200 con la reserva pagada y los dos códigos. |
+| 8 | `08a` | **cumple** | Se reinició con la misma base, el reloj a las 10:05 y la mensajería funcional. El ciclo de avisos dejó la entrega `enviada` con 2 intentos y escribió un mensaje. Las dos boletas conservaron su identificador y su código. |
+
+Se decodificó el Base64 de cada boleta a PNG y se leyó con ZXing (`zxing-cpp` 3.2.1). **Cumple para las 12 boletas:** cada PNG contenía un único QR cuyo texto coincidió exactamente con `boletas.codigo`. Además, cada imagen coincidió con un adjunto del mensaje de su reserva y el texto de ese mensaje incluía el código. Los 6 mensajes tenían 2 adjuntos cada uno.
+
+| Reserva | ID de boleta | Código en PostgreSQL y en el mensaje | Texto leído del QR |
+|---|---:|---|---|
+| `cu07-01a-r1` | 1 | `8a89101485f75d0de8d8bf2421576111` | `8a89101485f75d0de8d8bf2421576111` |
+| `cu07-01a-r1` | 2 | `f7c4a9f9bf9d803b0b43bd1babd009f9` | `f7c4a9f9bf9d803b0b43bd1babd009f9` |
+| `cu07-02a-r1` | 3 | `cee300f15e836946e3548bcb56f99b9f` | `cee300f15e836946e3548bcb56f99b9f` |
+| `cu07-02a-r1` | 4 | `6beee2030b409c0e51e907ac784c4def` | `6beee2030b409c0e51e907ac784c4def` |
+| `cu07-02b-r1` | 5 | `b00e77855127efd3a4691d46b766f21e` | `b00e77855127efd3a4691d46b766f21e` |
+| `cu07-02b-r1` | 6 | `f1d772dc3d8ca5fc9faa0ca2ccdd6e62` | `f1d772dc3d8ca5fc9faa0ca2ccdd6e62` |
+| `cu07-04-r1` | 7 | `d25085d86a1c3bc5f9c7fca20d1a54d7` | `d25085d86a1c3bc5f9c7fca20d1a54d7` |
+| `cu07-04-r1` | 8 | `ee5e91f817b0ad4f37ce2ffee960c512` | `ee5e91f817b0ad4f37ce2ffee960c512` |
+| `cu07-01b-r1` | 1 | `33beaf6454c47357999d1b468fdda97d` | `33beaf6454c47357999d1b468fdda97d` |
+| `cu07-01b-r1` | 2 | `f43c2a99f8ad6e36d7604535330e50cc` | `f43c2a99f8ad6e36d7604535330e50cc` |
+| `cu07-07-r1` | 1 | `288a440b573d13d2976898f69a2289a2` | `288a440b573d13d2976898f69a2289a2` |
+| `cu07-07-r1` | 2 | `5c94dbfa2183991ae7239b88295efb3c` | `5c94dbfa2183991ae7239b88295efb3c` |
+
+Los QR de los escenarios 5 y 13 no se repitieron aquí: necesitan sustituir el generador de códigos en una copia, como en la evidencia de Carlos.
 
 ### Evidencia de Carlos
 
@@ -259,4 +292,4 @@ Ejecución manual con los servicios de `main` en `006b7be1fab10954613a0e33344da6
 | Escenario 14 | Antes de cancelar había un pago aprobado, una reserva pagada, una solicitud pendiente y cero boletas o avisos. Después de cancelar, la recuperación dejó la solicitud `descartada`, cero boletas y cero avisos o mensajes de entrega. El único mensaje fue el aviso de cancelación, sin adjuntos. |
 | Dos envíos simultáneos | Las dos ejecuciones leyeron el mismo aviso pendiente antes de competir por su bloqueo, con conexiones independientes. Quedó un aviso `enviada` con 2 intentos, uno previo y uno nuevo. Se escribió una sola línea con dos adjuntos y se conservaron las mismas dos boletas. |
 
-Para cerrar T-35 quedan el cotejo del contenido de los QR que faltan, la consulta de CU-11 en los escenarios 7 y 9, y la confirmación del recorrido completo en la revisión integrada. La prueba coordinada de interrupción tras confirmar Pago y dos recuperaciones está documentada por Jesús en el [PR #345](https://github.com/yahirandresd/boleteria-eventos/pull/345).
+Para cerrar T-35 quedan el cotejo de los QR de los escenarios 5 y 13, la consulta de CU-11 en el escenario 9 y la confirmación del recorrido completo en la revisión integrada. Los QR de 1, 2, 4, 7 y 8a y la consulta de CU-11 del escenario 7 constan en la [evidencia de Yahir](#cotejo-de-qr-en-la-revisión-integrada). La prueba coordinada de interrupción tras confirmar Pago y dos recuperaciones está documentada por Jesús en el [PR #345](https://github.com/yahirandresd/boleteria-eventos/pull/345).
