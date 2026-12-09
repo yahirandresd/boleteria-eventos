@@ -204,14 +204,14 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,25 h
       Nota: arma `ServicioIngresarOrganizador`, `ServicioConsultarBorradores` y `SesionOrganizador` con `Reloj`. Las rutas del comprador no cambian (escenario 9).
 
-- [ ] T-27 Agregar el marcador de la clave de sesión
+- [x] T-27 Agregar el marcador de la clave de sesión
       Archivos: `.env.example`
       Escenarios: 1
       Depende de: T-25
       Estimación: 0,1 h
       Nota: `CLAVE_SESION=CAMBIAR-POR-UN-SECRETO-PROPIO`, que la aplicación rechaza.
 
-- [ ] T-28 Explicar la clave de sesión y la recreación de la base
+- [x] T-28 Explicar la clave de sesión y la recreación de la base
       Archivos: `README.md`
       Escenarios: 1
       Depende de: T-17, T-27
