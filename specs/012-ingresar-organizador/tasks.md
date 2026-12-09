@@ -107,7 +107,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: usuario (clave primaria), resumen y sal.
 
-- [ ] T-14 Verificar contraseñas con scrypt
+- [x] T-14 Verificar contraseñas con scrypt
       Archivos: `src/adaptadores/salida/claves/verificador_clave_scrypt.py`
       Escenarios: 1–3
       Depende de: T-07
