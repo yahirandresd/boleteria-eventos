@@ -26,7 +26,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Las tareas correspo
   - Archivos: `src/adaptadores/entrada/web/`, `src/configuracion/adaptadores.py` si aplica y `src/main.py`.
   - Escenarios: 1–10. Montar el POST del plan y mantener el mismo servicio para el resultado inmediato de CU-05. Conectar el reintento periódico y el flujo de avisos coordinado con CU-07.
   - Depende de: T-04 y T-05.
-- [ ] T-07 Ejecutar y documentar la validación manual (2,5 h: Jesús 2 h, Carlos 0,5 h)
+- [x] T-07 Ejecutar y documentar la validación manual (2,5 h: Jesús 2 h, Carlos 0,5 h)
   - Archivos: `specs/006-procesar-resultado-pago/validacion.md` y datos de demostración si hacen falta.
   - Escenarios: 1–10. Comprobar estados y cantidades de boletas, avisos y devoluciones en PostgreSQL. Incluir confirmaciones repetidas, reembolso aplicado con respuesta perdida, reinicio y reintento sin segundo desembolso, y verificar que el pago inmediato de CU-05 sigue funcionando. Con CU-07, simular una caída después de guardar el pago aprobado y antes de emitir las boletas. Al recuperar el proceso, comprobar que se emiten exactamente las dos boletas de la compra y que repetir la confirmación no crea otras.
   - Depende de: T-06. CU-07 habilita la emisión de punta a punta. Para los casos de cancelación, preparar una reserva anulada o usar CU-09 una vez disponible.
