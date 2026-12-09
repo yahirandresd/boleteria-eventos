@@ -176,7 +176,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: la entrega pendiente pasa a `descartada`. La tarea periódica solo reintenta las `pendientes`, así que no la vuelve a enviar.
 
-- [ ] T-19 Simular una pasarela que falla al reembolsar
+- [x] T-19 Simular una pasarela que falla al reembolsar
       Archivos: pasarela simulada de `src/adaptadores/salida/pagos/`
       Escenarios: 5
       Depende de: T-12
