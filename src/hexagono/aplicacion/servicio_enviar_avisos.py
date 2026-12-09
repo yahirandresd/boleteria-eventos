@@ -72,8 +72,12 @@ class ServicioEnviarAvisos(EnviarAvisos):
                 else None
             )
             reembolso = "El reembolso está en trámite."
-            if pago is not None and pago.estado == EstadoPago.REEMBOLSADO:
-                reembolso = f"Se reembolsan {pago.valor} pesos."
+            if pago is not None:
+                valor = f"{pago.valor:,}".replace(",", ".")
+                if pago.estado == EstadoPago.REEMBOLSADO:
+                    reembolso = f"Se reembolsan {valor} pesos."
+                else:
+                    reembolso = f"El reembolso de {valor} pesos está en trámite."
             return Mensaje(
                 destinatario=aviso.destinatario,
                 asunto=f"Cancelación de {reserva.evento.nombre}",
