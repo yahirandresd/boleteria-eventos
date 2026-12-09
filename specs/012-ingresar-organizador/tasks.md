@@ -185,6 +185,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Depende de: T-18
       Estimación: 0,1 h
       Nota: `GET` y `POST /reloj` exigen sesión; sin ella, la hora no cambia.
+      Avance: el router ya revisa la sesión si la recibe (PR #502); se marca y se cierra cuando T-26 (#430) se la pase desde main.py.
 
 ## Etapa 4: composición
 
