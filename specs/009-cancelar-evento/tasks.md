@@ -195,7 +195,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: resumen del evento con el botón «Confirmar cancelación», el resultado (evento cancelado, reembolsos solicitados y pendientes) o el motivo del rechazo. Si no llega el identificador, pide el código del evento.
 
-- [ ] T-21 Conectar la cancelación con sesión y confirmación
+- [x] T-21 Conectar la cancelación con sesión y confirmación
       Archivos: `src/adaptadores/entrada/web/cancelacion_evento.py`
       Escenarios: 1, 2, 7, 9, 14
       Depende de: T-07, T-20, `SesionOrganizador` de CU-12 (T-18 de sus tareas)
