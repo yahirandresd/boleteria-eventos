@@ -222,7 +222,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
 
 ## Etapa 5: validación
 
-- [ ] T-24 Ejecutar y documentar la validación manual
+- [x] T-24 Ejecutar y documentar la validación manual
       Archivos: `specs/009-cancelar-evento/validacion.md`
       Escenarios: 1–14
       Depende de: T-19, T-22, T-23
