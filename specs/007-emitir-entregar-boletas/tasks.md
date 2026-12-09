@@ -67,7 +67,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `EstadoBoleta` con `emitida` y `anulada` (la usa CU-09).
 
-- [ ] T-07 Modelar la boleta y el juego de una reserva
+- [x] T-07 Modelar la boleta y el juego de una reserva
       Archivos: `src/hexagono/dominio/boleta.py`
       Escenarios: 1, 2
       Depende de: T-06
@@ -91,7 +91,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: cuántas boletas se emitieron y el estado de la emisión.
 
-- [ ] T-10 Definir el puerto EntregarBoletas
+- [x] T-10 Definir el puerto EntregarBoletas
       Archivos: `src/hexagono/puertos/entrada/entregar_boletas.py`
       Escenarios: 1, 4, 13, 14
       Depende de: T-08, T-09
@@ -107,7 +107,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: el identificador de la reserva.
 
-- [ ] T-12 Definir el puerto EnviarAvisos
+- [x] T-12 Definir el puerto EnviarAvisos
       Archivos: `src/hexagono/puertos/entrada/enviar_avisos.py`
       Escenarios: 1, 7–9, 12
       Depende de: T-11
