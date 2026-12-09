@@ -6,7 +6,7 @@ Cada integrante registra el tiempo que dedicó a las tareas de la iteración, in
 
 | Integrante | Horas estimadas | Horas reales | Actividades principales | Confirmación y fecha |
 |---|---:|---:|---|---|
-| Yahir Rangel | 17,70 h | Pendiente | | |
+| Yahir Rangel | 17,70 h | 12 h aproximadas | Coordinación de CU-07, CU-09, CU-10 y CU-12, implementación del ingreso y la sesión, pantallas y estilos, revisión e integración de PR y validación de CU-09. | Reportadas por Yahir el 9 de diciembre de 2026. |
 | Jesús Milian | 17,50 h | Pendiente | | |
 | Carlos Soto | 17,65 h | 18 h | Planeación y seguimiento del tablero, revisiones de PR y validación de CU-07, CU-09, CU-11 y CU-12. | Reportadas por Carlos el 9 de diciembre de 2026. |
 | **Equipo** | **52,85 h** | **Pendiente** | | |
@@ -15,4 +15,4 @@ Las estimaciones corresponden al [desglose del tablero](https://github.com/users
 
 > Confirmo que dediqué ___ h a la iteración 2. El total es ___ (registrado o aproximado). Mis actividades principales fueron ___. Fecha ___.
 
-Las horas reportadas por Carlos superan su estimación en 0,35 h. El total del equipo se completará con las confirmaciones de Yahir y Jesús. Yahir incorpora el balance al acta de revisión.
+Yahir y Carlos reportaron 30 h en conjunto. Yahir reportó 5,70 h por debajo de su estimación y Carlos 0,35 h por encima. El total del equipo se completará con la confirmación de Jesús. Yahir incorpora el balance al acta de revisión.
