@@ -1,0 +1,148 @@
+# Guion de validación manual · CU-07 Emitir y entregar boletas
+
+Estado: **preparado, sin ejecutar**. Este guion cubre [T-35 #470](https://github.com/yahirandresd/boleteria-eventos/issues/470), la [especificación](spec.md) y la validación prevista en el [plan](plan.md).
+
+Carlos ejecuta los escenarios 1–5, 7–9 y 12–14. Yahir ejecuta 6, 10 y 11, y coteja los QR con sus códigos. Coordinar con Jesús la recuperación tras reinicio y comparar la evidencia con el [PR #345 de CU-06](https://github.com/yahirandresd/boleteria-eventos/pull/345).
+
+## Preparación
+
+1. Usar una copia de demostración de PostgreSQL 18 con el esquema de la revisión a validar. Apuntar `DATABASE_URL` exclusivamente a esa copia. Anotar el commit, el adaptador de mensajería y las opciones del reloj y la pasarela.
+2. Confirmar que la composición de CU-06 invoca los puertos de emisión y avisos, y que CU-07 tiene configurados el QR, la mensajería y el ciclo de recuperación (T-33 y T-34). Para los pasos de compra incumplible, consulta o cancelación, usar también la versión integrada de CU-06, CU-11 o CU-09 que corresponda.
+3. Usar el reloj controlable y la pasarela diferida de demostración. Preparar una variante por ejecución para que un ciclo periódico no procese avisos o solicitudes de otros escenarios. Arrancar el reloj antes de la hora de confirmación. Para volver a una hora anterior, reiniciar el reloj de la copia de demostración; no cambiar la hora del equipo.
+4. Para comprobar cantidades enviadas, usar un registro de consola o un `mensajes.jsonl` independiente por ejecución. Guardar los conteos antes y después de cada acción. Para revisar el estado de un único intento de envío, medir antes de que entre el siguiente ciclo.
+5. Los cambios de configuración y los dobles de los escenarios 5, 11 y 13 viven en la copia de validación. Si se usa una pausa para observar un instante exacto, se configura en el entorno local y se anota en la evidencia.
+
+## Datos de partida
+
+Todos los casos usan un evento publicado el **20 de diciembre de 2026 a las 19:00**, zona horaria de Colombia. Localidad **General**, **2** boletas solicitadas, **40000** pesos cada una. La reserva se crea el **10 de diciembre a las 10:00**, vence a las **10:10** y el pago pendiente se registra a las **10:03**.
+
+| Variante | Datos que cambian |
+|---|---|
+| `01a`, `02a`, `04`, `05`, `07`, `08a`, `08b`, `09`, `10a`, `10b`, `11`, `12`, `13`, `13r`, `14` | Reserva general de 80000 y aforo 100. |
+| `01b` | Confirmar a las 10:11 con cupo suficiente. |
+| `02b` | Documento de demostración de estudiante, descuento aplicado y total de 60000. |
+| `03` | Aforo 2. Una reserva de otro comprador ocupa 1 cupo; la reserva de prueba ya venció al confirmar a las 10:11. |
+| `06` | Tres reservas de dos boletas en el mismo evento, con documentos diferentes. |
+
+### Carga en la copia de PostgreSQL
+
+Ejecutar en `psql`, con la aplicación detenida. Elegir el valor de `caso` de la tabla y usar una base de demostración limpia para repetir una variante. El bloque carga antecedentes, incluido un pago pendiente ya enrutado. La aprobación, el reembolso, la emisión y la mensajería se disparan desde la aplicación. Si la revisión ya exige `numero_intento` en `pagos`, incluir el valor 1 para cada uno de estos primeros intentos.
+
+```sql
+\set ON_ERROR_STOP on
+\set caso '01a'
+BEGIN;
+
+INSERT INTO eventos (identificador, nombre, lugar, inicio, estado)
+VALUES ('cu07-' || :'caso', 'Concierto de fin de año',
+        'Auditorio central', '2026-12-20 19:00:00-05', 'publicado');
+
+INSERT INTO localidades (identificador_evento, nombre, aforo, precio)
+VALUES ('cu07-' || :'caso', 'General',
+        CASE WHEN :'caso' = '03' THEN 2 ELSE 100 END, 40000);
+
+INSERT INTO reservas (
+    identificador, identificador_evento, identificador_localidad, documento,
+    correo, celular, cantidad, creacion, vencimiento, estado, valor, descuento_aplicado
+)
+SELECT l.identificador_evento || '-r' || n, l.identificador_evento, l.identificador,
+       CASE WHEN :'caso' = '02b' THEN '1053000222' ELSE (1053000110 + n)::text END,
+       'cu07-' || :'caso' || '-r' || n || '@example.com', '3000000000',
+       2, '2026-12-10 10:00:00-05', '2026-12-10 10:10:00-05',
+       'vigente', CASE WHEN :'caso' = '02b' THEN 60000 ELSE 80000 END, :'caso' = '02b'
+FROM localidades l
+CROSS JOIN generate_series(1, CASE WHEN :'caso' = '06' THEN 3 ELSE 1 END) AS serie(n)
+WHERE l.identificador_evento = 'cu07-' || :'caso';
+
+INSERT INTO reservas (
+    identificador, identificador_evento, identificador_localidad, documento,
+    correo, celular, cantidad, creacion, vencimiento, estado, valor, descuento_aplicado
+)
+SELECT 'cu07-03-ocupacion', identificador_evento, identificador, '1053000999',
+       'ocupacion@example.com', '3000000001', 1,
+       '2026-12-10 10:00:00-05', '2026-12-10 10:10:00-05', 'pagada', 40000, false
+FROM localidades
+WHERE :'caso' = '03' AND identificador_evento = 'cu07-03';
+
+INSERT INTO pagos (identificador, identificador_reserva, referencia, valor, creacion, estado)
+SELECT identificador || '-intento-1', identificador, identificador || '-pago',
+       valor, '2026-12-10 10:03:00-05', 'pendiente'
+FROM reservas
+WHERE identificador_evento = 'cu07-' || :'caso'
+  AND identificador LIKE 'cu07-' || :'caso' || '-r%';
+
+INSERT INTO pasarelas_por_referencia (referencia, pasarela)
+SELECT p.referencia, 'adaptadores.salida.pagos.pasarela_diferida.PasarelaDiferida'
+FROM pagos p
+JOIN reservas r ON r.identificador = p.identificador_reserva
+WHERE r.identificador_evento = 'cu07-' || :'caso';
+
+COMMIT;
+```
+
+La reserva principal es `cu07-<caso>-r1` y la referencia es `cu07-<caso>-r1-pago`. Para el 6 se usan también `r2` y `r3`. Para el 5 y el 13, obtener un código real de otra reserva ya emitida en un evento separado y conservarlo como `C`. Preparar esa reserva de control antes de activar el doble de colisiones.
+
+Con el reloj a la hora que indica cada escenario, enviar la confirmación desde PowerShell. Ajustar la referencia al caso que se cargó.
+
+```powershell
+$referencia = 'cu07-01a-r1-pago'
+$confirmacion = @{ referencia = $referencia; resultado = 'aprobado' } | ConvertTo-Json -Compress
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/confirmaciones-pago' -ContentType 'application/json' -Body $confirmacion
+```
+
+### Consultas de evidencia
+
+Ejecutarlas antes y después de la acción relevante. Para avisos de compras incumplibles o cancelaciones, conservar el tipo separado de `entrega`. Comparar los mensajes por destinatario y por códigos de la reserva.
+
+```sql
+\set reserva 'cu07-01a-r1'
+SELECT identificador, estado, cantidad, valor, descuento_aplicado
+FROM reservas WHERE identificador = :'reserva';
+
+SELECT referencia, estado, valor, respuesta_pasarela, intentos_reembolso
+FROM pagos WHERE identificador_reserva = :'reserva' ORDER BY creacion;
+
+SELECT referencia_pago, estado
+FROM solicitudes_emision WHERE identificador_reserva = :'reserva';
+
+SELECT identificador, codigo, valor, estado, length(qr) AS longitud_qr
+FROM boletas WHERE identificador_reserva = :'reserva' ORDER BY identificador;
+
+SELECT tipo, estado, intentos, destinatario
+FROM notificaciones WHERE identificador_reserva = :'reserva' ORDER BY identificador;
+```
+
+Para el QR, guardar el PNG que resulta de decodificar el Base64 puro de cada boleta y leerlo con un lector de QR. Comparar el texto leído con el valor de `boletas.codigo`. En el archivo de mensajes, comprobar que el texto incluye los códigos y que los adjuntos coinciden con las imágenes persistidas.
+
+## Escenarios
+
+| # | Acción | Resultado esperado para registrar |
+|---|---|---|
+| 1 | Confirmar `01a` a las 10:05 y `01b` a las 10:11, en ejecuciones separadas. | En ambas, pago aprobado, reserva pagada, solicitud completada, 2 boletas con códigos distintos y QR que contienen sus códigos. Un mensaje con el evento y ambas boletas. Una notificación de entrega `enviada` con 1 intento. |
+| 2 | Confirmar `02a` y `02b` a las 10:05. | General: 40000 y 40000. Estudiante: 20000 en la primera y 40000 en la segunda. Las sumas coinciden con los totales de la reserva. |
+| 3 | Confirmar `03` a las 10:11. | CU-06 solicita el reembolso. Cero boletas y cero notificaciones o mensajes de tipo entrega. Puede existir aviso de compra incumplible. |
+| 4 | Enviar la misma referencia a las 10:05, 10:06 y 10:07. Revisar después de cada aprobación. | Se conservan los mismos 2 identificadores de boleta y códigos, una notificación de entrega y un solo mensaje. |
+| 5 | Configurar en la copia local la secuencia libre, `C`, libre para los códigos de esta reserva. Confirmar a las 10:05. | El segundo código descarta `C`. Se guardan 2 boletas con códigos diferentes y ninguna comparte el código de la reserva de control. |
+| 6 | Confirmar las tres reservas de `06` mientras están vigentes. Revisar el generador configurado y sus 6 códigos. | Sin duplicados ni códigos consecutivos. La implementación obtiene al menos 128 bits aleatorios por código. Conservar los seis códigos y la referencia al código del generador. |
+| 7 | Confirmar con `MensajeriaArchivo` y `MENSAJERIA_FALLA=si`. Consultar CU-11 con la reserva y su documento. | Pago aprobado, reserva pagada y 2 boletas visibles. Aviso `pendiente` con 1 intento y ningún mensaje escrito. |
+| 8 | Partir del escenario 7. En `08a` cambiar a mensajería funcional para un reintento; en `08b` mantener la falla por un reintento. | `08a`: `enviada`, 2 intentos y un mensaje con las mismas boletas. `08b`: `pendiente`, 2 intentos y ningún mensaje escrito. Los identificadores y códigos no cambian en ninguna variante. |
+| 9 | Mantener la falla hasta el cuarto intento, registrar ese estado y ejecutar un quinto. Observar otro ciclo y consultar CU-11. | `atencion_manual` con 5 intentos. El ciclo adicional deja el contador en 5. Se conservan el pago aprobado, la reserva pagada y las 2 boletas consultables. |
+| 10 | Confirmar `10a` con mensajería de consola. Cambiar solo `MENSAJERIA` a la clase de archivo, reiniciar y confirmar `10b`. | Una entrega en consola para la primera variante y una línea con códigos y adjuntos en `mensajes.jsonl` para la segunda. Registrar el cambio de configuración y comprobar con `git status --short -- src` que el código permanece igual. |
+| 11 | En una copia aislada, agregar un adaptador de demostración que implemente `ServicioMensajeria` y seleccionarlo por configuración. Confirmar otra compra viable. | Una entrega por el adaptador nuevo. En la comparación de Git con el commit de partida, cero archivos modificados en `src/hexagono/`. |
+| 12 | Dejar un aviso de entrega pendiente con 1 intento fallido. Cancelar por CU-09 y ejecutar un ciclo de avisos con mensajería funcional. | No hay mensaje de entrega para esa reserva. Registrar la anulación y el estado del aviso de entrega aparte de cualquier aviso de cancelación. |
+| 13 | Configurar la secuencia libre, `C`, `C`, `C`. Confirmar a las 10:05 y tomar la evidencia antes del siguiente ciclo. Habilitar códigos libres de nuevo y retomar. | Antes del reintento: pago aprobado, reserva pagada, emisión pendiente, cero boletas, cero notificaciones de entrega y cero mensajes de entrega. Después: solicitud completada, 2 boletas y un solo mensaje con notificación `enviada` y 1 intento. |
+| 14 | Repetir la primera mitad del 13. Antes de recuperar, cancelar el evento por CU-09. Ejecutar después el ciclo de emisión. | La solicitud deja de estar pendiente. Cero boletas y cero notificaciones o mensajes de entrega. Registrar por separado cualquier aviso de cancelación. |
+
+## Recuperación y concurrencia
+
+| Comprobación | Pasos | Evidencia esperada |
+|---|---|---|
+| Reinicio con emisión pendiente (#345) | En `13r`, detener la aplicación justo después de confirmar la transacción de Pago y antes de invocar la emisión. Consultar la base con el proceso parado y volver a arrancar con la misma base y configuración. Esperar el ciclo o invocar la tarea periódica una vez. | Antes del reinicio: pago aprobado, reserva pagada, solicitud pendiente, cero boletas y cero avisos de entrega. Después: solicitud completada, exactamente 2 boletas y una entrega. |
+| Dos recuperaciones simultáneas | En una ejecución fresca del 13 o `13r`, mantener pendiente la misma solicitud. Con códigos libres, lanzar dos llamadas simultáneas a la tarea de emisión contra la misma base. | Dos ejecuciones observadas. En PostgreSQL, una solicitud completada, 2 boletas y una sola notificación de entrega. |
+| Dos envíos simultáneos | Preparar una entrega pendiente con 1 intento previo por falla. Con mensajería funcional, lanzar dos llamadas simultáneas a la tarea de avisos con el mismo archivo de salida. Esperar ambas. | Se agrega una sola línea al archivo y el contador aumenta en 1. Se conservan las mismas boletas. |
+
+Si aún falta un punto de entrada manual para lanzar las tareas, usar las instancias que compone la aplicación en una copia local. Ejecutar cada llamada con su propia unidad de trabajo, contra el mismo PostgreSQL. Dos llamadas en serie no sirven como evidencia de concurrencia.
+
+## Registro de ejecución
+
+Por variante, anotar **commit**, responsable, hora del reloj, configuración, resultado observado y enlace a la evidencia. Registrar por separado los estados **pendiente**, **cumple**, **no cumple** o **bloqueado**, con el motivo. Cerrar T-35 cuando se hayan ejecutado los escenarios y revisado la evidencia de ambos responsables.
