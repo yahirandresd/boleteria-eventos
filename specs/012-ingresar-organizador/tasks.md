@@ -100,7 +100,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
 
 ## Etapa 2: infraestructura
 
-- [ ] T-13 Crear la tabla de organizadores
+- [x] T-13 Crear la tabla de organizadores
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1
       Depende de: ninguna
