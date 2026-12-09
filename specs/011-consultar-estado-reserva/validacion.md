@@ -1,60 +1,63 @@
 # Validación manual de CU-11 · Consultar estado de la reserva
 
-Estado: **evidencia de la rama candidata y de la repetición en main**. Primera ejecución: Se usó el commit `9196a2d` del [PR #522](https://github.com/yahirandresd/boleteria-eventos/pull/522), PostgreSQL 18.4 temporal y Python 3.12.16 con las dependencias del proyecto.
+- Fecha de cierre de la validación · 9 de diciembre de 2026, hora de Colombia.
+- Código verificado · `main` en `737d972` para las 15 variantes, en `f17317b` para el reembolso por aprobación tardía y en `7b90a68` para la cancelación con la ruta oficial.
+- Entorno · FastAPI por HTTP, Python 3.12.16 y PostgreSQL 18.4 temporal.
+- Resultado · **Los 11 escenarios cumplen en main**. La consulta conservó las filas observadas en PostgreSQL. Evidencia de [T-10 #337](https://github.com/yahirandresd/boleteria-eventos/issues/337).
 
-Se inició FastAPI con la composición de esa rama y se consultó por HTTP. Se suspendieron las tareas periódicas durante esta ejecución para comparar las filas antes y después sin interferencia. Los estados de partida se cargaron con datos ficticios. Para 8 y 9, ambos intentos tuvieron la misma hora de creación y el segundo tuvo un consecutivo mayor y un identificador que ordenaba antes que el primero. Los estados de reembolso de 11 se prepararon directamente en la base.
+## Preparación
 
-| Escenario | Resultado observado |
-|---|---|
-| 1 | Reserva vigente y pago pendiente. Sin boletas. |
-| 2 | Reserva vigente, pago rechazado y vencimiento a las 10:10 de Colombia. |
-| 3 | A las 10:10 exactas, la pantalla mostró la reserva vencida y el pago pendiente. La fila de la reserva conservó su estado previo. |
-| 4 | Reserva pagada y dos boletas visibles. Los códigos y los QR mostrados coincidieron con los persistidos. Se comprobó con un aviso pendiente tras un fallo y con un aviso en atención manual tras cinco fallos. |
-| 5 | Reserva anulada y sin boletas visibles. |
-| 6 y 10 | Reserva inexistente, documento incorrecto y ambos casos de datos faltantes produjeron el mismo HTML de rechazo sin mostrar datos de la reserva. |
-| 7 | Reserva vigente, sin intentos de pago y sin boletas. |
-| 8 | Con dos intentos empatados en hora, se mostró solo el segundo, pendiente. |
-| 9 | Con dos intentos empatados en hora, se mostró solo el segundo, aprobado, y las dos boletas correspondientes. |
-| 11 | En las dos variantes se mostró la reserva vencida sin boletas. El último pago se mostró como «Reembolso en trámite» o «reembolsado», según el caso. |
-
-El formulario inicial respondió y las 15 consultas coincidieron con lo esperado. Las filas de reservas, pagos, boletas y notificaciones coincidieron antes y después de consultar.
-
-Para la comprobación compartida de CU-07 (escenarios 7 y 9), se usó el servicio real de avisos con `MensajeriaArchivo` y `MENSAJERIA_FALLA=si`. En la primera reserva el aviso quedó `pendiente` con 1 intento. En la segunda quedó `atencion_manual` con 5 intentos. No se escribió ningún mensaje y CU-11 presentó las dos boletas de cada reserva.
+1. Inicializar una base aislada con el esquema de la revisión que se va a verificar y cargar reservas y pagos ficticios según el escenario.
+2. Usar el reloj controlable con hora de Colombia. Para el vencimiento exacto, consultar a las 10:10 del 10 de diciembre de 2026. Para los empates, mantener el reloj a las 10:05 mientras se registran ambos pagos.
+3. Abrir `GET /consulta-reserva` y enviar identificador y documento por `POST /consulta-reserva`. Comparar las filas de reservas, pagos, boletas y notificaciones antes y después. En la repetición de las 15 variantes se suspendieron los ciclos periódicos durante la comparación para aislar el efecto de la consulta.
 
 ## Repetición en main
 
-En el commit `737d972` de `main`, con Python 3.12.16 y PostgreSQL 18.4 aislado, se verificó el formulario y se repitieron las 15 variantes por HTTP. Se detuvieron las tareas automáticas durante la observación para comparar las filas antes y después. Las consultas conservaron las filas de reservas, pagos, boletas y notificaciones.
+| Escenario | Acción y resultado observado |
+|---|---|
+| 1 · Pago pendiente | La consulta mostró la reserva vigente y el pago pendiente, sin boletas. |
+| 2 · Pago rechazado | Mostró la reserva vigente, el pago rechazado y el vencimiento a las 10:10 de Colombia. |
+| 3 · Vencimiento exacto | A las 10:10 mostró la reserva vencida y el pago pendiente. La fila de la reserva conservó su estado previo. |
+| 4 · Boletas tras fallar el envío | La reserva se mostró pagada con dos boletas tanto con el aviso pendiente como en atención manual. Los códigos y los QR coincidieron con PostgreSQL. |
+| 5 · Reserva anulada | Después de reservar y pagar dos cupos, el organizador canceló el evento desde la ruta oficial. La consulta devolvió HTTP 200 con la reserva anulada y el pago reembolsado, sin códigos ni QR. |
+| 6 · Identificación ausente o incorrecta | Se consultó una reserva inexistente, una reserva con documento incorrecto y dos solicitudes con un dato vacío. Las respuestas omitieron el estado de la reserva, sus pagos y las boletas. |
+| 7 · Sin intentos de pago | Mostró la reserva vigente, sin intentos ni boletas. |
+| 8 · Empate con reintento pendiente | Con dos pagos creados a la misma hora, mostró solo el segundo, pendiente, con la reserva vigente y sin boletas. |
+| 9 · Empate con reintento aprobado | Con dos pagos creados a la misma hora, mostró solo el segundo, aprobado, y las dos boletas de la reserva pagada. Sus códigos y el Base64 de los QR coincidieron con PostgreSQL. |
+| 10 · Mensaje uniforme | La reserva inexistente y el documento incorrecto produjeron el mismo HTML de rechazo y no revelaron datos. El mismo HTML se observó con los datos faltantes del escenario 6. |
+| 11 · Reembolso por aprobación tardía | Las dos consultas devolvieron HTTP 200 y mostraron la reserva vencida sin boletas. Antes del reintento, el pago se mostraba como «Reembolso en trámite». Después figuró como reembolsado. |
 
-Para los escenarios 7 y 9 de CU-07, se partió de dos reservas con pagos pendientes y se enviaron dos confirmaciones reales a `POST /confirmaciones-pago`. Ambas devolvieron HTTP 204, completaron su solicitud de emisión y crearon dos boletas. Con `MensajeriaArchivo` y `MENSAJERIA_FALLA=si`, la primera entrega quedó `pendiente` con 1 intento y la segunda llegó a `atencion_manual` con 5 después de invocar cuatro reintentos del servicio. El archivo de mensajería no se creó. En las dos reservas, `POST /consulta-reserva` devolvió los dos códigos y el Base64 de los QR tal como quedaron en PostgreSQL.
+### Boletas con avisos pendientes o en atención manual
 
-## Empates registrados por el flujo de Pago
+Para los escenarios 7 y 9 de CU-07, se enviaron dos confirmaciones a `POST /confirmaciones-pago` con `MensajeriaArchivo` y `MENSAJERIA_FALLA=si`. Ambas devolvieron HTTP 204, completaron su solicitud de emisión y crearon dos boletas por reserva. La primera entrega quedó `pendiente` con un intento. La segunda llegó a `atencion_manual` con cinco intentos después de cuatro reintentos del servicio. No se creó el archivo de mensajes. En las dos reservas, la consulta devolvió los códigos y el Base64 de los QR persistidos.
 
-Sobre `main` en `737d972`, con Python 3.12.16 y PostgreSQL 18.4 temporal, se repitieron las 15 variantes de consulta. Para los escenarios 8 y 9 se cargaron reservas sin pagos y se mantuvo fijo el reloj controlable a las 10:05 del 10 de diciembre de 2026, hora de Colombia. En cada reserva se inició un pago mediante `POST /pago` con la pasarela diferida, se confirmó su rechazo en `POST /confirmaciones-pago` y se inició un segundo pago en la misma hora.
+### Cancelación desde la ruta oficial
 
-- **8:** PostgreSQL registró los intentos 1 y 2 con la misma hora de creación. La consulta mostró el segundo como pendiente, con la reserva vigente y sin boletas.
-- **9:** PostgreSQL volvió a registrar los intentos 1 y 2 con la misma hora. Se confirmó la aprobación del segundo y la consulta lo mostró como aprobado, con la reserva pagada y las dos boletas. Los códigos y el Base64 de los QR coincidieron con las filas persistidas. En ambas consultas quedó fuera el estado rechazado del primer intento.
-- Se compararon las filas de reservas, pagos, boletas y notificaciones antes y después de las consultas y quedaron iguales.
+En `7b90a68`, que incorpora el [PR #535](https://github.com/yahirandresd/boleteria-eventos/pull/535), se usaron la composición normal de FastAPI y la pasarela inmediata de demostración. Antes de cancelar, la consulta mostró la reserva pagada y sus dos boletas. El organizador inició sesión por `POST /ingreso`. Los intentos sin sesión o sin confirmación redirigieron y conservaron los datos. El POST con sesión y `confirmacion=si` devolvió HTTP 200. En PostgreSQL quedaron el evento cancelado, la reserva y las dos boletas anuladas, y el intento de pago 1 reembolsado con una sola devolución. Las consultas anteriores y posteriores conservaron las filas de eventos, localidades, reservas, pagos, boletas, notificaciones, solicitudes de emisión, devoluciones y rutas de pasarela.
 
-## Reembolso por aprobación tardía sin cupo
+### Empate de intentos registrados por el flujo de Pago
 
-Escenario 11 ejecutado en `main` (`f17317b`), con PostgreSQL 18.4 aislado y Python 3.12.16. Se inició el pago por `POST /pago` a las 10:05. Después se preparó una reserva de control que ocupó uno de los dos cupos de General. A las 10:11 se ejecutó la tarea de vencimiento y se envió la aprobación por `POST /confirmaciones-pago` (HTTP 204).
+Con la pasarela diferida, se inició cada primer pago por `POST /pago`, se confirmó su rechazo por `POST /confirmaciones-pago` y se inició el segundo sin adelantar el reloj. PostgreSQL registró los consecutivos 1 y 2 con la misma hora. Se dejó pendiente el segundo pago del escenario 8 y se confirmó el del 9. En ambos casos quedó fuera de la consulta el intento rechazado.
 
-Se usó una variante local de la pasarela diferida que hace fallar el primer reembolso y delega en la pasarela simulada del proyecto cuando se habilita la recuperación. Con la falla activa, el primer intento dejó el pago en `reembolso_pendiente`. Después se habilitó la devolución y se invocó directamente la tarea real de reintentos.
+### Reproducir el fallo de reembolso del escenario 11
 
-| Momento | PostgreSQL | Resultado de la consulta HTTP |
-|---|---|---|
-| Después del fallo | `reembolso_pendiente`, 1 intento, 0 devoluciones, reserva vencida y 0 boletas. | Mostró «Reembolso en trámite», reserva vencida y ninguna boleta. |
-| Después del reintento | `reembolsado`, 2 intentos, 1 devolución, reserva vencida y 0 boletas. El pago conservó el consecutivo 1. | Mostró «reembolsado», reserva vencida y ninguna boleta. |
+La ejecución en `f17317b` usó una variante temporal de `PasarelaDiferida`. Conservó el cobro pendiente y, mientras el fallo estaba activo, rechazó el reembolso antes de registrar la devolución. Al desactivar el fallo, delegó al método real de la pasarela. Para reproducir ese comportamiento, guarda este módulo como `pasarela_validacion_cu11.py` en una carpeta temporal incluida en `PYTHONPATH`:
 
-Las dos consultas devolvieron HTTP 200 y dejaron sin cambios las filas de reservas, pagos, boletas, notificaciones, solicitudes de emisión y devoluciones.
+```python
+from pathlib import Path
 
-## Consulta tras cancelar desde la web
+from adaptadores.salida.pagos.pasarela_diferida import PasarelaDiferida
+from hexagono.errores.error_pago import ErrorPago
 
-Se ejecutó el escenario 5 con el código de `main` en `6f13fd4`, Python 3.12.16 y PostgreSQL 18.4 temporal. La aplicación de pruebas montó el router real de CU-09 con la sesión firmada, CancelarEvento y los adaptadores de PostgreSQL. El montaje se hizo solo en la copia de validación, porque T-23 de CU-09 (#403) sigue pendiente en la revisión probada. La cookie de demostración la creó SesionOrganizador para esta ejecución.
 
-1. Se inició y confirmó un pago por HTTP. La consulta del comprador mostró la reserva pagada y las dos boletas con QR.
-2. El POST de cancelación sin sesión devolvió 303 a /ingreso. Con sesión y sin confirmación, el POST redirigió al formulario. Ninguna de esas llamadas cambió las filas.
-3. El GET con sesión mostró la confirmación. El POST con sesión y confirmacion=si devolvió 200 y mostró «Evento cancelado». En PostgreSQL quedaron la reserva y las dos boletas anuladas, el pago reembolsado y una sola devolución.
-4. La consulta posterior devolvió 200 y mostró «anulada», sin códigos ni QR. Se compararon las filas antes y después de consultar y no hubo cambios.
+class PasarelaValidacionCu11(PasarelaDiferida):
+    def reembolsar(self, referencia: str) -> None:
+        if Path(__file__).with_name("fallar_reembolso").exists():
+            raise ErrorPago("Fallo simulado antes de registrar la devolución.")
+        super().reembolsar(referencia)
+```
 
-La [T-10 #337](https://github.com/yahirandresd/boleteria-eventos/issues/337) sigue abierta hasta repetir el escenario 5 con la ruta montada en la aplicación del proyecto mediante [T-23 #403](https://github.com/yahirandresd/boleteria-eventos/issues/403).
+1. Crea el archivo vacío `fallar_reembolso` junto al módulo antes de arrancar FastAPI. Configura `PASARELAS` y `PASARELA_ACTIVA` con la ruta `pasarela_validacion_cu11.PasarelaValidacionCu11`. Usa una base nueva para que el pago quede asociado a esa pasarela desde su creación.
+2. Prepara una reserva de dos boletas con vencimiento a las 10:10 en General, con aforo 2. A las 10:05 inicia su pago por `POST /pago`. Prepara otra reserva vigente que ocupe un cupo de General después de vencer la primera.
+3. A las 10:11 ejecuta el vencimiento y envía la aprobación del pago original a `POST /confirmaciones-pago` (HTTP 204). Para comprobar el estado con exactamente un intento, pausa la tarea periódica de reembolsos en la copia de validación o toma la lectura antes de su siguiente ciclo. Consulta con el documento del comprador y comprueba `reembolso_pendiente`, un intento, cero devoluciones, reserva vencida y cero boletas.
+4. Retira el archivo `fallar_reembolso` sin cambiar la pasarela registrada para el pago. En la ejecución se invocó directamente la tarea real de reintentos después de habilitar la devolución. Si se usa el ciclo periódico, espera la siguiente ejecución y comprueba `reembolsado`, dos intentos, una devolución y el consecutivo 1. La reserva sigue vencida y sin boletas. Las dos consultas conservaron las filas observadas.
