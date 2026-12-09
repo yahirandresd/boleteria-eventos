@@ -47,7 +47,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,1 h
       Nota: los datos del evento después de editar y su estado.
 
-- [ ] T-06 Definir el puerto EditarEvento
+- [x] T-06 Definir el puerto EditarEvento
       Archivos: `src/hexagono/puertos/entrada/editar_evento.py`
       Escenarios: 1–15
       Depende de: T-04, T-05
