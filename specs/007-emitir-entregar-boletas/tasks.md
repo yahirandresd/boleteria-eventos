@@ -189,7 +189,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `MensajeriaConsola` imprime el destinatario, el asunto, el texto con los códigos y una línea por cada imagen adjunta.
 
-- [ ] T-22 Guardar mensajes en un archivo
+- [x] T-22 Guardar mensajes en un archivo
       Archivos: `src/adaptadores/salida/mensajeria/mensajeria_archivo.py`
       Escenarios: 7–10
       Depende de: T-03
