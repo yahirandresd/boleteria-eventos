@@ -22,7 +22,9 @@ Los seis casos suman 124 subtareas. Las otras cuatro fueron los estilos, dos aju
 
 ## Revisión y demostración
 
-- La fecha, la hora y la asistencia quedan pendientes de registrar en la revisión.
+El 9 de diciembre de 2026 se reunieron internamente Jesús Milian, Yahir Rangel y Carlos Soto. El equipo confirmó el cierre técnico de la iteración 2 con los seis casos de uso y las 128 tareas completadas. La reunión dejó planteada la comprobación de los requisitos que faltan para dar por terminado el proyecto. La hora de inicio queda por confirmar.
+
+- La sustentación está fijada para el jueves 10 de diciembre de 2026 a las 4:00 p. m., hora de Colombia. Queda por confirmar si la demostración se hará en ese mismo espacio. La asistencia se registra durante la sesión.
 - El recorrido previsto abarca ingreso, edición, publicación, compra, consulta con QR y cancelación con reembolso. [Guion de la demo](guion-demo.md)
 - Después de la revisión se registrarán los pasos que se mostraron en vivo, las observaciones del docente y los acuerdos.
 
@@ -37,10 +39,21 @@ La [propuesta de planeación](acta-planeacion.md) partió de 49 h estimadas y el
 | Carlos Soto | 17 h | 17,65 h | 18 h | +0,35 h |
 | **Equipo** | **49 h** | **52,85 h** | **54,50 h aproximadas** | **+1,65 h** |
 
-El equipo dedicó 1,65 h más que el desglose (3,1 %) y 5,50 h más que la propuesta (11,2 %). El total es aproximado porque las horas de Yahir y Jesús se reconstruyeron al final de la iteración.
+El equipo reportó 1,65 h más que el desglose (3,1 %) y 5,50 h más que la propuesta (11,2 %). El total es aproximado porque Yahir y Jesús reportaron sus horas como aproximadas.
 
 Completar el último seguimiento del equipo el 11 de diciembre y registrar el cierre del [#543](https://github.com/yahirandresd/boleteria-eventos/issues/543).
 
 ## Retrospectiva
 
-**Pendiente.** Se diligencia después de la revisión con la participación de los tres integrantes. Quedan por registrar los aprendizajes, las acciones acordadas y sus responsables. [Normas del equipo](../../equipo/normas.md#2-reuniones)
+**Pendiente de registrar.** Al terminar la retrospectiva, sus aprendizajes y acciones se consignan en el [registro de la reunión](retrospectiva.md#registro-de-la-reunión). [Normas del equipo](../../equipo/normas.md#2-reuniones)
+
+## Pendientes de la entrega final
+
+Lista contrastada con el enunciado después de la reunión interna.
+
+| Pendiente | Comprobación al 9 de diciembre |
+|---|---|
+| Revisión final, demostración y sustentación | Sustentación el 10 de diciembre a las 4:00 p. m., hora de Colombia. Falta confirmar si la demostración se hará en el mismo espacio. Después de la sesión se registran los pasos demostrados y las observaciones. Cada integrante explica su parte y hace un cambio pequeño en vivo en un máximo de 15 minutos. |
+| Retrospectiva y seguimiento | El [guion de retrospectiva](retrospectiva.md#verificación-de-la-mejora-310) incluye la comprobación de la mejora [#310](https://github.com/yahirandresd/boleteria-eventos/issues/310). Queda registrar el resultado y las acciones acordadas. El [#543](https://github.com/yahirandresd/boleteria-eventos/issues/543) continúa abierto hasta completar el seguimiento. |
+| Documentación de entrega | El [documento de arquitectura](../../arquitectura.md) resume la implementación de la iteración 2 y enlaza sus validaciones. La tabla del [registro de IA](../../USO_IA.md) refleja la declaración de Codex de Jesús. |
+| Etiqueta y enlace al repositorio | Preparar la publicación de `v1.0` el 9 de diciembre sobre el commit de entrega y enviar al docente el enlace al repositorio público. El enunciado pide que la etiqueta exista un día antes de la sustentación. |

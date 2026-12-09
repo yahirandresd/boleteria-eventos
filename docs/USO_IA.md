@@ -8,7 +8,7 @@
 |---|---|---|
 | `SotoCarlos12` | OpenCode (modelo Big Pickle), Antigravity y Codex (OpenAI) | OpenCode para la planeación inicial, Antigravity para la revisión del proceso y Codex para especificación, planeación, descomposición e implementación. |
 | `yahirandresd` | Claude Code (Anthropic) desde la semana 0. Codex (OpenAI) desde el 2026-12-02, solo para revisar PR | Claude Code para la documentación de arquitectura de la semana 0, las especificaciones, los planes y tareas de CU-01 y CU-02, la implementación y el proceso en GitHub. Codex para revisar los PR de los compañeros. |
-| `jesucr1st0` | Pendiente de declarar | |
+| `jesucr1st0` | Codex (OpenAI) | Planeación y descomposición, implementación, documentación y revisión, según su [registro de uso de Codex](#uso-de-codex-jesucr1st0). |
 
 - **Fuentes cargadas manualmente:** `AGENTS.md`, `prompts/`, `docs/`, `specs/` y el enunciado del proyecto.
 
