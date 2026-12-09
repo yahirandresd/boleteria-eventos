@@ -106,6 +106,16 @@ CREATE TABLE solicitudes_emision (
         REFERENCES pagos (identificador_reserva, referencia)
 );
 
+-- Una boleta emitida por cada cupo pagado (CU-07 T-24, ADR-011).
+CREATE TABLE boletas (
+    identificador         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    identificador_reserva TEXT NOT NULL REFERENCES reservas (identificador),
+    codigo                TEXT NOT NULL UNIQUE,
+    qr                    TEXT NOT NULL,
+    valor                 INTEGER NOT NULL,
+    estado                TEXT NOT NULL CHECK (estado IN ('emitida', 'anulada'))
+);
+
 -- Cada fila representa una devolución aplicada por las pasarelas de demostración.
 CREATE TABLE reembolsos_simulados (
     referencia TEXT PRIMARY KEY REFERENCES pagos (referencia)

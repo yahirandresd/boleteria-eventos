@@ -204,7 +204,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Estimación: 0,1 h
       Responsable: `yahirandresd`
 
-- [ ] T-24 Crear la tabla de boletas
+- [x] T-24 Crear la tabla de boletas
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1, 5, 6
       Depende de: ninguna
