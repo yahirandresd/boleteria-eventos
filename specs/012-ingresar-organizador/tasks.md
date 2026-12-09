@@ -170,6 +170,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Depende de: T-10, T-18, T-21
       Estimación: 0,25 h
       Nota: `GET` y `POST` exigen sesión. Después de publicar o de un rechazo vuelve a llamar a `ConsultarBorradores`.
+      Avance: el router ya protege la publicación y consulta los borradores si los recibe (PR #526); se marca y se cierra cuando T-26 (#430) los conecte desde main.py.
 
 - [ ] T-23 Proteger el registro de eventos
       Archivos: `src/adaptadores/entrada/web/registro_evento.py`
