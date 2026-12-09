@@ -127,7 +127,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,25 h
       Nota: eventos en estado `borrador` con sus localidades, sin `FOR UPDATE`. Se integra junto con T-11 y se comprueba que la aplicación arranca.
 
-- [ ] T-17 Crear la cuenta de demostración
+- [x] T-17 Crear la cuenta de demostración
       Archivos: `src/datos/cargar_demostracion.py`
       Escenarios: 1
       Depende de: T-13, T-14

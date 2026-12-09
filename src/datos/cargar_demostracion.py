@@ -1,4 +1,4 @@
-"""Carga en PostgreSQL los eventos y los compradores ficticios de la demostración de CU-04 (T-30).
+"""Carga en PostgreSQL los eventos, compradores y el organizador ficticios de la demostración.
 
 Uso, desde la raíz del repositorio y con el esquema ya aplicado (`src/datos/esquema.sql`):
 
@@ -20,16 +20,18 @@ Todo está pensado para el reloj controlable en "2026-12-10 10:00" (antecedentes
 reservas vigentes cargadas vencen a las 10:10, igual que una reserva nueva: si el reloj ya se adelantó
 (escenarios 12 y 13), hay que reiniciar la aplicación y volver a ejecutar este script.
 
-No se carga el organizador que pide ADR-011: el esquema todavía no tiene tabla de organizadores,
-que llega con CU-12.
+Cada ejecución restablece la contraseña ficticia de organizador.demo (CU-12). En la base se
+guardan el usuario, el resumen y la sal. Las demás cuentas se conservan.
 """
 
 import os
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from dotenv import load_dotenv
 from sqlalchemy import Connection, bindparam, column, create_engine, delete, insert, inspect, table, text
+from sqlalchemy.dialects.postgresql import insert as insertar_postgresql
 
 # Hora de Colombia (S-08): UTC-5 fijo, sin horario de verano.
 ZONA_COLOMBIA = timezone(timedelta(hours=-5), "America/Bogota")
@@ -120,6 +122,7 @@ RESERVAS = [
     ("demo-preferencial-5", "Preferencial", "1053000914", 3, "pagada", False),
 ]
 
+_organizadores = table("organizadores", column("usuario"), column("resumen_clave"), column("sal"))
 _boletas = table("boletas", column("identificador_reserva"))
 _solicitudes_emision = table("solicitudes_emision", column("identificador_reserva"))
 _notificaciones = table("notificaciones", column("identificador_reserva"))
@@ -158,8 +161,9 @@ def main() -> None:
         sys.exit("Falta DATABASE_URL en el entorno o en el archivo .env.")
 
     motor = create_engine(url)
-    if not inspect(motor).has_table("eventos"):
-        sys.exit("La base no tiene el esquema. Aplique primero src/datos/esquema.sql.")
+    esquema = inspect(motor)
+    if not esquema.has_table("eventos") or not esquema.has_table("organizadores"):
+        sys.exit("La base no tiene el esquema actualizado. Aplique primero src/datos/esquema.sql.")
 
     with motor.begin() as conexion:
         borrar_demostracion(conexion)
@@ -200,7 +204,22 @@ def borrar_demostracion(conexion: Connection) -> None:
     conexion.execute(delete(_eventos).where(_eventos.c.identificador.in_(identificadores)))
 
 
+def cargar_organizador_demo(conexion: Connection) -> None:
+    from adaptadores.salida.claves.verificador_clave_scrypt import VerificadorClaveScrypt
+
+    resumen, sal = VerificadorClaveScrypt().calcular("Demo-Ficticia-2026")
+    cuenta = insertar_postgresql(_organizadores).values(usuario="organizador.demo", resumen_clave=resumen, sal=sal)
+    conexion.execute(
+        cuenta.on_conflict_do_update(
+            index_elements=[_organizadores.c.usuario],
+            set_={"resumen_clave": resumen, "sal": sal},
+        )
+    )
+
+
 def cargar_demostracion(conexion: Connection) -> None:
+    cargar_organizador_demo(conexion)
+
     # Clave interna y precio de cada localidad, por evento y nombre.
     localidades: dict[tuple[str, str], tuple[int, int]] = {}
     for identificador_evento, nombre, estado, datos_localidades in EVENTOS:
@@ -283,4 +302,6 @@ def mostrar_resumen(conexion: Connection) -> None:
 
 
 if __name__ == "__main__":
+    # La ejecución directa empieza en src/datos, pero los adaptadores se importan desde src.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     main()
