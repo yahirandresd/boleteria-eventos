@@ -59,7 +59,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `ErrorEmision`, cuando una boleta agota los 3 intentos de código.
 
-- [ ] T-06 Definir los estados de la boleta
+- [x] T-06 Definir los estados de la boleta
       Archivos: `src/hexagono/dominio/estado_boleta.py`
       Escenarios: 1
       Depende de: ninguna
