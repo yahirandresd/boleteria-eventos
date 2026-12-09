@@ -107,7 +107,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: el identificador de la reserva.
 
-- [ ] T-12 Definir el puerto EnviarAvisos
+- [x] T-12 Definir el puerto EnviarAvisos
       Archivos: `src/hexagono/puertos/entrada/enviar_avisos.py`
       Escenarios: 1, 7–9, 12
       Depende de: T-11
