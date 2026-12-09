@@ -173,7 +173,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `GeneradorQrImagen`. El QR contiene solo el código de la boleta y sale en PNG con Base64 puro (ADR-007).
 
-- [ ] T-20 Agregar las bibliotecas del QR
+- [x] T-20 Agregar las bibliotecas del QR
       Archivos: `requirements.txt`
       Escenarios: 1
       Depende de: ninguna
