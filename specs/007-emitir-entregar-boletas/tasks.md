@@ -181,7 +181,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `qrcode` y `Pillow` con versión fija, como las demás dependencias.
 
-- [ ] T-21 Enviar mensajes por la consola
+- [x] T-21 Enviar mensajes por la consola
       Archivos: `src/adaptadores/salida/mensajeria/mensajeria_consola.py`
       Escenarios: 1, 10
       Depende de: T-03
