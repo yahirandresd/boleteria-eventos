@@ -1,4 +1,4 @@
-from sqlalchemy import Connection, Row, column, insert, select, table, update
+from sqlalchemy import Connection, Row, column, func, insert, select, table, update
 from sqlalchemy.exc import IntegrityError
 
 from hexagono.dominio.estado_pago import EstadoPago
@@ -12,6 +12,7 @@ _pagos = table(
     column("identificador"),
     column("identificador_reserva"),
     column("referencia"),
+    column("numero_intento"),
     column("valor"),
     column("creacion"),
     column("estado"),
@@ -75,12 +76,25 @@ class RepositorioPagosPostgresql(RepositorioPagos):
         return [self._crear_pago(fila) for fila in filas]
 
     def agregar(self, pago: Pago) -> None:
+        # El bloqueo de la reserva serializa la asignación, incluso si aún no tiene pagos.
+        self._conexion.execute(
+            select(_reservas.c.identificador)
+            .where(_reservas.c.identificador == pago.identificador_reserva)
+            .with_for_update(key_share=True)
+        )
+        ultimo = self._conexion.execute(
+            select(func.max(_pagos.c.numero_intento)).where(
+                _pagos.c.identificador_reserva == pago.identificador_reserva
+            )
+        ).scalar_one()
+        numero_intento = (ultimo or 0) + 1
         try:
             self._conexion.execute(
                 insert(_pagos).values(
                     identificador=pago.identificador,
                     identificador_reserva=pago.identificador_reserva,
                     referencia=pago.referencia,
+                    numero_intento=numero_intento,
                     valor=pago.valor,
                     creacion=pago.creacion,
                     estado=pago.estado.value,
@@ -123,6 +137,7 @@ class RepositorioPagosPostgresql(RepositorioPagos):
             estado=EstadoPago(fila.estado),
             respuesta_pasarela=fila.respuesta_pasarela,
             intentos_reembolso=fila.intentos_reembolso,
+            numero_intento=fila.numero_intento,
         )
 
     @staticmethod

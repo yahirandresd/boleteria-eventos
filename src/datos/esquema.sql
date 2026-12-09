@@ -61,13 +61,15 @@ CREATE TABLE pagos (
     identificador         TEXT PRIMARY KEY,
     identificador_reserva TEXT NOT NULL REFERENCES reservas (identificador),
     referencia            TEXT NOT NULL UNIQUE,
+    numero_intento        INTEGER NOT NULL CHECK (numero_intento > 0),
     valor                 INTEGER NOT NULL,
     creacion              TIMESTAMPTZ NOT NULL,
     estado                TEXT NOT NULL
         CHECK (estado IN ('pendiente', 'aprobado', 'rechazado', 'reembolso_pendiente', 'reembolsado')),
     respuesta_pasarela    TIMESTAMPTZ,
     intentos_reembolso    INTEGER NOT NULL DEFAULT 0 CHECK (intentos_reembolso >= 0),
-    UNIQUE (identificador_reserva, referencia)
+    UNIQUE (identificador_reserva, referencia),
+    UNIQUE (identificador_reserva, numero_intento)
 );
 
 -- Un solo pago pendiente por reserva, también con intentos simultáneos (ADR-004, ADR-005, EAC-04).
