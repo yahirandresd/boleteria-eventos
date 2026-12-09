@@ -137,7 +137,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 5: validación
 
-- [ ] T-18 Ejecutar y documentar la validación manual
+- [x] T-18 Ejecutar y documentar la validación manual
       Archivos: `specs/010-editar-evento/validacion.md`
       Escenarios: 1–16
       Depende de: T-09, T-13, T-16, T-17
