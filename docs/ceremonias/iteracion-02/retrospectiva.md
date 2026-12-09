@@ -5,7 +5,7 @@
 ## Evidencia al corte del 9 de diciembre
 
 - Los seis casos de uso quedaron cerrados. Cada caso tiene `spec.md`, `plan.md`, `tasks.md` y `validacion.md` en `main`. Los seis desgloses suman 124 tareas completadas. El tablero cuenta 128 de 128 al incluir los cuatro trabajos complementarios. [Tablero de la iteración](https://github.com/users/yahirandresd/projects/1)
-- La propuesta partió de 49 h y el desglose del tablero quedó en 52,85 h. Los tres integrantes reportaron 54,50 h en total, una diferencia de 1,65 h frente al desglose. El total es aproximado y está en revisión. [Acta de planeación](acta-planeacion.md) · [Registro de horas #547](https://github.com/yahirandresd/boleteria-eventos/pull/547)
+- La propuesta partió de 49 h y el desglose del tablero quedó en 52,85 h. Los tres integrantes reportaron 54,50 h en total, una diferencia de 1,65 h frente al desglose. El total es aproximado y ya está incorporado al acta de cierre. [Acta de planeación](acta-planeacion.md) · [Registro de horas](registro-horas-reales.md) · [Acta de cierre](acta-cierre.md#esfuerzo-y-seguimiento)
 - La comprobación de CU-11 después de cancelar una reserva pagada dependía de que CU-09 montara su ruta en la aplicación. La prueba se repitió con el montaje integrado. La validación compartida de CU-09 reunió los escenarios de los tres integrantes. [Cancelación #535](https://github.com/yahirandresd/boleteria-eventos/pull/535) · [Consulta #537](https://github.com/yahirandresd/boleteria-eventos/pull/537) · [Validación de CU-09](../../../specs/009-cancelar-evento/validacion.md)
 
 ## Guion de 30 minutos

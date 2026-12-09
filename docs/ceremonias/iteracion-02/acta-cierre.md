@@ -22,7 +22,9 @@ Los seis casos suman 124 subtareas. Las otras cuatro fueron los estilos, dos aju
 
 ## Revisión y demostración
 
-- La fecha, la hora y la asistencia quedan pendientes de registrar en la revisión.
+El 9 de diciembre de 2026 se reunieron internamente Jesús Milian, Yahir Rangel y Carlos Soto. El equipo confirmó el cierre técnico de la iteración 2 con los seis casos de uso y las 128 tareas completadas. La reunión dejó planteada la comprobación de los requisitos que faltan para dar por terminado el proyecto. La hora de inicio queda por confirmar.
+
+- La fecha, la hora y la asistencia de la revisión con el docente quedan pendientes de registrar.
 - El recorrido previsto abarca ingreso, edición, publicación, compra, consulta con QR y cancelación con reembolso. [Guion de la demo](guion-demo.md)
 - Después de la revisión se registrarán los pasos que se mostraron en vivo, las observaciones del docente y los acuerdos.
 
@@ -37,10 +39,21 @@ La [propuesta de planeación](acta-planeacion.md) partió de 49 h estimadas y el
 | Carlos Soto | 17 h | 17,65 h | 18 h | +0,35 h |
 | **Equipo** | **49 h** | **52,85 h** | **54,50 h aproximadas** | **+1,65 h** |
 
-El equipo dedicó 1,65 h más que el desglose (3,1 %) y 5,50 h más que la propuesta (11,2 %). El total es aproximado porque las horas de Yahir y Jesús se reconstruyeron al final de la iteración.
+El equipo reportó 1,65 h más que el desglose (3,1 %) y 5,50 h más que la propuesta (11,2 %). El total es aproximado porque Yahir y Jesús reportaron sus horas como aproximadas.
 
 Completar el último seguimiento del equipo el 11 de diciembre y registrar el cierre del [#543](https://github.com/yahirandresd/boleteria-eventos/issues/543).
 
 ## Retrospectiva
 
-**Pendiente.** Se diligencia después de la revisión con la participación de los tres integrantes. Quedan por registrar los aprendizajes, las acciones acordadas y sus responsables. [Normas del equipo](../../equipo/normas.md#2-reuniones)
+**Pendiente de registrar.** Al terminar la retrospectiva, sus aprendizajes y acciones se consignan en el [registro de la reunión](retrospectiva.md#registro-de-la-reunión). [Normas del equipo](../../equipo/normas.md#2-reuniones)
+
+## Pendientes de la entrega final
+
+Lista contrastada con el enunciado después de la reunión interna.
+
+| Pendiente | Comprobación al 9 de diciembre |
+|---|---|
+| Revisión final, demostración y sustentación | El guion está integrado. Falta confirmar la fecha con el docente y registrar qué se mostró y qué observaciones hubo. En la sustentación, cada integrante explica su parte y hace un cambio pequeño en vivo en un máximo de 15 minutos. |
+| Retrospectiva y seguimiento | Falta registrar lo que acuerde el equipo y verificar las acciones de la primera retrospectiva. El acta de iteración 1 todavía tiene pendientes sus conclusiones. El [#310](https://github.com/yahirandresd/boleteria-eventos/issues/310) está cerrado y lleva la etiqueta de mejora. Queda confirmar su relación con los acuerdos de aquella reunión. El [#543](https://github.com/yahirandresd/boleteria-eventos/issues/543) continúa abierto hasta completar el seguimiento. |
+| Documentación de entrega | El [índice de arquitectura](../../arquitectura.md) todavía se presenta como borrador de la semana 0. Falta revisar su estado frente al código final. El [registro de IA](../../USO_IA.md) incluye una sección de Jesús, aunque la tabla inicial todavía lo marca como pendiente de declarar. |
+| Etiqueta y enlace al repositorio | El repositorio es público. Falta publicar `v1.0` sobre la versión de entrega al menos un día antes de la sustentación y entregar al docente el enlace al repositorio. |
