@@ -45,6 +45,14 @@ Copy-Item .env.example .env
 
 `.env` indica la base de datos y qué adaptador usa cada puerto (ADR-007). Con los valores de ejemplo se usan el SIA simulado y el reloj controlable de la demostración. Para cambiar un adaptador se edita `.env`, sin tocar el código.
 
+Genera una clave propia para firmar la sesión del organizador.
+
+```powershell
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Antes de arrancar la aplicación, abre `.env` y reemplaza `CAMBIAR-POR-UN-SECRETO-PROPIO` por el resultado. Si tu `.env` todavía no tiene esa variable, agrega `CLAVE_SESION=` seguido del resultado. La clave debe tener al menos 32 caracteres y la aplicación rechaza el marcador.
+
 ### 3. Levantar PostgreSQL
 
 ```powershell
@@ -59,7 +67,7 @@ La primera vez, el contenedor crea la base y aplica `src/datos/esquema.sql`. Usa
 python src/datos/cargar_demostracion.py
 ```
 
-Carga los eventos de demostración y las reservas que necesitan los escenarios. Se puede ejecutar todas las veces que haga falta: borra y vuelve a cargar solo los eventos `demo-...`. Los estudiantes y egresados del SIA simulado están en `src/adaptadores/salida/sia/datos_sia.json`.
+Carga los eventos y las reservas de demostración, y crea o actualiza la cuenta ficticia `organizador.demo` con la contraseña `Demo-Ficticia-2026`. Al repetir la carga, se reemplazan los eventos `demo-...` y se restablece la cuenta de demostración. Los estudiantes y egresados del SIA simulado están en `src/adaptadores/salida/sia/datos_sia.json`.
 
 ### 5. Ejecutar la aplicación
 
@@ -71,16 +79,19 @@ uvicorn main:app --app-dir src --reload
 |----------|-----------|
 | Cartelera | http://127.0.0.1:8000/cartelera |
 | Reservar boletas | http://127.0.0.1:8000/reserva |
+| Ingreso del organizador | http://127.0.0.1:8000/ingreso |
 | Reloj de demostración (solo con `RelojControlable`) | http://127.0.0.1:8000/demostracion/reloj |
 
-Los datos de demostración están pensados para el **10 de diciembre de 2026 a las 10:00** (hora de Colombia). Antes de probar los escenarios, adelanta el reloj a esa hora en la pantalla de demostración. El reloj controlable vive en memoria: si se adelantó, se reinicia la aplicación y se vuelve a ejecutar el paso 4.
+Los datos de demostración están pensados para el **10 de diciembre de 2026 a las 10:00** (hora de Colombia). Antes de probar los escenarios, ingresa como organizador y adelanta el reloj a esa hora en la pantalla de demostración. El reloj controlable vive en memoria: si se adelantó, se reinicia la aplicación y se vuelve a ejecutar el paso 4.
 
-### Volver a empezar
+### Recrear una base de demostración existente
+
+Recrea la base de demostración cuando cambie `src/datos/esquema.sql`. Si el volumen se creó antes de CU-12, este paso incorpora la tabla `organizadores`. PostgreSQL aplica el esquema al crear un volumen nuevo y el proyecto no tiene migraciones (DT-06).
+
+**`docker compose down -v` elimina el volumen y todos los datos de esa base.** Usa este procedimiento solo con una base de demostración que puedas descartar.
 
 ```powershell
 docker compose down -v
 docker compose up -d --wait
 python src/datos/cargar_demostracion.py
 ```
-
-`down -v` borra la base. Es necesario cuando cambia `src/datos/esquema.sql`, porque no hay migraciones (DT-06).

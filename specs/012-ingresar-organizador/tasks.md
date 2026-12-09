@@ -211,7 +211,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: `CLAVE_SESION=CAMBIAR-POR-UN-SECRETO-PROPIO`, que la aplicación rechaza.
 
-- [ ] T-28 Explicar la clave de sesión y la recreación de la base
+- [x] T-28 Explicar la clave de sesión y la recreación de la base
       Archivos: `README.md`
       Escenarios: 1
       Depende de: T-17, T-27
