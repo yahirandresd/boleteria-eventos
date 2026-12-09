@@ -24,7 +24,7 @@ Los seis casos suman 124 subtareas. Las otras cuatro fueron los estilos, dos aju
 
 El 9 de diciembre de 2026 se reunieron internamente Jesús Milian, Yahir Rangel y Carlos Soto. El equipo confirmó el cierre técnico de la iteración 2 con los seis casos de uso y las 128 tareas completadas. La reunión dejó planteada la comprobación de los requisitos que faltan para dar por terminado el proyecto. La hora de inicio queda por confirmar.
 
-- La sustentación está fijada para el 10 de diciembre de 2026 a las 4:00 p. m., hora de Colombia. La asistencia se registra durante la sesión.
+- La sustentación está fijada para el jueves 10 de diciembre de 2026 a las 4:00 p. m., hora de Colombia. Queda por confirmar si la demostración se hará en ese mismo espacio. La asistencia se registra durante la sesión.
 - El recorrido previsto abarca ingreso, edición, publicación, compra, consulta con QR y cancelación con reembolso. [Guion de la demo](guion-demo.md)
 - Después de la revisión se registrarán los pasos que se mostraron en vivo, las observaciones del docente y los acuerdos.
 
@@ -53,7 +53,7 @@ Lista contrastada con el enunciado después de la reunión interna.
 
 | Pendiente | Comprobación al 9 de diciembre |
 |---|---|
-| Revisión final, demostración y sustentación | Sustentación el 10 de diciembre a las 4:00 p. m., hora de Colombia. El guion está integrado. Después de la sesión se registran los pasos demostrados y las observaciones. Cada integrante explica su parte y hace un cambio pequeño en vivo en un máximo de 15 minutos. |
-| Retrospectiva y seguimiento | Falta registrar lo que acuerde el equipo y verificar las acciones de la primera retrospectiva. El acta de iteración 1 todavía tiene pendientes sus conclusiones. El [#310](https://github.com/yahirandresd/boleteria-eventos/issues/310) está cerrado y lleva la etiqueta de mejora. Queda confirmar su relación con los acuerdos de aquella reunión. El [#543](https://github.com/yahirandresd/boleteria-eventos/issues/543) continúa abierto hasta completar el seguimiento. |
+| Revisión final, demostración y sustentación | Sustentación el 10 de diciembre a las 4:00 p. m., hora de Colombia. Falta confirmar si la demostración se hará en el mismo espacio. Después de la sesión se registran los pasos demostrados y las observaciones. Cada integrante explica su parte y hace un cambio pequeño en vivo en un máximo de 15 minutos. |
+| Retrospectiva y seguimiento | El [guion de retrospectiva](retrospectiva.md#verificación-de-la-mejora-310) incluye la comprobación de la mejora [#310](https://github.com/yahirandresd/boleteria-eventos/issues/310). Queda registrar el resultado y las acciones acordadas. El [#543](https://github.com/yahirandresd/boleteria-eventos/issues/543) continúa abierto hasta completar el seguimiento. |
 | Documentación de entrega | El [documento de arquitectura](../../arquitectura.md) resume la implementación de la iteración 2 y enlaza sus validaciones. La tabla del [registro de IA](../../USO_IA.md) refleja la declaración de Codex de Jesús. |
 | Etiqueta y enlace al repositorio | Preparar la publicación de `v1.0` el 9 de diciembre sobre el commit de entrega y enviar al docente el enlace al repositorio público. El enunciado pide que la etiqueta exista un día antes de la sustentación. |
