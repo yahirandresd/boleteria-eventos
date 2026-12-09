@@ -22,7 +22,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Las tareas correspo
   - Archivos: `src/hexagono/aplicacion/`, `src/adaptadores/salida/pagos/` y adaptador periódico.
   - Escenarios: 3, 6, 9 y 10. Invocar la pasarela fuera de la transacción del evento, confirmar en una transacción corta y reintentar por la misma referencia incluso tras reinicio. Coordinar el intento inmediato y el periódico. Exponer el mismo flujo para CU-09.
   - Depende de: T-03 y T-04.
-- [ ] T-06 Conectar la confirmación web y componer el flujo (1 h)
+- [x] T-06 Conectar la confirmación web y componer el flujo (1 h)
   - Archivos: `src/adaptadores/entrada/web/`, `src/configuracion/adaptadores.py` si aplica y `src/main.py`.
   - Escenarios: 1–10. Montar el POST del plan y mantener el mismo servicio para el resultado inmediato de CU-05. Conectar el reintento periódico y el flujo de avisos coordinado con CU-07.
   - Depende de: T-04 y T-05.

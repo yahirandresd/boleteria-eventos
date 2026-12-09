@@ -5,9 +5,14 @@ from hexagono.dominio.estado_pago import EstadoPago
 from hexagono.dominio.notificacion import Notificacion
 from hexagono.dominio.pago import Pago
 from hexagono.dominio.reserva import Reserva
+from hexagono.errores.error_emision import ErrorEmision
 from hexagono.errores.error_pago import ErrorPago
+from hexagono.puertos.entrada.entregar_boletas import EntregarBoletas
+from hexagono.puertos.entrada.enviar_avisos import EnviarAvisos
 from hexagono.puertos.entrada.procesar_resultado_pago import ProcesarResultadoPago
 from hexagono.puertos.entrada.resultado_procesar_pago import ResultadoProcesarPago
+from hexagono.puertos.entrada.solicitud_entrega_boletas import SolicitudEntregaBoletas
+from hexagono.puertos.entrada.solicitud_envio_avisos import SolicitudEnvioAvisos
 from hexagono.puertos.entrada.solicitud_procesar_resultado_pago import (
     SolicitudProcesarResultadoPago,
 )
@@ -21,16 +26,33 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
         crear_unidad_de_trabajo: Callable[[], UnidadDeTrabajo],
         reloj: Reloj,
         reembolsar: Callable[[str], bool] | None = None,
+        enviar_avisos: EnviarAvisos | None = None,
+        entregar_boletas: EntregarBoletas | None = None,
     ) -> None:
         self._crear_unidad_de_trabajo = crear_unidad_de_trabajo
         self._reloj = reloj
         self._reembolsar = reembolsar
+        self._enviar_avisos = enviar_avisos
+        self._entregar_boletas = entregar_boletas
 
     def ejecutar(self, solicitud: SolicitudProcesarResultadoPago) -> ResultadoProcesarPago:
         resultado = self._aplicar(solicitud)
-        if resultado.reembolso_registrado and self._reembolsar is not None:
-            if self._reembolsar(solicitud.referencia):
-                return ResultadoProcesarPago(estado=EstadoPago.REEMBOLSADO.value)
+        if self._entregar_boletas is not None and resultado.reserva_con_emision is not None:
+            try:
+                self._entregar_boletas.emitir(SolicitudEntregaBoletas(resultado.reserva_con_emision))
+            except ErrorEmision:
+                # La solicitud confirmada sigue disponible para la recuperación periódica.
+                pass
+
+        if not resultado.reembolso_registrado:
+            return resultado
+
+        reembolsado = self._reembolsar is not None and self._reembolsar(solicitud.referencia)
+        if self._enviar_avisos is not None and resultado.reserva_con_aviso is not None:
+            self._enviar_avisos.enviar_de_reserva(SolicitudEnvioAvisos(resultado.reserva_con_aviso))
+
+        if reembolsado:
+            return ResultadoProcesarPago(estado=EstadoPago.REEMBOLSADO.value)
         return resultado
 
     def _aplicar(self, solicitud: SolicitudProcesarResultadoPago) -> ResultadoProcesarPago:
@@ -85,12 +107,16 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
                 unidad.reservas.actualizar_estado(reserva)
 
             unidad.pagos.actualizar(pago)
+            reserva_con_emision = None
             if pago.estado == EstadoPago.APROBADO:
-                unidad.solicitudes_emision.registrar_pendiente(
+                if unidad.solicitudes_emision.registrar_pendiente(
                     pago.identificador_reserva, pago.referencia
-                )
+                ):
+                    reserva_con_emision = pago.identificador_reserva
             unidad.confirmar()
-            return ResultadoProcesarPago(estado=pago.estado.value)
+            return ResultadoProcesarPago(
+                estado=pago.estado.value, reserva_con_emision=reserva_con_emision
+            )
 
     @staticmethod
     def _registrar_reembolso(
@@ -108,4 +134,8 @@ class ServicioProcesarResultadoPago(ProcesarResultadoPago):
             )
         )
         unidad.confirmar()
-        return ResultadoProcesarPago(estado=pago.estado.value, reembolso_registrado=True)
+        return ResultadoProcesarPago(
+            estado=pago.estado.value,
+            reembolso_registrado=True,
+            reserva_con_aviso=reserva.identificador,
+        )
