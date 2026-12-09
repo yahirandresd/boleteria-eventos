@@ -143,7 +143,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,5 h
       Nota: seguridad. Cookie con el usuario y la hora de ingreso, firmada con `hmac` y `hashlib`, `HttpOnly` y `SameSite=Lax`. La firma se compara en tiempo constante. Con cookie ausente, alterada o con 8 horas o más según `Reloj`, responde `303` a `GET /ingreso` antes de llamar a cualquier caso de uso. Al cerrar sesión borra la cookie.
 
-- [ ] T-19 Crear la pantalla de ingreso
+- [x] T-19 Crear la pantalla de ingreso
       Archivos: `src/adaptadores/entrada/web/plantillas/ingreso.html`
       Escenarios: 1, 2
       Depende de: ninguna
