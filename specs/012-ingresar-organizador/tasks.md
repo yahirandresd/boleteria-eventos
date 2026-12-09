@@ -71,7 +71,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,25 h
       Nota: si falta el usuario o la contraseña, si el usuario no existe o si la contraseña no coincide, rechaza con el mismo `ErrorIngreso`. No guarda ni cuenta los intentos fallidos (escenario 3).
 
-- [ ] T-09 Definir el resultado de la consulta de borradores
+- [x] T-09 Definir el resultado de la consulta de borradores
       Archivos: `src/hexagono/puertos/entrada/resultado_borradores.py`
       Escenarios: 1, 4
       Depende de: ninguna
