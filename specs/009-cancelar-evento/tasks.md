@@ -31,7 +31,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `ErrorCancelacionEvento` con el motivo: ya está cancelado, ya inició o no existe.
 
-- [ ] T-02 Cancelar el evento antes de su hora de inicio
+- [x] T-02 Cancelar el evento antes de su hora de inicio
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 1, 2, 7, 13
       Depende de: T-01

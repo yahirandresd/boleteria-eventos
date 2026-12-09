@@ -3,6 +3,7 @@ from datetime import datetime
 
 from hexagono.dominio.estado_evento import EstadoEvento
 from hexagono.dominio.localidad import Localidad
+from hexagono.errores.error_cancelacion_evento import ErrorCancelacionEvento
 from hexagono.errores.error_publicacion_evento import ErrorPublicacionEvento
 from hexagono.errores.error_registro_evento import ErrorRegistroEvento
 
@@ -62,3 +63,11 @@ class Evento:
         if ahora >= self.inicio:
             raise ErrorPublicacionEvento("Ya llegó la hora de inicio del evento.")
         self.estado = EstadoEvento.PUBLICADO
+
+    def cancelar(self, ahora: datetime) -> None:
+        """Pasa el evento de borrador o publicado a cancelado; revisa el estado antes que la hora de inicio (escenarios 7 y 13)."""
+        if self.estado == EstadoEvento.CANCELADO:
+            raise ErrorCancelacionEvento("El evento ya está cancelado.")
+        if ahora >= self.inicio:
+            raise ErrorCancelacionEvento("El evento ya inició.")
+        self.estado = EstadoEvento.CANCELADO
