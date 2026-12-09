@@ -37,7 +37,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Depende de: ninguna
       Estimación: 0,1 h
 
-- [ ] T-04 Definir el resultado del ingreso
+- [x] T-04 Definir el resultado del ingreso
       Archivos: `src/hexagono/puertos/entrada/resultado_ingreso.py`
       Escenarios: 1
       Depende de: ninguna
