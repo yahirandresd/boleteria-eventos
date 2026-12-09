@@ -59,6 +59,22 @@ class RepositorioEventosPostgresql(RepositorioEventos):
         localidades = self._leer_localidades([fila.identificador for fila in filas])
         return [self._crear_evento(fila, localidades[fila.identificador]) for fila in filas]
 
+    def listar_borradores(self) -> list[Evento]:
+        # Solo se lee, sin FOR UPDATE: publicar o editar vuelve a leer el evento con
+        # obtener_con_bloqueo (ADR-005). Se ordena por inicio y luego por identificador
+        # para que la lista salga siempre en el mismo orden.
+        consulta = (
+            select(_eventos)
+            .where(_eventos.c.estado == EstadoEvento.BORRADOR.value)
+            .order_by(_eventos.c.inicio, _eventos.c.identificador)
+        )
+        filas = self._conexion.execute(consulta).all()
+        if not filas:
+            return []
+
+        localidades = self._leer_localidades([fila.identificador for fila in filas])
+        return [self._crear_evento(fila, localidades[fila.identificador]) for fila in filas]
+
     def agregar(self, evento: Evento) -> None:
         # Registrar no compite por cupo, así que no se bloquea nada (ADR-005). El evento
         # va primero porque cada localidad lo referencia.

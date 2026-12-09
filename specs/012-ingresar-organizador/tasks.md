@@ -120,7 +120,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Depende de: T-06, T-13
       Estimación: 0,25 h
 
-- [ ] T-16 Listar los borradores en PostgreSQL
+- [x] T-16 Listar los borradores en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1, 4
       Depende de: T-11
