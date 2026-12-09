@@ -220,7 +220,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: se integra junto con T-13.
 
-- [ ] T-26 Retomar y cerrar las solicitudes en PostgreSQL
+- [x] T-26 Retomar y cerrar las solicitudes en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_solicitudes_emision_postgresql.py`
       Escenarios: 4, 13, 14
       Depende de: T-14
