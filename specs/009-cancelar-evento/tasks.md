@@ -117,7 +117,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       - confirma.
       El bloqueo del evento evita cruzarse con una reserva o un pago en curso (escenario 8).
 
-- [ ] T-12 Reembolsar los pagos que marcó la cancelación
+- [x] T-12 Reembolsar los pagos que marcó la cancelación
       Archivos: servicio de reembolso de CU-06 (T-05 de sus tareas), en `src/hexagono/aplicacion/`
       Escenarios: 1, 5, 6, 8
       Depende de: T-05 de CU-06
