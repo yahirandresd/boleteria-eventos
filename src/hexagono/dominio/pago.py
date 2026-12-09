@@ -14,6 +14,7 @@ class Pago:
     estado: EstadoPago = EstadoPago.PENDIENTE
     respuesta_pasarela: datetime | None = None
     intentos_reembolso: int = 0
+    numero_intento: int | None = None
 
     def aprobar(self, ahora: datetime) -> None:
         self._registrar_respuesta(EstadoPago.APROBADO, ahora)
