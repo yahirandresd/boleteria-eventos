@@ -78,7 +78,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: de cada borrador, el identificador, el nombre, la fecha, la hora de inicio, el lugar y sus localidades (`DatosLocalidad`), para que CU-10 llene el formulario de edición.
 
-- [ ] T-10 Definir el puerto ConsultarBorradores
+- [x] T-10 Definir el puerto ConsultarBorradores
       Archivos: `src/hexagono/puertos/entrada/consultar_borradores.py`
       Escenarios: 1, 4
       Depende de: T-09
