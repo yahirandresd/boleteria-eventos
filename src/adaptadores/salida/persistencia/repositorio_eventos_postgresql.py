@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-from sqlalchemy import Connection, Row, column, insert, select, table, update
+from sqlalchemy import Connection, Row, column, delete, insert, select, table, update
 
 from hexagono.dominio.estado_evento import EstadoEvento
 from hexagono.dominio.evento import Evento
@@ -71,6 +71,36 @@ class RepositorioEventosPostgresql(RepositorioEventos):
                 estado=evento.estado.value,
             )
         )
+        self._insertar_localidades(evento)
+
+    def actualizar_estado(self, evento: Evento) -> None:
+        # Solo se escribe el estado: el nombre, el lugar, el inicio y las localidades no
+        # cambian al publicar. El servicio ya leyó el evento con obtener_con_bloqueo en
+        # esta misma unidad de trabajo, que tiene el bloqueo y confirma el cambio (ADR-005).
+        self._conexion.execute(
+            update(_eventos)
+            .where(_eventos.c.identificador == evento.identificador)
+            .values(estado=evento.estado.value)
+        )
+
+    def actualizar(self, evento: Evento) -> None:
+        # El servicio ya leyó el evento con obtener_con_bloqueo en esta misma unidad de
+        # trabajo, que tiene el bloqueo y confirma o revierte todo junto (ADR-005). El
+        # estado no se escribe: editar no lo cambia.
+        self._conexion.execute(
+            update(_eventos)
+            .where(_eventos.c.identificador == evento.identificador)
+            .values(nombre=evento.nombre, lugar=evento.lugar, inicio=evento.inicio)
+        )
+        # Se reemplazan todas las localidades. Solo se edita un evento en borrador, que no
+        # tiene reservas (CU-04 solo reserva eventos publicados), así que ninguna reserva
+        # referencia las filas que se borran.
+        self._conexion.execute(
+            delete(_localidades).where(_localidades.c.identificador_evento == evento.identificador)
+        )
+        self._insertar_localidades(evento)
+
+    def _insertar_localidades(self, evento: Evento) -> None:
         # La clave interna de cada localidad la genera la base, en el orden de la lista:
         # así se leen después en el mismo orden. Un nombre repetido dentro del evento lo
         # rechaza también la restricción única del esquema (S-13).
@@ -85,16 +115,6 @@ class RepositorioEventosPostgresql(RepositorioEventos):
                 }
                 for localidad in evento.localidades
             ],
-        )
-
-    def actualizar_estado(self, evento: Evento) -> None:
-        # Solo se escribe el estado: el nombre, el lugar, el inicio y las localidades no
-        # cambian al publicar. El servicio ya leyó el evento con obtener_con_bloqueo en
-        # esta misma unidad de trabajo, que tiene el bloqueo y confirma el cambio (ADR-005).
-        self._conexion.execute(
-            update(_eventos)
-            .where(_eventos.c.identificador == evento.identificador)
-            .values(estado=evento.estado.value)
         )
 
     def _evento_con_localidades(self, fila: Row | None) -> Evento | None:

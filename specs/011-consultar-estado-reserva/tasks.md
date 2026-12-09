@@ -31,7 +31,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **Soto
       Archivos: `src/adaptadores/entrada/web/consulta_reserva.py`
       Escenarios: 1–11. Servir el formulario por GET y recibir identificador y documento por POST. Usar el mismo resultado web para reserva inexistente y documento incorrecto, antes de renderizar información de compra.
       Depende de: T-03 y T-08.
-- [ ] T-08 Presentar los estados y las boletas de la reserva (0,5 h)
+- [x] T-08 Presentar los estados y las boletas de la reserva (0,5 h)
       Archivos: `src/adaptadores/entrada/web/plantillas/consulta_reserva.html`
       Escenarios: 1–11. Mostrar el formulario y los estados aprobados en la especificación, incluido «reembolso en trámite» y «reembolsado». Mostrar el código y el QR de las boletas disponibles. La respuesta sin coincidencia usa el mensaje común y no muestra pagos ni boletas.
       Depende de: T-02 y del formato de boletas de CU-07.
