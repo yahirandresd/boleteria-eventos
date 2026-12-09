@@ -27,12 +27,15 @@ Si una parte falla en vivo, registrar el paso y el mensaje que se vio. Para expl
 
 ## Reparto de la sustentación individual
 
-El equipo acordó que cada integrante presenta la misma cantidad de casos de uso y prioriza los casos en los que trabajó. Si se presentan los doce casos del proyecto, corresponden cuatro a cada persona. Queda por registrar la lista de casos de cada integrante.
+El reparto cubre los doce casos de uso con cuatro por integrante. Se verificaron la coordinación de los issues padre, la carga estimada de sus subtareas y los aportes en cambios integrados.
 
-| Integrante | Aportes de gestión que explica |
-|---|---|
-| Yahir Rangel | Liderazgo del equipo y gerencia de soporte. |
-| Jesús Milian | Gerencia de desarrollo. |
-| Carlos Soto | Gerencia de planeación y gerencia de calidad y proceso. |
+| Integrante | Casos que presenta | Aportes de gestión que explica |
+|---|---|---|
+| Yahir Rangel | [CU-01 Registrar evento](https://github.com/yahirandresd/boleteria-eventos/issues/2), [CU-02 Publicar evento](https://github.com/yahirandresd/boleteria-eventos/issues/3), [CU-10 Editar evento en borrador](https://github.com/yahirandresd/boleteria-eventos/issues/11) y [CU-12 Ingresar como organizador](https://github.com/yahirandresd/boleteria-eventos/issues/13). | Liderazgo del equipo y gerencia de soporte. |
+| Jesús Milian | [CU-04 Reservar boletas](https://github.com/yahirandresd/boleteria-eventos/issues/5), [CU-05 Pagar reserva](https://github.com/yahirandresd/boleteria-eventos/issues/6), [CU-06 Procesar resultado del pago](https://github.com/yahirandresd/boleteria-eventos/issues/7) y [CU-09 Cancelar evento](https://github.com/yahirandresd/boleteria-eventos/issues/10). | Gerencia de desarrollo. |
+| Carlos Soto | [CU-03 Consultar cartelera](https://github.com/yahirandresd/boleteria-eventos/issues/4), [CU-07 Emitir y entregar boletas](https://github.com/yahirandresd/boleteria-eventos/issues/8), [CU-08 Vencer reservas](https://github.com/yahirandresd/boleteria-eventos/issues/9) y [CU-11 Consultar estado de la reserva](https://github.com/yahirandresd/boleteria-eventos/issues/12). | Gerencia de planeación y gerencia de calidad y proceso. |
+
+- **CU-07.** Carlos presenta la emisión, la recuperación de solicitudes y los reintentos de avisos. Concentró 7,85 h estimadas del desglose del caso. Yahir coordinó el caso y aportó los adaptadores de QR y mensajería y el montaje del flujo. [Desglose de CU-07](../../../specs/007-emitir-entregar-boletas/tasks.md)
+- **CU-09.** Jesús presenta el reembolso por la pasarela original y las pruebas de cancelación concurrente, con 3 h estimadas de subtareas. Yahir mantuvo la coordinación y la mayor carga estimada del caso, y Carlos trabajó en los avisos. [Desglose de CU-09](../../../specs/009-cancelar-evento/tasks.md) · [Evidencia de Jesús](https://github.com/yahirandresd/boleteria-eventos/pull/525)
 
 Cada integrante explica su aporte técnico y realiza su cambio en vivo dentro de los 15 minutos previstos para esa prueba. [Roles del equipo](../../equipo/roles.md)
