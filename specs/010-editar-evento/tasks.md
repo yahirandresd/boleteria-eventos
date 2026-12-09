@@ -1,6 +1,6 @@
 # Tareas: 010 Editar evento en borrador
 
-Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2 y su responsable es `yahirandresd`. Suman 4,25 h, frente a las 3 h estimadas para CU-10 en el issue #11: la diferencia son las tareas que comparten con el registro (CU-01) las validaciones del evento, la lectura de fecha y hora, y la lectura de las filas de localidades, como pide el plan, para no duplicarlas.
+Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. `yahirandresd` coordina y desarrolla T-01 y T-03 a T-19 (4 h); `SotoCarlos12` desarrolla T-02 (0,25 h). Suman 4,25 h, frente a las 3 h estimadas para CU-10 en el issue #11: la diferencia son las tareas que comparten con el registro (CU-01) las validaciones del evento, la lectura de fecha y hora, y la lectura de las filas de localidades, como pide el plan, para no duplicarlas.
 
 **Dependencias externas.** T-15 y T-16 esperan la sesión y la lista de borradores de CU-12 (`SesionOrganizador` en su T-18, `ConsultarBorradores` en su T-10 y T-12, y la lista en su T-21). Lo demás se puede hacer ya.
 

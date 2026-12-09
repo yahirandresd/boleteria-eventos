@@ -1,12 +1,12 @@
 # Tareas: 009 Cancelar evento
 
-Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. El reparto sigue el plan: `yahirandresd` coordina y hace el cambio de estado, la transacción y la pantalla; `jesucr1st0` los reembolsos; `SotoCarlos12` los avisos.
+Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. El reparto sigue el plan: `yahirandresd` coordina y hace la transacción y la pantalla; `jesucr1st0` los reembolsos; `SotoCarlos12` hace los contratos y cambios de dominio independientes, además de los avisos.
 
 | Responsable | Horas |
 |---|---|
-| `yahirandresd` | 4,4 h |
+| `yahirandresd` | 4 h |
 | `jesucr1st0` | 3 h |
-| `SotoCarlos12` | 1,85 h |
+| `SotoCarlos12` | 2,25 h |
 | **Total** | **9,25 h** |
 
 El issue #10 estima 12 h. La diferencia está en que CU-09 reutiliza el reembolso de CU-06 y el envío y los reintentos de avisos de CU-07, así que no los vuelve a construir.
@@ -28,7 +28,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Escenarios: 7
       Depende de: ninguna
       Estimación: 0,1 h
-      Responsable: `yahirandresd`
+      Responsable: `SotoCarlos12`
       Nota: `ErrorCancelacionEvento` con el motivo: ya está cancelado, ya inició o no existe.
 
 - [ ] T-02 Cancelar el evento antes de su hora de inicio
@@ -44,7 +44,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Escenarios: 1, 3, 4
       Depende de: ninguna
       Estimación: 0,1 h
-      Responsable: `yahirandresd`
+      Responsable: `SotoCarlos12`
       Nota: `anular()`. Una reserva `vigente` o `pagada` pasa a `anulada`; una `vencida` conserva su estado.
 
 - [ ] T-04 Anular una boleta
@@ -60,7 +60,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Escenarios: 1, 2, 7, 14
       Depende de: ninguna
       Estimación: 0,1 h
-      Responsable: `yahirandresd`
+      Responsable: `SotoCarlos12`
       Nota: el identificador del evento.
 
 - [ ] T-06 Definir el resultado de la cancelación
@@ -68,7 +68,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Escenarios: 1, 2, 5, 7
       Depende de: ninguna
       Estimación: 0,1 h
-      Responsable: `yahirandresd`
+      Responsable: `SotoCarlos12`
       Nota: identificador, nombre y estado del evento, y cuántos reembolsos se solicitaron y cuántos quedaron pendientes.
 
 - [ ] T-07 Definir el puerto CancelarEvento
