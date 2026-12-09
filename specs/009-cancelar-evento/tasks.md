@@ -168,7 +168,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Estimación: 0,5 h
       Responsable: `jesucr1st0`
 
-- [ ] T-18 Descartar la entrega pendiente en PostgreSQL
+- [x] T-18 Descartar la entrega pendiente en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_notificaciones_postgresql.py`
       Escenarios: 11
       Depende de: T-10
