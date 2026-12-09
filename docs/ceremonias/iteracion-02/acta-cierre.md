@@ -26,6 +26,7 @@ El 9 de diciembre de 2026 se reunieron internamente Jesús Milian, Yahir Rangel 
 
 - La sustentación está fijada para el jueves 10 de diciembre de 2026 a las 4:00 p. m., hora de Colombia. Queda por confirmar si la demostración se hará en ese mismo espacio. La asistencia se registra durante la sesión.
 - El recorrido previsto abarca ingreso, edición, publicación, compra, consulta con QR y cancelación con reembolso. [Guion de la demo](guion-demo.md)
+- En la reunión interna del 9 de diciembre, el equipo acordó un reparto equitativo para la sustentación. Cada integrante presenta la misma cantidad de casos de uso, prioriza los que trabajó y explica sus aportes en los roles TSPi que asumió. Para cubrir los doce casos, se prevén cuatro por persona. La asignación concreta de los casos queda por registrar.
 - Después de la revisión se registrarán los pasos que se mostraron en vivo, las observaciones del docente y los acuerdos.
 
 ## Esfuerzo y seguimiento

@@ -24,3 +24,15 @@ Se muestra un mismo evento desde el borrador hasta la cancelación. La persona q
 Para cerrar, se puede decir «La compra generó dos boletas. Al cancelar el evento, el sistema anuló la reserva, dejó de mostrar los QR y procesó el reembolso por la pasarela del cobro».
 
 Si una parte falla en vivo, registrar el paso y el mensaje que se vio. Para explicar el comportamiento, mostrar el resultado de la validación manual enlazada en el [borrador del acta](acta-cierre.md#evidencia-integrada). Anotar en ese borrador qué se mostró en vivo y qué se respaldó con evidencia.
+
+## Reparto de la sustentación individual
+
+El equipo acordó que cada integrante presenta la misma cantidad de casos de uso y prioriza los casos en los que trabajó. Si se presentan los doce casos del proyecto, corresponden cuatro a cada persona. Queda por registrar la lista de casos de cada integrante.
+
+| Integrante | Aportes de gestión que explica |
+|---|---|
+| Yahir Rangel | Liderazgo del equipo y gerencia de soporte. |
+| Jesús Milian | Gerencia de desarrollo. |
+| Carlos Soto | Gerencia de planeación y gerencia de calidad y proceso. |
+
+Cada integrante explica su aporte técnico y realiza su cambio en vivo dentro de los 15 minutos previstos para esa prueba. [Roles del equipo](../../equipo/roles.md)
