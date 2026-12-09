@@ -35,7 +35,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: DTO con destinatario, asunto, texto e imágenes adjuntas (nombre y PNG en Base64 puro).
 
-- [ ] T-03 Definir el puerto ServicioMensajeria
+- [x] T-03 Definir el puerto ServicioMensajeria
       Archivos: `src/hexagono/puertos/salida/servicio_mensajeria.py`
       Escenarios: 1, 7–11
       Depende de: T-01, T-02
