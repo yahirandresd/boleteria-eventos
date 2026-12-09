@@ -128,7 +128,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 4: composición
 
-- [ ] T-17 Componer la edición
+- [x] T-17 Componer la edición
       Archivos: `src/main.py`
       Escenarios: 1–16
       Depende de: T-10, T-11, T-15
