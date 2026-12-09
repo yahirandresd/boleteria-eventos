@@ -12,7 +12,8 @@
     Cada borrador publica con un POST a /publicacion-evento (identificador_evento oculto).
     «Cerrar sesión» es un POST a /salida (CU-12 T-20).
     «Editar» (CU-10 T-16) es un GET a /edicion-evento con el identificador_evento del borrador.
-    La zona .publicacion-acciones de cada fila recibe después «Cancelar» (CU-09 T-22).
+    «Cancelar» (CU-09 T-22) es un GET a /cancelacion-evento con el identificador_evento del borrador: abre la
+    confirmación y no cancela nada por sí solo.
     Los estilos propios de esta pantalla van en el bloque <style> de abajo, con el prefijo «publicacion-». #}
 
 {% set hay_resultado = resultado is defined and resultado is not none %}
@@ -60,6 +61,7 @@
     .publicacion-salida { margin: 0; }
     .publicacion-acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; }
     .publicacion-acciones form { margin: 0; }
+    .boton.claro.publicacion-cancelar { color: var(--error); }
     .publicacion-lista + .publicacion-lista, .resumen + .publicacion-lista { margin-top: 1.5rem; }
     @media (max-width: 48rem) {
       .publicacion-acciones { grid-column: 1 / -1; }
@@ -94,6 +96,7 @@
                 <p class="dato">{{ n }} {{ "localidad" if n == 1 else "localidades" }}</p>
             </div>
             <div class="publicacion-acciones">
+                <a class="boton claro publicacion-cancelar" href="/cancelacion-evento?identificador_evento={{ borrador.identificador_evento | urlencode }}">Cancelar <span class="solo-lector">{{ borrador.nombre }}</span></a>
                 <a class="boton claro" href="/edicion-evento?identificador_evento={{ borrador.identificador_evento | urlencode }}">Editar <span class="solo-lector">{{ borrador.nombre }}</span></a>
                 <form method="post" action="/publicacion-evento">
                     <input type="hidden" name="identificador_evento" value="{{ borrador.identificador_evento }}">

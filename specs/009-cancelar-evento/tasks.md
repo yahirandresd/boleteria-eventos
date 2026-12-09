@@ -203,7 +203,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: seguridad. `GET` y `POST /cancelacion-evento` exigen sesión: sin ella responden `303` a `GET /ingreso` y no cambian nada. Sin `confirmacion=si`, el `POST` no llama al caso de uso.
 
-- [ ] T-22 Enlazar la cancelación desde la publicación de eventos
+- [x] T-22 Enlazar la cancelación desde la publicación de eventos
       Archivos: `src/adaptadores/entrada/web/plantillas/publicacion_evento.html`
       Escenarios: 2
       Depende de: T-21, la lista de borradores de CU-12 (T-21 de sus tareas)
