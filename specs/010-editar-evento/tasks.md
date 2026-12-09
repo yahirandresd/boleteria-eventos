@@ -145,7 +145,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Responsable: `SotoCarlos12`
       Nota: sigue la «Validación prevista» del plan: reloj controlable en 2026-12-10 10:00, un borrador por escenario, y en PostgreSQL la fila del evento y sus localidades antes y después. Escenarios 5 y 15 con el reloj en 2026-12-21 09:00. Escenario 16 sin cookie y con una cookie alterada. Incluye la regresión del registro (CU-01).
 
-- [ ] T-19 Cerrar el escenario pendiente de CU-02
+- [x] T-19 Cerrar el escenario pendiente de CU-02
       Archivos: `specs/002-publicar-evento/validacion.md`
       Escenarios: 12 (escenario 2 de CU-02)
       Depende de: T-18
