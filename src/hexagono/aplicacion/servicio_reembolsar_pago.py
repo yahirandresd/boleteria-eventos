@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from contextlib import AbstractContextManager
 
 from hexagono.dominio.estado_pago import EstadoPago
@@ -17,6 +17,13 @@ class ServicioReembolsarPago:
         self._crear_unidad_de_trabajo = crear_unidad_de_trabajo
         self._pasarela = pasarela
         self._bloquear_referencia = bloquear_referencia
+
+    def ejecutar_pendientes(self, referencias: Iterable[str]) -> int:
+        """Intenta las devoluciones de una cancelación ya confirmada.
+
+        Devuelve cuántas referencias quedan pendientes para el reintento.
+        """
+        return sum(not self.ejecutar(referencia) for referencia in dict.fromkeys(referencias))
 
     def ejecutar(self, referencia: str) -> bool:
         """Intenta una devolución pendiente y devuelve si quedó confirmada."""
