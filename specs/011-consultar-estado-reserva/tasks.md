@@ -18,7 +18,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **Soto
       Archivos: `src/hexagono/puertos/salida/repositorio_pagos.py`
       Escenarios: 1–3, 7–9 y 11. Consultar el último pago de una reserva, por hora de creación y consecutivo de intento ante empate. Conservar los contratos que usa CU-05.
       Depende de: CU-05 integrado.
-- [ ] T-05 Implementar la consulta de estado de la reserva (0,75 h)
+- [x] T-05 Implementar la consulta de estado de la reserva (0,75 h)
       Archivos: `src/hexagono/aplicacion/servicio_consultar_reserva.py`
       Escenarios: 1–11. Verificar el documento antes de leer pagos o boletas. Calcular la vigencia con `Reloj`, conservar el estado de las reservas pagadas o anuladas y presentar el último intento por separado. Leer las boletas emitidas que sigan vigentes sin consultar la mensajería. Rechazar datos ausentes o sin coincidencia con un resultado sin datos privados.
       Depende de: T-03, T-04 y el contrato de lectura de boletas de CU-07.
