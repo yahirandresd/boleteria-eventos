@@ -252,7 +252,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: borra primero las boletas de sus propias reservas (ADR-011).
 
-- [ ] T-30 Retomar las emisiones en la tarea periódica
+- [x] T-30 Retomar las emisiones en la tarea periódica
       Archivos: `src/adaptadores/entrada/periodico/entregar_boletas.py`
       Escenarios: 13, 14
       Depende de: T-10
