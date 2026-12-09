@@ -53,7 +53,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Depende de: T-04, T-05
       Estimación: 0,1 h
 
-- [ ] T-07 Agregar la actualización al repositorio de eventos
+- [x] T-07 Agregar la actualización al repositorio de eventos
       Archivos: `src/hexagono/puertos/salida/repositorio_eventos.py`
       Escenarios: 1–5, 11
       Depende de: ninguna
@@ -83,7 +83,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 2: infraestructura
 
-- [ ] T-11 Actualizar el evento y sus localidades en PostgreSQL
+- [x] T-11 Actualizar el evento y sus localidades en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_eventos_postgresql.py`
       Escenarios: 1–5, 11
       Depende de: T-07
