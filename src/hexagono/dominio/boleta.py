@@ -41,3 +41,7 @@ class Boleta:
             )
             for indice, (codigo, qr) in enumerate(zip(codigos, qrs, strict=True))
         )
+
+    def anular(self) -> None:
+        """Deja la boleta anulada; el código se conserva."""
+        self.estado = EstadoBoleta.ANULADA
