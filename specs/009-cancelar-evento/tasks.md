@@ -63,7 +63,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: el identificador del evento.
 
-- [ ] T-06 Definir el resultado de la cancelación
+- [x] T-06 Definir el resultado de la cancelación
       Archivos: `src/hexagono/puertos/entrada/resultado_cancelacion_evento.py`
       Escenarios: 1, 2, 5, 7
       Depende de: ninguna
