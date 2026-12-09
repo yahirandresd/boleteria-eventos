@@ -67,7 +67,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,25 h
       Nota: revisa los datos obligatorios (nombre, fecha, hora de inicio y lugar) y lee la fecha y la hora con los mismos mensajes que hoy tiene `ServicioRegistrarEvento`.
 
-- [ ] T-09 Usar la lectura compartida en el registro
+- [x] T-09 Usar la lectura compartida en el registro
       Archivos: `src/hexagono/aplicacion/servicio_registrar_evento.py`
       Escenarios: 6 (regresión de CU-01)
       Depende de: T-08
