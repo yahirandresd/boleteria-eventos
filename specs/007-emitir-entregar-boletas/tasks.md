@@ -270,7 +270,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
 
 ## Etapa 3: composición
 
-- [ ] T-32 Cargar la mensajería y el generador de QR
+- [x] T-32 Cargar la mensajería y el generador de QR
       Archivos: `src/configuracion/adaptadores.py`
       Escenarios: 10, 11
       Depende de: T-19, T-21, T-22
