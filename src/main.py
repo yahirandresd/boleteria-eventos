@@ -7,6 +7,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from adaptadores.entrada.periodico.entregar_boletas import TareaEntregarBoletas
+from adaptadores.entrada.periodico.enviar_avisos import TareaEnviarAvisos
 from adaptadores.entrada.periodico.reintentar_reembolsos import TareaReintentarReembolsos
 from adaptadores.entrada.periodico.vencer_reservas import TareaVencerReservas
 from adaptadores.entrada.web.cartelera import crear_router_cartelera
@@ -20,6 +22,8 @@ from adaptadores.salida.persistencia.bloqueo_reembolso_postgresql import Bloqueo
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
 from configuracion.adaptadores import cargar_adaptadores, cargar_pasarela_pago
 from hexagono.aplicacion.servicio_consultar_cartelera import ServicioConsultarCartelera
+from hexagono.aplicacion.servicio_entregar_boletas import ServicioEntregarBoletas
+from hexagono.aplicacion.servicio_enviar_avisos import ServicioEnviarAvisos
 from hexagono.aplicacion.servicio_pagar_reserva import ServicioPagarReserva
 from hexagono.aplicacion.servicio_procesar_resultado_pago import ServicioProcesarResultadoPago
 from hexagono.aplicacion.servicio_publicar_evento import ServicioPublicarEvento
@@ -34,13 +38,16 @@ logger = logging.getLogger(__name__)
 
 
 async def _ejecutar_periodicamente(
-    ejecutar: Callable[[], None], detener: asyncio.Event, nombre: str
+    detener: asyncio.Event, *tareas: tuple[str, Callable[[], None]]
 ) -> None:
     while not detener.is_set():
-        try:
-            await asyncio.to_thread(ejecutar)
-        except Exception:
-            logger.exception("Falló la tarea periódica de %s.", nombre)
+        for nombre, ejecutar in tareas:
+            if detener.is_set():
+                return
+            try:
+                await asyncio.to_thread(ejecutar)
+            except Exception:
+                logger.exception("Falló la tarea periódica de %s.", nombre)
 
         try:
             await asyncio.wait_for(detener.wait(), INTERVALO_TAREAS_SEGUNDOS)
@@ -82,6 +89,18 @@ def crear_app() -> FastAPI:
         crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
         reloj=adaptadores.reloj,
     )
+    enviar_avisos = ServicioEnviarAvisos(
+        crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
+        mensajeria=adaptadores.servicio_mensajeria,
+    )
+    entregar_boletas = ServicioEntregarBoletas(
+        crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
+        generador_codigos=adaptadores.generador_codigos,
+        generador_qr=adaptadores.generador_qr,
+        enviar_avisos=enviar_avisos,
+    )
+    tarea_emisiones = TareaEntregarBoletas(entregar_boletas)
+    tarea_avisos = TareaEnviarAvisos(enviar_avisos)
     tarea_vencimiento = TareaVencerReservas(vencer_reservas)
     tarea_reembolsos = TareaReintentarReembolsos(
         adaptadores.crear_unidad_de_trabajo, reembolsar_pago
@@ -92,10 +111,17 @@ def crear_app() -> FastAPI:
         detener = asyncio.Event()
         procesos = [
             asyncio.create_task(
-                _ejecutar_periodicamente(tarea_vencimiento.ejecutar, detener, "vencimientos")
+                _ejecutar_periodicamente(detener, ("vencimientos", tarea_vencimiento.ejecutar))
             ),
             asyncio.create_task(
-                _ejecutar_periodicamente(tarea_reembolsos.ejecutar, detener, "reembolsos")
+                _ejecutar_periodicamente(detener, ("reembolsos", tarea_reembolsos.ejecutar))
+            ),
+            asyncio.create_task(
+                _ejecutar_periodicamente(
+                    detener,
+                    ("emisiones", tarea_emisiones.ejecutar),
+                    ("avisos", tarea_avisos.ejecutar),
+                )
             ),
         ]
         try:
