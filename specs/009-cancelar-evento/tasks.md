@@ -47,7 +47,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `anular()`. Una reserva `vigente` o `pagada` pasa a `anulada`; una `vencida` conserva su estado.
 
-- [ ] T-04 Anular una boleta
+- [x] T-04 Anular una boleta
       Archivos: `src/hexagono/dominio/boleta.py`
       Escenarios: 1
       Depende de: `Boleta` de CU-07
