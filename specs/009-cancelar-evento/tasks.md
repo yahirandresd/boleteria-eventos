@@ -71,7 +71,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: identificador, nombre y estado del evento, y cuántos reembolsos se solicitaron y cuántos quedaron pendientes.
 
-- [ ] T-07 Definir el puerto CancelarEvento
+- [x] T-07 Definir el puerto CancelarEvento
       Archivos: `src/hexagono/puertos/entrada/cancelar_evento.py`
       Escenarios: 1, 2, 7
       Depende de: T-05, T-06
