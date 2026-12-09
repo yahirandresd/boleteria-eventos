@@ -1,4 +1,4 @@
-from sqlalchemy import Connection, column, table
+from sqlalchemy import Connection, column, table, update
 from sqlalchemy.dialects.postgresql import insert
 
 from hexagono.dominio.notificacion import Notificacion
@@ -37,3 +37,14 @@ class RepositorioNotificacionesPostgresql(RepositorioNotificaciones):
             .returning(_notificaciones.c.identificador)
         )
         return self._conexion.execute(insercion).scalar_one_or_none() is not None
+
+    def descartar_entrega_pendiente(self, identificador_reserva: str) -> None:
+        self._conexion.execute(
+            update(_notificaciones)
+            .where(
+                _notificaciones.c.identificador_reserva == identificador_reserva,
+                _notificaciones.c.tipo == "entrega",
+                _notificaciones.c.estado == "pendiente",
+            )
+            .values(estado="descartada")
+        )
