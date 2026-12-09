@@ -46,4 +46,15 @@ Se usó una variante local de la pasarela diferida que hace fallar el primer ree
 | Después del fallo | `reembolso_pendiente`, 1 intento, 0 devoluciones, reserva vencida y 0 boletas. | Mostró «Reembolso en trámite», reserva vencida y ninguna boleta. |
 | Después del reintento | `reembolsado`, 2 intentos, 1 devolución, reserva vencida y 0 boletas. El pago conservó el consecutivo 1. | Mostró «reembolsado», reserva vencida y ninguna boleta. |
 
-Las dos consultas devolvieron HTTP 200 y dejaron sin cambios las filas de reservas, pagos, boletas, notificaciones, solicitudes de emisión y devoluciones. La [T-10 #337](https://github.com/yahirandresd/boleteria-eventos/issues/337) sigue abierta para comprobar la variante de la reserva anulada desde la cancelación web de CU-09.
+Las dos consultas devolvieron HTTP 200 y dejaron sin cambios las filas de reservas, pagos, boletas, notificaciones, solicitudes de emisión y devoluciones.
+
+## Consulta tras cancelar desde la web
+
+Se ejecutó el escenario 5 con el código de `main` en `6f13fd4`, Python 3.12.16 y PostgreSQL 18.4 temporal. La aplicación de pruebas montó el router real de CU-09 con la sesión firmada, CancelarEvento y los adaptadores de PostgreSQL. El montaje se hizo solo en la copia de validación, porque T-23 de CU-09 (#403) sigue pendiente en la revisión probada. La cookie de demostración la creó SesionOrganizador para esta ejecución.
+
+1. Se inició y confirmó un pago por HTTP. La consulta del comprador mostró la reserva pagada y las dos boletas con QR.
+2. El POST de cancelación sin sesión devolvió 303 a /ingreso. Con sesión y sin confirmación, el POST redirigió al formulario. Ninguna de esas llamadas cambió las filas.
+3. El GET con sesión mostró la confirmación. El POST con sesión y confirmacion=si devolvió 200 y mostró «Evento cancelado». En PostgreSQL quedaron la reserva y las dos boletas anuladas, el pago reembolsado y una sola devolución.
+4. La consulta posterior devolvió 200 y mostró «anulada», sin códigos ni QR. Se compararon las filas antes y después de consultar y no hubo cambios.
+
+La [T-10 #337](https://github.com/yahirandresd/boleteria-eventos/issues/337) sigue abierta hasta repetir el escenario 5 con la ruta montada en la aplicación del proyecto mediante [T-23 #403](https://github.com/yahirandresd/boleteria-eventos/issues/403).
