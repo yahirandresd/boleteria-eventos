@@ -74,7 +74,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,1 h
       Nota: reemplaza su revisión propia de datos, fecha y hora por la de T-08, sin cambiar los mensajes.
 
-- [ ] T-10 Implementar la edición del evento
+- [x] T-10 Implementar la edición del evento
       Archivos: `src/hexagono/aplicacion/servicio_editar_evento.py`
       Escenarios: 1–15
       Depende de: T-03, T-06, T-07, T-08
