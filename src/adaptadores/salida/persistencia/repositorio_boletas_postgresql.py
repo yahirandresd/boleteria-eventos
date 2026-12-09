@@ -1,4 +1,4 @@
-from sqlalchemy import Connection, column, insert, select, table
+from sqlalchemy import Connection, column, insert, select, table, update
 
 from hexagono.dominio.boleta import Boleta
 from hexagono.dominio.estado_boleta import EstadoBoleta
@@ -59,3 +59,13 @@ class RepositorioBoletasPostgresql(RepositorioBoletas):
             )
             for fila in filas
         ]
+
+    def actualizar_estado(self, boleta: Boleta) -> None:
+        # Solo se escribe el estado: el código, el QR y el valor se conservan al anularla.
+        # El servicio ya bloqueó el evento en esta misma unidad de trabajo, que confirma
+        # el cambio junto con el de las reservas y los pagos (ADR-004, ADR-005).
+        self._conexion.execute(
+            update(_boletas)
+            .where(_boletas.c.identificador == boleta.identificador)
+            .values(estado=boleta.estado.value)
+        )
