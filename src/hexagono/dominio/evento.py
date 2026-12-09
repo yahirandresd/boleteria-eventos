@@ -3,6 +3,8 @@ from datetime import datetime
 
 from hexagono.dominio.estado_evento import EstadoEvento
 from hexagono.dominio.localidad import Localidad
+from hexagono.errores.error_cancelacion_evento import ErrorCancelacionEvento
+from hexagono.errores.error_edicion_evento import ErrorEdicionEvento
 from hexagono.errores.error_publicacion_evento import ErrorPublicacionEvento
 from hexagono.errores.error_registro_evento import ErrorRegistroEvento
 
@@ -50,6 +52,25 @@ class Evento:
         if inicio <= ahora:
             raise ErrorRegistroEvento("La fecha y hora de inicio deben ser posteriores a las actuales.")
 
+    def editar(
+        self,
+        nombre: str,
+        inicio: datetime,
+        lugar: str,
+        localidades: list[Localidad],
+        ahora: datetime,
+    ) -> None:
+        """Reemplaza los datos de un evento en borrador con las mismas reglas del registro; conserva el identificador y el estado."""
+        if self.estado == EstadoEvento.PUBLICADO and list(localidades) != self.localidades:
+            raise ErrorEdicionEvento("Las localidades de un evento publicado no se modifican.")
+        if self.estado != EstadoEvento.BORRADOR:
+            raise ErrorEdicionEvento("Solo se puede editar un evento en borrador.")
+        self.validar_datos(inicio, localidades, ahora)
+        self.nombre = nombre
+        self.inicio = inicio
+        self.lugar = lugar
+        self.localidades = list(localidades)
+
     def esta_a_la_venta(self, ahora: datetime) -> bool:
         return self.estado == EstadoEvento.PUBLICADO and ahora < self.inicio
 
@@ -62,3 +83,11 @@ class Evento:
         if ahora >= self.inicio:
             raise ErrorPublicacionEvento("Ya llegó la hora de inicio del evento.")
         self.estado = EstadoEvento.PUBLICADO
+
+    def cancelar(self, ahora: datetime) -> None:
+        """Pasa el evento de borrador o publicado a cancelado; revisa el estado antes que la hora de inicio (escenarios 7 y 13)."""
+        if self.estado == EstadoEvento.CANCELADO:
+            raise ErrorCancelacionEvento("El evento ya está cancelado.")
+        if ahora >= self.inicio:
+            raise ErrorCancelacionEvento("El evento ya inició.")
+        self.estado = EstadoEvento.CANCELADO
