@@ -1,6 +1,6 @@
 # Guion de validación manual · CU-07 Emitir y entregar boletas
 
-Estado: **preparado, sin ejecutar**. Este guion cubre [T-35 #470](https://github.com/yahirandresd/boleteria-eventos/issues/470), la [especificación](spec.md) y la validación prevista en el [plan](plan.md).
+Estado: **ejecución parcial registrada**. Los escenarios 6, 10 y 11 y el cotejo de los QR de esas ejecuciones constan en la [evidencia de Yahir](#evidencia-de-yahir). Este guion cubre [T-35 #470](https://github.com/yahirandresd/boleteria-eventos/issues/470), la [especificación](spec.md) y la validación prevista en el [plan](plan.md).
 
 Carlos ejecuta los escenarios 1–5, 7–9 y 12–14. Yahir ejecuta 6, 10 y 11, y coteja los QR con sus códigos. Coordinar con Jesús la recuperación tras reinicio y comparar la evidencia con el [PR #345 de CU-06](https://github.com/yahirandresd/boleteria-eventos/pull/345).
 
@@ -184,3 +184,37 @@ Si aún falta un punto de entrada manual para lanzar las tareas, usar las instan
 ## Registro de ejecución
 
 Por variante, anotar **commit**, responsable, hora del reloj, configuración, resultado observado y enlace a la evidencia. Registrar por separado los estados **pendiente**, **cumple**, **no cumple** o **bloqueado**, con el motivo. Cerrar T-35 cuando se hayan ejecutado los escenarios y revisado la evidencia de ambos responsables.
+
+### Evidencia de Yahir
+
+Ejecución del **9 de diciembre de 2026** sobre `2f67abea6e2f5b97d549bdff02fed29c820e8bba` (`origin/main`), con Python 3.12.5, las versiones de `requirements.txt` y PostgreSQL 18.7 en un contenedor temporal con almacenamiento en memoria. Se cargaron los datos sintéticos del guion en bases de demostración. Las variantes `10a` y `10b` usaron la misma base y se cargaron por separado con la aplicación detenida.
+
+Se usó `PasarelaDiferida` y el reloj controlable del guion, inicializado el 10 de diciembre de 2026 a las 10:00 de Colombia. Se confirmó en `/demostracion/reloj` el avance a las 10:05 antes de los `POST /confirmaciones-pago`. Las seis confirmaciones devolvieron HTTP 204. Después de cada grupo de confirmaciones se observaron las reservas `pagada`, los pagos `aprobado` a las 10:05 y las solicitudes `pendiente`, con cero boletas y cero avisos de entrega. Al entrar el ciclo periódico real de 30 segundos, cada solicitud pasó a `completada` y dejó dos boletas `emitida` de 40000 pesos y un aviso de tipo `entrega` en `enviada` con 1 intento.
+
+| Escenario | Variante | Estado | Resultado observado |
+|---|---|---|---|
+| 6 | `06` | **cumple** | `MensajeriaConsola` registró 3 entregas, una para cada reserva. Las 6 boletas del evento tuvieron 0 códigos repetidos y 0 pares consecutivos al comparar los valores hexadecimales como enteros. La [composición](../../src/configuracion/adaptadores.py#L78) carga `GeneradorCodigosSeguro`. El [generador](../../src/adaptadores/salida/codigos/generador_codigos_seguro.py#L6) llama a `secrets.token_hex` con 16 bytes, equivalentes a 128 bits aleatorios por código. [Códigos y lectura](#cotejo-de-qr). |
+| 10 | `10a` | **cumple** | Con `MENSAJERIA` apuntando a `MensajeriaConsola` se registró una entrega para `cu07-10a-r1@example.com`, con el nombre del evento, ambos códigos y el nombre y tamaño de cada adjunto. `mensajes.jsonl` tenía 0 líneas al terminar. [Códigos y lectura](#cotejo-de-qr). |
+| 10 | `10b` | **cumple** | Se detuvo la aplicación, se cargó la segunda compra en la misma base y se reinició cambiando únicamente `MENSAJERIA` a `MensajeriaArchivo`. `mensajes.jsonl` pasó de 0 a 1 línea, dirigida a `cu07-10b-r1@example.com`, con el nombre del evento, ambos códigos y dos adjuntos con el mismo Base64 que en PostgreSQL. La consola registró 0 entregas de `10b`. `git status --short -- src` devolvió 0 archivos. [Códigos y lectura](#cotejo-de-qr). |
+| 11 | `11` | **cumple** | Se agregó la clase temporal `MensajeriaValidacionCu07`, fuera del repositorio y disponible en `PYTHONPATH`. Implementó `ServicioMensajeria.enviar` para guardar destinatario, asunto, texto y adjuntos en `mensajes-validacion.jsonl`. Al elegirla con `MENSAJERIA`, su registro pasó de 0 a 1 línea para `cu07-11-r1@example.com`, con los dos códigos y dos adjuntos idénticos a los persistidos. La consola y `mensajes.jsonl` registraron 0 entregas. `git diff --exit-code HEAD -- src/hexagono/` terminó con código 0 y `git status --short -- src/hexagono/` devolvió 0 archivos. [Códigos y lectura](#cotejo-de-qr). |
+
+Esta ejecución cubre la confirmación de CU-06 y la entrega de CU-07 a través del ciclo periódico de `main`. La invocación inmediata de los puertos de emisión y envío desde CU-06 queda pendiente de validar con la integración del [PR #478](https://github.com/yahirandresd/boleteria-eventos/pull/478). Los escenarios asignados a Carlos y la recuperación coordinada con Jesús quedan pendientes en este registro.
+
+#### Cotejo de QR
+
+**Cumple para las 12 boletas de `06`, `10a`, `10b` y `11`.** Se decodificó el Base64 de PostgreSQL a PNG y se leyeron las imágenes con ZXing (`zxing-cpp` 2.3.0). Cada PNG contenía un único QR cuyo texto coincidió exactamente con `boletas.codigo` y con el código mostrado en el mensaje. En `10b` y `11` también se leyeron los cuatro adjuntos de los mensajes y se verificó que su Base64 coincidiera con PostgreSQL. En `06` y `10a`, la consola mostró los códigos y los nombres de los adjuntos. El cotejo de QR de los demás escenarios queda pendiente.
+
+| Reserva | ID de boleta | Código en PostgreSQL y en el mensaje | Texto leído del QR |
+|---|---:|---|---|
+| `cu07-06-r1` | 1 | `e84cac65a04bd1136ad089c8d2c3bfd7` | `e84cac65a04bd1136ad089c8d2c3bfd7` |
+| `cu07-06-r1` | 2 | `f91cea81bf2f3a16e9b25decdf68a73f` | `f91cea81bf2f3a16e9b25decdf68a73f` |
+| `cu07-06-r2` | 3 | `b45e22059f2103c6b2b393abb5ba6258` | `b45e22059f2103c6b2b393abb5ba6258` |
+| `cu07-06-r2` | 4 | `354e6e55a4b30c2e5cfc6f7090427c72` | `354e6e55a4b30c2e5cfc6f7090427c72` |
+| `cu07-06-r3` | 5 | `a6b2b9be0727be5283320248d0ca2787` | `a6b2b9be0727be5283320248d0ca2787` |
+| `cu07-06-r3` | 6 | `86c2d44859f9e55e9c40e1f1ccbf31c7` | `86c2d44859f9e55e9c40e1f1ccbf31c7` |
+| `cu07-10a-r1` | 1 | `f78331bfd16002d4e81e5adbf8dd4540` | `f78331bfd16002d4e81e5adbf8dd4540` |
+| `cu07-10a-r1` | 2 | `ff0401c4e3b1c4aa7c48600b7a4d3a69` | `ff0401c4e3b1c4aa7c48600b7a4d3a69` |
+| `cu07-10b-r1` | 3 | `05e0ca73ddf444068a5f383c5c6a0d60` | `05e0ca73ddf444068a5f383c5c6a0d60` |
+| `cu07-10b-r1` | 4 | `ef7e48906494950072b86d6e9d48b208` | `ef7e48906494950072b86d6e9d48b208` |
+| `cu07-11-r1` | 1 | `39057127d86a0a1b033567ae390183a7` | `39057127d86a0a1b033567ae390183a7` |
+| `cu07-11-r1` | 2 | `5c1c1ae32ac9af62aca8de6278871eff` | `5c1c1ae32ac9af62aca8de6278871eff` |
