@@ -165,7 +165,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
 
 ## Etapa 2: infraestructura
 
-- [ ] T-19 Generar el QR con qrcode y Pillow
+- [x] T-19 Generar el QR con qrcode y Pillow
       Archivos: `src/adaptadores/salida/qr/generador_qr_imagen.py`
       Escenarios: 1
       Depende de: T-04, T-20
