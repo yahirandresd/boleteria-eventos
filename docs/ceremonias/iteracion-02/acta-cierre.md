@@ -28,14 +28,16 @@ Los seis casos suman 124 subtareas. Las otras cuatro fueron los estilos, dos aju
 
 ## Esfuerzo y seguimiento
 
-La [propuesta de planeación](acta-planeacion.md) partió de 49 h estimadas. Las horas reales y la comparación con el plan quedan pendientes de confirmación.
+La [propuesta de planeación](acta-planeacion.md) partió de 49 h estimadas y el desglose del tablero quedó en 52,85 h. Los tres integrantes confirmaron sus horas reales el 9 de diciembre de 2026 en el [registro de horas](registro-horas-reales.md) ([PR #547](https://github.com/yahirandresd/boleteria-eventos/pull/547)).
 
-| Integrante | Horas estimadas en la propuesta | Horas reales |
-|---|---:|---|
-| Yahir Rangel | 15,5 h | Pendiente |
-| Jesús Milian | 16,5 h | Pendiente |
-| Carlos Soto | 17 h | Pendiente |
-| **Equipo** | **49 h** | **Pendiente** |
+| Integrante | Propuesta | Desglose del tablero | Horas reales | Diferencia con el desglose |
+|---|---:|---:|---:|---:|
+| Yahir Rangel | 15,5 h | 17,70 h | 16,50 h aproximadas | −1,20 h |
+| Jesús Milian | 16,5 h | 17,50 h | 20 h aproximadas | +2,50 h |
+| Carlos Soto | 17 h | 17,65 h | 18 h | +0,35 h |
+| **Equipo** | **49 h** | **52,85 h** | **54,50 h aproximadas** | **+1,65 h** |
+
+El equipo dedicó 1,65 h más que el desglose (3,1 %) y 5,50 h más que la propuesta (11,2 %). El total es aproximado porque las horas de Yahir y Jesús se reconstruyeron al final de la iteración.
 
 Completar el último seguimiento del equipo el 11 de diciembre y registrar el cierre del [#543](https://github.com/yahirandresd/boleteria-eventos/issues/543).
 
