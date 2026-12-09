@@ -1,5 +1,6 @@
 from collections.abc import Callable
 
+from hexagono.dominio.estado_pago import EstadoPago
 from hexagono.dominio.estado_reserva import EstadoReserva
 from hexagono.dominio.notificacion import Notificacion
 from hexagono.errores.error_mensajeria import ErrorMensajeria
@@ -61,11 +62,28 @@ class ServicioEnviarAvisos(EnviarAvisos):
         if aviso.tipo == "compra_incumplible":
             return Mensaje(aviso.destinatario, "Estado de tu compra", aviso.contenido)
 
-        if aviso.tipo != "entrega":
-            return None
-
         reserva = unidad.reservas.obtener_por_identificador(aviso.identificador_reserva)
-        if reserva is None or reserva.estado == EstadoReserva.ANULADA:
+        if reserva is None:
+            return None
+        if aviso.tipo == "cancelacion":
+            pago = (
+                unidad.pagos.obtener_por_referencia(aviso.referencia_pago)
+                if aviso.referencia_pago is not None
+                else None
+            )
+            reembolso = "El reembolso está en trámite."
+            if pago is not None and pago.estado == EstadoPago.REEMBOLSADO:
+                reembolso = f"Se reembolsan {pago.valor} pesos."
+            return Mensaje(
+                destinatario=aviso.destinatario,
+                asunto=f"Cancelación de {reserva.evento.nombre}",
+                texto=(
+                    f"Se canceló {reserva.evento.nombre}. "
+                    f"Tus boletas ya no son válidas. {reembolso}"
+                ),
+            )
+
+        if aviso.tipo != "entrega" or reserva.estado == EstadoReserva.ANULADA:
             return None
 
         boletas = unidad.boletas.listar_vigentes_por_reserva(reserva.identificador)
