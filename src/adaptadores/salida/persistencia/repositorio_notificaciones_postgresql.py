@@ -1,4 +1,4 @@
-from sqlalchemy import Connection, column, table
+from sqlalchemy import Connection, column, table, update
 from sqlalchemy.dialects.postgresql import insert
 
 from hexagono.dominio.notificacion import Notificacion
@@ -37,3 +37,14 @@ class RepositorioNotificacionesPostgresql(RepositorioNotificaciones):
             .returning(_notificaciones.c.identificador)
         )
         return self._conexion.execute(insercion).scalar_one_or_none() is not None
+
+    def confirmar_reembolso_en_aviso_pendiente(self, referencia_pago: str) -> None:
+        self._conexion.execute(
+            update(_notificaciones)
+            .where(
+                _notificaciones.c.tipo == "compra_incumplible",
+                _notificaciones.c.referencia_pago == referencia_pago,
+                _notificaciones.c.estado == "pendiente",
+            )
+            .values(contenido="La compra no se pudo completar. Tu reembolso ya se confirmó.")
+        )
