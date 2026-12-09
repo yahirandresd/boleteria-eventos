@@ -19,7 +19,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,1 h
       Nota: `ErrorEdicionEvento` con el motivo: el evento no existe, «Solo se puede editar un evento en borrador.» o «Las localidades de un evento publicado no se modifican.».
 
-- [ ] T-02 Compartir las reglas del evento entre crear y editar
+- [x] T-02 Compartir las reglas del evento entre crear y editar
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 7, 9, 10, 15
       Depende de: ninguna
