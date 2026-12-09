@@ -102,7 +102,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: el aviso de cancelación usa `guardar_si_no_existe`, que ya existe. Se integra junto con T-18.
 
-- [ ] T-11 Cancelar el evento en una sola transacción
+- [x] T-11 Cancelar el evento en una sola transacción
       Archivos: `src/hexagono/aplicacion/servicio_cancelar_evento.py`
       Escenarios: 1–4, 6–8, 11, 13
       Depende de: T-02, T-03, T-04, T-07, T-08, T-09, T-10
