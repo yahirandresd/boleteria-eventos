@@ -19,7 +19,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el error de la mensajería
+- [x] T-01 Definir el error de la mensajería
       Archivos: `src/hexagono/errores/error_mensajeria.py`
       Escenarios: 7–9
       Depende de: ninguna
