@@ -119,7 +119,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,5 h
       Nota: seguridad. `GET` y `POST /edicion-evento` exigen sesión: sin ella responden `303` a `GET /ingreso` y no llaman al caso de uso (escenario 16). El `GET` busca el borrador con `ConsultarBorradores`; si no aparece, muestra el mensaje de indisponibilidad. El `POST` arma `SolicitudEdicionEvento` y llama a `EditarEvento`, que da el motivo de los escenarios 12–14.
 
-- [ ] T-16 Enlazar la edición desde la lista de borradores
+- [x] T-16 Enlazar la edición desde la lista de borradores
       Archivos: `src/adaptadores/entrada/web/plantillas/publicacion_evento.html`
       Escenarios: 1
       Depende de: T-15, la lista de borradores de CU-12 (T-21 de sus tareas)
@@ -128,7 +128,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 4: composición
 
-- [ ] T-17 Componer la edición
+- [x] T-17 Componer la edición
       Archivos: `src/main.py`
       Escenarios: 1–16
       Depende de: T-10, T-11, T-15

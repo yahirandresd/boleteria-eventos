@@ -11,7 +11,8 @@
     Después de publicar o de un rechazo, la ruta vuelve a mandar «borradores», así que la lista no se pierde.
     Cada borrador publica con un POST a /publicacion-evento (identificador_evento oculto).
     «Cerrar sesión» es un POST a /salida (CU-12 T-20).
-    La zona .publicacion-acciones de cada fila recibe después «Editar» (CU-10 T-16) y «Cancelar» (CU-09 T-22).
+    «Editar» (CU-10 T-16) es un GET a /edicion-evento con el identificador_evento del borrador.
+    La zona .publicacion-acciones de cada fila recibe después «Cancelar» (CU-09 T-22).
     Los estilos propios de esta pantalla van en el bloque <style> de abajo, con el prefijo «publicacion-». #}
 
 {% set hay_resultado = resultado is defined and resultado is not none %}
@@ -93,6 +94,7 @@
                 <p class="dato">{{ n }} {{ "localidad" if n == 1 else "localidades" }}</p>
             </div>
             <div class="publicacion-acciones">
+                <a class="boton claro" href="/edicion-evento?identificador_evento={{ borrador.identificador_evento | urlencode }}">Editar <span class="solo-lector">{{ borrador.nombre }}</span></a>
                 <form method="post" action="/publicacion-evento">
                     <input type="hidden" name="identificador_evento" value="{{ borrador.identificador_evento }}">
                     <button type="submit" class="boton con-flecha">Publicar <span class="solo-lector">{{ borrador.nombre }}</span>{{ flecha() }}</button>
