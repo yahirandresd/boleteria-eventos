@@ -23,3 +23,13 @@ Usé el reloj controlable, una sesión de organizador y `MensajeriaArchivo`. La 
 | Comprobación adicional. Dos cancelaciones | Envié dos POST de cancelación al mismo evento con una compra aprobada. | Una solicitud devolvió HTTP 200 y la otra HTTP 400, «El evento ya está cancelado». Quedaron un desembolso, un aviso de cancelación y ninguna reserva vigente. |
 
 Eliminé los esquemas temporales y los archivos de mensajería al terminar.
+
+## Escenarios 10–12 · Mensajería durante la cancelación
+
+Carlos Soto ejecutó los tres escenarios en `main` (`a4a89d0`), con Python 3.12.16, FastAPI servido por Uvicorn y una base PostgreSQL 18.4 temporal. En cada escenario se usó un evento publicado distinto, se reservaron dos cupos de General y se pagaron 80.000 pesos por HTTP con la pasarela simulada. Los tres POST de cancelación se confirmaron desde una sesión válida del organizador y devolvieron HTTP 200. En los tres, PostgreSQL registró el evento `cancelado`, la reserva y ambas boletas anuladas y un solo reembolso aplicado.
+
+| Escenario | Preparación y evidencia | Resultado |
+|---|---|---|
+| 10 · Falla al avisar de la cancelación | Después del pago y de una entrega correcta, se activó `MENSAJERIA_FALLA=si`. La cancelación y el reembolso se completaron. El aviso de cancelación quedó `pendiente` con 1 intento y el archivo de mensajes no cambió. | Cumple |
+| 11 · Descarte de una entrega pendiente | Se activó el fallo antes del pago para dejar la entrega `pendiente` con 1 intento. Se desactivó el fallo antes de cancelar. La entrega quedó `descartada` con el mismo intento. Tras esperar un ciclo periódico, conservó ese estado y el único mensaje al comprador fue el aviso de cancelación, sin adjuntos. | Cumple |
+| 12 · Envío por el adaptador configurado | Se pagó con `MensajeriaConsola` y se reinició la aplicación con `MENSAJERIA` apuntando a `MensajeriaArchivo`, conservando la base. La cancelación produjo una línea en `mensajes.jsonl` con el aviso, el importe de 80.000 pesos y cero adjuntos. En PostgreSQL quedó `enviada` con 1 intento. Las huellas de los archivos de `src/` fueron idénticas antes y después del cambio de configuración. | Cumple |
