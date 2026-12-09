@@ -91,7 +91,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: cuántas boletas se emitieron y el estado de la emisión.
 
-- [ ] T-10 Definir el puerto EntregarBoletas
+- [x] T-10 Definir el puerto EntregarBoletas
       Archivos: `src/hexagono/puertos/entrada/entregar_boletas.py`
       Escenarios: 1, 4, 13, 14
       Depende de: T-08, T-09
