@@ -44,7 +44,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: solo el usuario que ingresó.
 
-- [ ] T-05 Definir el puerto IngresarOrganizador
+- [x] T-05 Definir el puerto IngresarOrganizador
       Archivos: `src/hexagono/puertos/entrada/ingresar_organizador.py`
       Escenarios: 1–3
       Depende de: T-03, T-04
