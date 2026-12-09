@@ -212,7 +212,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
 
 ## Etapa 4: composición
 
-- [ ] T-23 Componer la cancelación
+- [x] T-23 Componer la cancelación
       Archivos: `src/main.py`
       Escenarios: 1–14
       Depende de: T-14, T-16, T-17, T-18, T-21

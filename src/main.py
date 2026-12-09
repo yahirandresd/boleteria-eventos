@@ -11,6 +11,7 @@ from adaptadores.entrada.periodico.entregar_boletas import TareaEntregarBoletas
 from adaptadores.entrada.periodico.enviar_avisos import TareaEnviarAvisos
 from adaptadores.entrada.periodico.reintentar_reembolsos import TareaReintentarReembolsos
 from adaptadores.entrada.periodico.vencer_reservas import TareaVencerReservas
+from adaptadores.entrada.web.cancelacion_evento import crear_router_cancelacion_evento
 from adaptadores.entrada.web.cartelera import crear_router_cartelera
 from adaptadores.entrada.web.confirmaciones_pago import crear_router_confirmaciones_pago
 from adaptadores.entrada.web.consulta_reserva import crear_router_consulta_reserva
@@ -31,6 +32,7 @@ from configuracion.adaptadores import (
     cargar_verificador_clave,
     crear_repositorio_organizadores,
 )
+from hexagono.aplicacion.servicio_cancelar_evento import ServicioCancelarEvento
 from hexagono.aplicacion.servicio_consultar_borradores import ServicioConsultarBorradores
 from hexagono.aplicacion.servicio_consultar_cartelera import ServicioConsultarCartelera
 from hexagono.aplicacion.servicio_consultar_reserva import ServicioConsultarReserva
@@ -45,6 +47,7 @@ from hexagono.aplicacion.servicio_reembolsar_pago import ServicioReembolsarPago
 from hexagono.aplicacion.servicio_registrar_evento import ServicioRegistrarEvento
 from hexagono.aplicacion.servicio_reservar_boletas import ServicioReservarBoletas
 from hexagono.aplicacion.servicio_vencer_reservas import ServicioVencerReservas
+from hexagono.dominio.evento import Evento
 from hexagono.dominio.organizador import Organizador
 from hexagono.puertos.salida.repositorio_organizadores import RepositorioOrganizadores
 
@@ -203,6 +206,21 @@ def crear_app() -> FastAPI:
     )
     aplicacion.include_router(
         crear_router_edicion_evento(editar_evento, consultar_borradores, sesion)
+    )
+
+    cancelar_evento = ServicioCancelarEvento(
+        crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
+        reloj=adaptadores.reloj,
+        reembolsar=reembolsar_pago.ejecutar,
+        enviar_avisos=enviar_avisos,
+    )
+
+    def obtener_evento(identificador: str) -> Evento | None:
+        with adaptadores.crear_unidad_de_trabajo() as unidad:
+            return unidad.eventos.obtener(identificador)
+
+    aplicacion.include_router(
+        crear_router_cancelacion_evento(cancelar_evento, obtener_evento, sesion)
     )
 
     reloj = adaptadores.reloj
