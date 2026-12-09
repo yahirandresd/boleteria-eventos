@@ -55,7 +55,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `anular()` cambia el estado a `anulada` y conserva el código.
 
-- [ ] T-05 Definir la solicitud de cancelación
+- [x] T-05 Definir la solicitud de cancelación
       Archivos: `src/hexagono/puertos/entrada/solicitud_cancelacion_evento.py`
       Escenarios: 1, 2, 7, 14
       Depende de: ninguna
