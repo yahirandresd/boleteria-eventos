@@ -147,7 +147,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: atributos `boletas` y `solicitudes_emision`. Si el #341 ya agregó `solicitudes_emision`, solo se agrega `boletas`. Se integra junto con T-28.
 
-- [ ] T-17 Enviar y reintentar los avisos
+- [x] T-17 Enviar y reintentar los avisos
       Archivos: `src/hexagono/aplicacion/servicio_enviar_avisos.py`
       Escenarios: 1, 7–9, 12
       Depende de: T-03, T-12, T-13, T-15, T-16. Para integrarla y validarla con PostgreSQL, también T-28, que conecta el repositorio de boletas en la unidad de trabajo.
