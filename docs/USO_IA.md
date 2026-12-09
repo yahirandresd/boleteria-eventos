@@ -99,6 +99,18 @@ Desde el 2026-12-02, `yahirandresd` usa Codex (OpenAI) para revisar los PR de `j
 - En CU-05, el equipo confirmó que `PagarReserva` delega el resultado inmediato a `ProcesarResultadoPago`, conforme al ADR-006. El plan quedó en revisión con la pregunta sobre el alcance de la iteración cuando la reserva vence durante el cobro (PR #105).
 - Antes de publicar la web de Cartelera, Carlos pidió agrupar el listado, el detalle y la conexión web en un solo PR. Se conservaron los tres commits individuales (PR #124).
 
+### Iteración 2 · Uso de Codex por SotoCarlos12
+
+| Actividad | Uso de Codex | Evidencia |
+|---|---|---|
+| Validar ingreso del organizador (CU-12) | Preparó y ejecutó comprobaciones HTTP en PostgreSQL 18 de los nueve escenarios de ingreso, vigencia y salida, incluido el recorrido del comprador sin sesión. Registró los resultados en `validacion.md`. | [PR #536](https://github.com/yahirandresd/boleteria-eventos/pull/536) |
+| Validar consulta de reserva (CU-11) | Repitió la consulta tras cancelar un evento por la ruta integrada, comparó las filas antes y después y documentó cómo reproducir el fallo y reintento del reembolso tardío. | [PR #537](https://github.com/yahirandresd/boleteria-eventos/pull/537) |
+| Validar mensajería de cancelación (CU-09) | Comprobó los escenarios 10–12 y registró el fallo de envío, el descarte de entregas pendientes y el cambio de adaptador mediante configuración. | [PR #540](https://github.com/yahirandresd/boleteria-eventos/pull/540) |
+| Validar la emisión de boletas (CU-07) | Cotejó con ZXing cuatro QR de los escenarios 5 y 13 con sus códigos en PostgreSQL y sus adjuntos. Confirmó la consulta de las boletas del escenario 9 después del quinto fallo de envío. | [PR #542](https://github.com/yahirandresd/boleteria-eventos/pull/542) |
+| Planeación y calidad | Contrastó las tareas cerradas con el tablero, calculó el reparto de las estimaciones y preparó el registro para que cada integrante confirme sus horas reales. | [Tablero](https://github.com/users/yahirandresd/projects/1) · [PR #547](https://github.com/yahirandresd/boleteria-eventos/pull/547) |
+
+En la revisión de CU-11, Yahir solicitó una tabla final con los 11 escenarios y pasos que permitieran reproducir el fallo de reembolso. La corrección mantuvo la evidencia ejecutada en `main` y el enlace desde CU-07. Jesús y Yahir aprobaron la versión corregida antes de integrarla. [PR #537](https://github.com/yahirandresd/boleteria-eventos/pull/537)
+
 ## Pendiente
 
 - Registrar al cierre de la iteración 1 los cambios que el equipo haya corregido manualmente al código o a los documentos generados por el agente.
