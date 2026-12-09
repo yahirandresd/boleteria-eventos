@@ -67,7 +67,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `EstadoBoleta` con `emitida` y `anulada` (la usa CU-09).
 
-- [ ] T-07 Modelar la boleta y el juego de una reserva
+- [x] T-07 Modelar la boleta y el juego de una reserva
       Archivos: `src/hexagono/dominio/boleta.py`
       Escenarios: 1, 2
       Depende de: T-06
