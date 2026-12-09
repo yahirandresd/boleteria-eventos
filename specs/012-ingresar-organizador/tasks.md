@@ -17,7 +17,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el rechazo del ingreso
+- [x] T-01 Definir el rechazo del ingreso
       Archivos: `src/hexagono/errores/error_ingreso.py`
       Escenarios: 2
       Depende de: ninguna
