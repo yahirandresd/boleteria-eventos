@@ -164,29 +164,26 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,25 h
       Nota: cada borrador con su botón «Publicar», el mensaje del resultado o del error y el botón «Cerrar sesión».
 
-- [ ] T-22 Proteger la publicación de eventos y mostrar los borradores
+- [x] T-22 Proteger la publicación de eventos y mostrar los borradores
       Archivos: `src/adaptadores/entrada/web/publicacion_evento.py`
       Escenarios: 1, 4, 6, 7
       Depende de: T-10, T-18, T-21
       Estimación: 0,25 h
       Nota: `GET` y `POST` exigen sesión. Después de publicar o de un rechazo vuelve a llamar a `ConsultarBorradores`.
-      Avance: el router ya protege la publicación y consulta los borradores si los recibe (PR #526); se marca y se cierra cuando T-26 (#430) los conecte desde main.py.
 
-- [ ] T-23 Proteger el registro de eventos
+- [x] T-23 Proteger el registro de eventos
       Archivos: `src/adaptadores/entrada/web/registro_evento.py`
       Escenarios: 4, 8
       Depende de: T-18
       Estimación: 0,1 h
       Nota: `GET` y `POST` exigen sesión. Paga DT-08 junto con T-22.
-      Avance: el router ya revisa la sesión si la recibe (PR #502); se marca y se cierra cuando T-26 (#430) se la pase desde main.py.
 
-- [ ] T-24 Proteger el reloj de demostración
+- [x] T-24 Proteger el reloj de demostración
       Archivos: `src/adaptadores/entrada/web/demostracion.py`
       Escenarios: 5
       Depende de: T-18
       Estimación: 0,1 h
       Nota: `GET` y `POST /reloj` exigen sesión; sin ella, la hora no cambia.
-      Avance: el router ya revisa la sesión si la recibe (PR #502); se marca y se cierra cuando T-26 (#430) se la pase desde main.py.
 
 ## Etapa 4: composición
 
@@ -197,7 +194,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,25 h
       Nota: seguridad. Lee `CLAVE_SESION` y no arranca si falta, si conserva el marcador o si tiene menos de 32 caracteres. Crea el repositorio de organizadores y el verificador.
 
-- [ ] T-26 Componer el ingreso y las rutas protegidas
+- [x] T-26 Componer el ingreso y las rutas protegidas
       Archivos: `src/main.py`
       Escenarios: 1–9
       Depende de: T-08, T-12, T-16, T-20, T-22, T-23, T-24, T-25

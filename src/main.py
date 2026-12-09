@@ -1,7 +1,7 @@
 import asyncio
 import logging
 from collections.abc import AsyncIterator, Callable
-from contextlib import asynccontextmanager
+from contextlib import AbstractContextManager, asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -15,17 +15,27 @@ from adaptadores.entrada.web.cartelera import crear_router_cartelera
 from adaptadores.entrada.web.confirmaciones_pago import crear_router_confirmaciones_pago
 from adaptadores.entrada.web.consulta_reserva import crear_router_consulta_reserva
 from adaptadores.entrada.web.demostracion import crear_router_demostracion
+from adaptadores.entrada.web.ingreso import crear_router_ingreso
 from adaptadores.entrada.web.pago import crear_router_pago
 from adaptadores.entrada.web.publicacion_evento import crear_router_publicacion_evento
 from adaptadores.entrada.web.registro_evento import crear_router_registro_evento
 from adaptadores.entrada.web.reserva import crear_router_reserva
+from adaptadores.entrada.web.sesion_organizador import SesionOrganizador
 from adaptadores.salida.persistencia.bloqueo_reembolso_postgresql import BloqueoReembolsoPostgresql
 from adaptadores.salida.reloj.reloj_controlable import RelojControlable
-from configuracion.adaptadores import cargar_adaptadores, cargar_pasarela_pago
+from configuracion.adaptadores import (
+    cargar_adaptadores,
+    cargar_clave_sesion,
+    cargar_pasarela_pago,
+    cargar_verificador_clave,
+    crear_repositorio_organizadores,
+)
+from hexagono.aplicacion.servicio_consultar_borradores import ServicioConsultarBorradores
 from hexagono.aplicacion.servicio_consultar_cartelera import ServicioConsultarCartelera
 from hexagono.aplicacion.servicio_consultar_reserva import ServicioConsultarReserva
 from hexagono.aplicacion.servicio_entregar_boletas import ServicioEntregarBoletas
 from hexagono.aplicacion.servicio_enviar_avisos import ServicioEnviarAvisos
+from hexagono.aplicacion.servicio_ingresar_organizador import ServicioIngresarOrganizador
 from hexagono.aplicacion.servicio_pagar_reserva import ServicioPagarReserva
 from hexagono.aplicacion.servicio_procesar_resultado_pago import ServicioProcesarResultadoPago
 from hexagono.aplicacion.servicio_publicar_evento import ServicioPublicarEvento
@@ -33,10 +43,23 @@ from hexagono.aplicacion.servicio_reembolsar_pago import ServicioReembolsarPago
 from hexagono.aplicacion.servicio_registrar_evento import ServicioRegistrarEvento
 from hexagono.aplicacion.servicio_reservar_boletas import ServicioReservarBoletas
 from hexagono.aplicacion.servicio_vencer_reservas import ServicioVencerReservas
+from hexagono.dominio.organizador import Organizador
+from hexagono.puertos.salida.repositorio_organizadores import RepositorioOrganizadores
 
 
 INTERVALO_TAREAS_SEGUNDOS = 30
 logger = logging.getLogger(__name__)
+
+
+class _RepositorioOrganizadoresPorConsulta(RepositorioOrganizadores):
+    def __init__(
+        self, abrir_repositorio: Callable[[], AbstractContextManager[RepositorioOrganizadores]]
+    ) -> None:
+        self._abrir_repositorio = abrir_repositorio
+
+    def buscar(self, usuario: str) -> Organizador | None:
+        with self._abrir_repositorio() as repositorio:
+            return repositorio.buscar(usuario)
 
 
 async def _ejecutar_periodicamente(
@@ -59,6 +82,7 @@ async def _ejecutar_periodicamente(
 
 def crear_app() -> FastAPI:
     adaptadores = cargar_adaptadores()
+    sesion = SesionOrganizador(clave_firma=cargar_clave_sesion(), reloj=adaptadores.reloj)
     pasarela = cargar_pasarela_pago(adaptadores.motor)
     reembolsar_pago = ServicioReembolsarPago(
         adaptadores.crear_unidad_de_trabajo,
@@ -147,22 +171,35 @@ def crear_app() -> FastAPI:
     aplicacion.include_router(crear_router_pago(pagar_reserva))
     aplicacion.include_router(crear_router_confirmaciones_pago(procesar_resultado))
 
+    ingresar_organizador = ServicioIngresarOrganizador(
+        repositorio_organizadores=_RepositorioOrganizadoresPorConsulta(
+            lambda: crear_repositorio_organizadores(adaptadores.motor)
+        ),
+        verificador_clave=cargar_verificador_clave(),
+    )
+    aplicacion.include_router(crear_router_ingreso(ingresar_organizador, sesion))
+
     registrar_evento = ServicioRegistrarEvento(
         crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
         reloj=adaptadores.reloj,
         generador_codigos=adaptadores.generador_codigos,
     )
-    aplicacion.include_router(crear_router_registro_evento(registrar_evento))
+    aplicacion.include_router(crear_router_registro_evento(registrar_evento, sesion))
 
     publicar_evento = ServicioPublicarEvento(
         crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
         reloj=adaptadores.reloj,
     )
-    aplicacion.include_router(crear_router_publicacion_evento(publicar_evento))
+    consultar_borradores = ServicioConsultarBorradores(adaptadores.crear_unidad_de_trabajo)
+    aplicacion.include_router(
+        crear_router_publicacion_evento(publicar_evento, consultar_borradores, sesion)
+    )
 
     reloj = adaptadores.reloj
     if isinstance(reloj, RelojControlable):
-        aplicacion.include_router(crear_router_demostracion(reloj.ahora, reloj.adelantar_hasta))
+        aplicacion.include_router(
+            crear_router_demostracion(reloj.ahora, reloj.adelantar_hasta, sesion)
+        )
 
     return aplicacion
 
