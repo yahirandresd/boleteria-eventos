@@ -64,7 +64,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: dice si una contraseña coincide con un resumen y su sal.
 
-- [ ] T-08 Implementar el ingreso del organizador
+- [x] T-08 Implementar el ingreso del organizador
       Archivos: `src/hexagono/aplicacion/servicio_ingresar_organizador.py`
       Escenarios: 1–3
       Depende de: T-01, T-02, T-05, T-06, T-07
