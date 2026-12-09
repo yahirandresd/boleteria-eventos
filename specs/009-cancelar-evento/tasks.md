@@ -23,7 +23,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el rechazo de la cancelación
+- [x] T-01 Definir el rechazo de la cancelación
       Archivos: `src/hexagono/errores/error_cancelacion_evento.py`
       Escenarios: 7
       Depende de: ninguna
