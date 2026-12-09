@@ -155,7 +155,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: por cada aviso pendiente, en su propia transacción: lo toma, comprueba que sigue «pendiente», arma el mensaje según su tipo, lo envía, registra el intento y confirma. Entrega: nombre del evento y boletas vigentes con código y QR; no se envía si la reserva está anulada (escenario 12). Compra incumplible: el contenido guardado por CU-06. Cancelación: texto según el estado actual del pago (plan de CU-09). Al quinto intento fallido, «atención manual» (escenario 9). Si otra ejecución ya tomó el aviso, lo salta.
 
-- [ ] T-18 Emitir el juego completo y retomar las emisiones pendientes
+- [x] T-18 Emitir el juego completo y retomar las emisiones pendientes
       Archivos: `src/hexagono/aplicacion/servicio_entregar_boletas.py`
       Escenarios: 1–5, 13, 14
       Depende de: T-04, T-05, T-07, T-10, T-12, T-13, T-14, T-16
