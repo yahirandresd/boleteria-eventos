@@ -27,7 +27,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `ErrorMensajeria`, que lanzan los adaptadores cuando el servicio falla (ADR-010).
 
-- [ ] T-02 Definir el mensaje
+- [x] T-02 Definir el mensaje
       Archivos: `src/hexagono/puertos/salida/mensaje.py`
       Escenarios: 1, 7–11
       Depende de: ninguna
