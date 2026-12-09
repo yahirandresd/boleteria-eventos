@@ -39,7 +39,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **Soto
       Archivos: `src/main.py`
       Escenarios: 1–11. Montar la ruta del comprador e inyectar la unidad de trabajo y el reloj configurados, con el repositorio de boletas que integra CU-07.
       Depende de: T-05, T-06 y T-07.
-- [ ] T-10 Ejecutar y documentar la validación manual (0,75 h)
+- [x] T-10 Ejecutar y documentar la validación manual (0,75 h)
       Archivos: `specs/011-consultar-estado-reserva/validacion.md`
       Escenarios: 1–11. Comprobar los estados, el vencimiento justo en el límite, los documentos que no coinciden, los dos estados de reembolso y la consulta de boletas tras un fallo de envío. Para el empate, registrar dos intentos con el reloj controlable en la misma hora y verificar la selección por consecutivo. Comprobar que consultar no modifica los datos.
       Depende de: T-09, del registro del consecutivo en Pago y de los escenarios integrados de CU-06, CU-07, CU-08 y CU-09.
