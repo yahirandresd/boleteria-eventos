@@ -50,7 +50,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Depende de: T-03, T-04
       Estimación: 0,1 h
 
-- [ ] T-06 Definir el puerto RepositorioOrganizadores
+- [x] T-06 Definir el puerto RepositorioOrganizadores
       Archivos: `src/hexagono/puertos/salida/repositorio_organizadores.py`
       Escenarios: 1–3
       Depende de: T-02
