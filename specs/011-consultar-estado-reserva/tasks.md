@@ -46,5 +46,5 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **Soto
 
 ## Coordinación con Pago y Emisión
 
-- El registro de intentos del flujo de Pago debe asignar el consecutivo dentro de la transacción, con unicidad por reserva y número. También debe respetar el tratamiento de datos históricos del plan. Esta dependencia debe coordinarse con Jesús antes de ejecutar T-06 y cerrar T-10.
+- El registro de intentos del flujo de Pago debe asignar el consecutivo dentro de la transacción, con unicidad por reserva y número. También debe respetar el tratamiento de datos históricos del plan. La implementación se registra en el issue #346, asignado a Carlos; debe coordinarse con Jesús la integración con CU-05 antes de ejecutar T-06 y cerrar T-10.
 - La consulta usa las boletas persistidas por CU-07. Coordinar el contrato de lectura y su acceso en la unidad de trabajo antes de integrar el caso.
