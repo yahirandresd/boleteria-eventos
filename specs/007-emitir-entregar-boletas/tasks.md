@@ -244,7 +244,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: se integra junto con T-16.
 
-- [ ] T-29 Borrar las boletas al recargar la demostración
+- [x] T-29 Borrar las boletas al recargar la demostración
       Archivos: `src/datos/cargar_demostracion.py`
       Escenarios: 1
       Depende de: T-24
