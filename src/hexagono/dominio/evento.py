@@ -27,6 +27,19 @@ class Evento:
         ahora: datetime,
     ) -> "Evento":
         """Crea un evento nuevo en borrador: al menos una localidad, sin nombres repetidos (S-13) e inicio futuro (S-14)."""
+        cls.validar_datos(inicio, localidades, ahora)
+        return cls(
+            identificador=identificador,
+            nombre=nombre,
+            inicio=inicio,
+            lugar=lugar,
+            estado=EstadoEvento.BORRADOR,
+            localidades=list(localidades),
+        )
+
+    @staticmethod
+    def validar_datos(inicio: datetime, localidades: list[Localidad], ahora: datetime) -> None:
+        """Valida las localidades y la fecha compartidas por el registro y la edición."""
         if not localidades:
             raise ErrorRegistroEvento("Se requiere al menos una localidad.")
         nombres: set[str] = set()
@@ -36,14 +49,6 @@ class Evento:
             nombres.add(localidad.nombre)
         if inicio <= ahora:
             raise ErrorRegistroEvento("La fecha y hora de inicio deben ser posteriores a las actuales.")
-        return cls(
-            identificador=identificador,
-            nombre=nombre,
-            inicio=inicio,
-            lugar=lugar,
-            estado=EstadoEvento.BORRADOR,
-            localidades=list(localidades),
-        )
 
     def esta_a_la_venta(self, ahora: datetime) -> bool:
         return self.estado == EstadoEvento.PUBLICADO and ahora < self.inicio

@@ -4,8 +4,8 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas so
 
 | Responsable | Issue #8 | Este desglose |
 |---|---|---|
-| `yahirandresd` | 4 h | 3,2 h, más la coordinación con CU-06, CU-09 y CU-11, que no tiene tarea propia |
-| `SotoCarlos12` | 8 h | 7,65 h |
+| `yahirandresd` | 3,8 h | 3 h, más la coordinación con CU-06, CU-09 y CU-11, que no tiene tarea propia |
+| `SotoCarlos12` | 8,2 h | 7,85 h |
 | **Total** | **12 h** | **10,85 h** |
 
 **Dependencias externas.**
@@ -173,12 +173,12 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `GeneradorQrImagen`. El QR contiene solo el código de la boleta y sale en PNG con Base64 puro (ADR-007).
 
-- [ ] T-20 Agregar las bibliotecas del QR
+- [x] T-20 Agregar las bibliotecas del QR
       Archivos: `requirements.txt`
       Escenarios: 1
       Depende de: ninguna
       Estimación: 0,1 h
-      Responsable: `yahirandresd`
+      Responsable: `SotoCarlos12`
       Nota: `qrcode` y `Pillow` con versión fija, como las demás dependencias.
 
 - [x] T-21 Enviar mensajes por la consola
@@ -197,12 +197,12 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `MensajeriaArchivo` agrega cada mensaje como una línea JSON a `mensajes.jsonl`, con las imágenes en Base64. Con `MENSAJERIA_FALLA=si` lanza `ErrorMensajeria` sin escribir, para demostrar los escenarios 7–9.
 
-- [ ] T-23 Excluir el archivo de mensajes del repositorio
+- [x] T-23 Excluir el archivo de mensajes del repositorio
       Archivos: `.gitignore`
       Escenarios: 10
       Depende de: ninguna
       Estimación: 0,1 h
-      Responsable: `yahirandresd`
+      Responsable: `SotoCarlos12`
 
 - [x] T-24 Crear la tabla de boletas
       Archivos: `src/datos/esquema.sql`

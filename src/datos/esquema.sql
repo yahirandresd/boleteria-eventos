@@ -2,6 +2,13 @@
 -- Se aplica sobre una base vacía. Sin migraciones: un cambio obliga a recrear la base (ADR-011, DT-06).
 -- Valores en pesos enteros. Fechas y horas con zona horaria; el núcleo trabaja en hora de Colombia (ADR-008).
 
+-- Cuenta de demostración del organizador (CU-12, ADR-009). Nunca se guarda la clave en claro.
+CREATE TABLE organizadores (
+    usuario       TEXT PRIMARY KEY,
+    resumen_clave TEXT NOT NULL,
+    sal           TEXT NOT NULL
+);
+
 CREATE TABLE eventos (
     identificador TEXT PRIMARY KEY,
     nombre        TEXT NOT NULL,

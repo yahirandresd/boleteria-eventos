@@ -1,15 +1,15 @@
 # Tareas: 012 Ingresar como organizador
 
-Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. El reparto sigue el issue #13: `yahirandresd` desarrolla el acceso y la sesión (T-01 a T-28), `SotoCarlos12` hace la validación y la evidencia (T-29) y `jesucr1st0` hace la revisión técnica.
+Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. El reparto del issue #13 se ajusta para equilibrar la carga: `yahirandresd` coordina CU-12 y desarrolla T-05, T-06, T-08, T-10 a T-12 y T-14 a T-28; `SotoCarlos12` desarrolla T-01 a T-04, T-07, T-09, T-13, T-18 y T-29; `jesucr1st0` hace la revisión técnica.
 
 | Responsable | Issue #13 | Este desglose |
 |---|---|---|
-| `yahirandresd` | 2,5 h | 5 h |
-| `SotoCarlos12` | 1 h | 1 h |
+| `yahirandresd` | 2,5 h | 3,8 h |
+| `SotoCarlos12` | 1 h | 2,2 h |
 | `jesucr1st0` | 0,5 h | 0,5 h (revisión técnica del plan y de este desglose, sin tarea propia) |
 | **Total** | **4 h** | **6,5 h** |
 
-La diferencia está en la parte de Yahir. Algo más de 1 h es la lista de borradores (`ConsultarBorradores`: T-09 a T-12, T-16 y T-21), que el plan agregó y que también usa CU-10. El resto sale de separar el trabajo en tareas de un solo archivo, con las tareas de seguridad (T-14, T-18 y T-25) estimadas aparte.
+La diferencia frente al reparto inicial viene del desglose aprobado. La redistribución de T-01 a T-04, T-07, T-09, T-13 y T-18 traslada 1,2 h a Carlos y deja a Yahir la coordinación, las plantillas y las tareas de integración de CU-12. Algo más de 1 h corresponde a la lista de borradores (`ConsultarBorradores`: T-09 a T-12, T-16 y T-21), que también usa CU-10. Las tareas de seguridad (T-14, T-18 y T-25) se estiman aparte.
 
 Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, web del organizador, composición y validación. Algunas cambian archivos que también cambian CU-09 y CU-10 (`repositorio_eventos.py`, `repositorio_eventos_postgresql.py`, `esquema.sql`, `cargar_demostracion.py` y `main.py`); conviene no tenerlas abiertas a la vez.
 
@@ -17,27 +17,27 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el rechazo del ingreso
+- [x] T-01 Definir el rechazo del ingreso
       Archivos: `src/hexagono/errores/error_ingreso.py`
       Escenarios: 2
       Depende de: ninguna
       Estimación: 0,1 h
       Nota: `ErrorIngreso` con un solo mensaje, «El usuario o la contraseña no son correctos», para no revelar cuál de los dos datos falló.
 
-- [ ] T-02 Modelar al organizador
+- [x] T-02 Modelar al organizador
       Archivos: `src/hexagono/dominio/organizador.py`
       Escenarios: 1–3
       Depende de: ninguna
       Estimación: 0,1 h
       Nota: usuario y resumen de la contraseña, con su sal. Nunca la contraseña en claro.
 
-- [ ] T-03 Definir la solicitud de ingreso
+- [x] T-03 Definir la solicitud de ingreso
       Archivos: `src/hexagono/puertos/entrada/solicitud_ingreso.py`
       Escenarios: 1–3
       Depende de: ninguna
       Estimación: 0,1 h
 
-- [ ] T-04 Definir el resultado del ingreso
+- [x] T-04 Definir el resultado del ingreso
       Archivos: `src/hexagono/puertos/entrada/resultado_ingreso.py`
       Escenarios: 1
       Depende de: ninguna
@@ -57,7 +57,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: buscar un organizador por su usuario.
 
-- [ ] T-07 Definir el puerto VerificadorClave
+- [x] T-07 Definir el puerto VerificadorClave
       Archivos: `src/hexagono/puertos/salida/verificador_clave.py`
       Escenarios: 1–3
       Depende de: ninguna
@@ -71,7 +71,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,25 h
       Nota: si falta el usuario o la contraseña, si el usuario no existe o si la contraseña no coincide, rechaza con el mismo `ErrorIngreso`. No guarda ni cuenta los intentos fallidos (escenario 3).
 
-- [ ] T-09 Definir el resultado de la consulta de borradores
+- [x] T-09 Definir el resultado de la consulta de borradores
       Archivos: `src/hexagono/puertos/entrada/resultado_borradores.py`
       Escenarios: 1, 4
       Depende de: ninguna
@@ -100,7 +100,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
 
 ## Etapa 2: infraestructura
 
-- [ ] T-13 Crear la tabla de organizadores
+- [x] T-13 Crear la tabla de organizadores
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1
       Depende de: ninguna
@@ -136,7 +136,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
 
 ## Etapa 3: web del organizador
 
-- [ ] T-18 Firmar y verificar la sesión del organizador
+- [x] T-18 Firmar y verificar la sesión del organizador
       Archivos: `src/adaptadores/entrada/web/sesion_organizador.py`
       Escenarios: 4–8
       Depende de: ninguna

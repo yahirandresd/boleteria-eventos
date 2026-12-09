@@ -9,3 +9,6 @@ SQLAlchemy==2.1.9
 psycopg[binary]==3.3.9
 # Configuración de adaptadores desde .env (ADR-007).
 python-dotenv==1.2.4
+# Generación del QR para las boletas (CU-07, ADR-007).
+qrcode==8.2
+Pillow==13.0.0
