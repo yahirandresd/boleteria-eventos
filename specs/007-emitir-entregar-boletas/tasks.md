@@ -150,7 +150,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
 - [ ] T-17 Enviar y reintentar los avisos
       Archivos: `src/hexagono/aplicacion/servicio_enviar_avisos.py`
       Escenarios: 1, 7–9, 12
-      Depende de: T-03, T-12, T-13, T-15
+      Depende de: T-03, T-12, T-13, T-15, T-16. Para integrarla y validarla con PostgreSQL, también T-28, que conecta el repositorio de boletas en la unidad de trabajo.
       Estimación: 1 h
       Responsable: `SotoCarlos12`
       Nota: por cada aviso pendiente, en su propia transacción: lo toma, comprueba que sigue «pendiente», arma el mensaje según su tipo, lo envía, registra el intento y confirma. Entrega: nombre del evento y boletas vigentes con código y QR; no se envía si la reserva está anulada (escenario 12). Compra incumplible: el contenido guardado por CU-06. Cancelación: texto según el estado actual del pago (plan de CU-09). Al quinto intento fallido, «atención manual» (escenario 9). Si otra ejecución ya tomó el aviso, lo salta.
@@ -292,7 +292,9 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Depende de: T-17, T-18, T-28, T-30, T-31, T-32
       Estimación: 0,5 h
       Responsable: `yahirandresd`
-      Nota: arma `ServicioEnviarAvisos` y `ServicioEntregarBoletas`, pasa `EnviarAvisos` a CU-06, CU-07 y CU-09 y `EntregarBoletas` a `ServicioProcesarResultadoPago`, y agrega las dos tareas al ciclo periódico: primero las emisiones y luego los avisos.
+      Nota: arma `ServicioEnviarAvisos` y `ServicioEntregarBoletas` (que recibe `EnviarAvisos`), y agrega las dos tareas al ciclo periódico: primero las emisiones y luego los avisos. Las conexiones de los otros casos se hacen en su propia composición y dependen de esta tarea:
+      - CU-06: pasar `EntregarBoletas` y `EnviarAvisos` a `ServicioProcesarResultadoPago`, en la composición de CU-06 (`jesucr1st0`).
+      - CU-09: pasar `EnviarAvisos` a `ServicioCancelarEvento`, en T-23 de CU-09.
 
 ## Etapa 4: validación
 
