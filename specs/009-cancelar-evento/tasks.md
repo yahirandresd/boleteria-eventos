@@ -78,7 +78,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Estimación: 0,1 h
       Responsable: `yahirandresd`
 
-- [ ] T-08 Leer y guardar las boletas de una reserva
+- [x] T-08 Leer y guardar las boletas de una reserva
       Archivos: `src/hexagono/puertos/salida/repositorio_boletas.py`
       Escenarios: 1
       Depende de: `RepositorioBoletas` de CU-07
@@ -155,7 +155,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-07, CU-10 y CU-12
       Nota: sin migraciones, las copias existentes recrean la base (DT-06).
       Cumplida: la tabla `boletas` que creó CU-07 en el PR #476 ya restringe `estado` a `emitida` o `anulada`, así que no hizo falta cambiar `esquema.sql`.
 
-- [ ] T-16 Leer y anular las boletas en PostgreSQL
+- [x] T-16 Leer y anular las boletas en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_boletas_postgresql.py`
       Escenarios: 1
       Depende de: T-08, T-15
