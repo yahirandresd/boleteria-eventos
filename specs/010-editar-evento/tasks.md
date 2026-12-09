@@ -12,7 +12,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
 
 ## Etapa 1: núcleo
 
-- [ ] T-01 Definir el rechazo de la edición
+- [x] T-01 Definir el rechazo de la edición
       Archivos: `src/hexagono/errores/error_edicion_evento.py`
       Escenarios: 12–14
       Depende de: ninguna
