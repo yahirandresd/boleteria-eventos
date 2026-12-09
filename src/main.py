@@ -63,10 +63,22 @@ def crear_app() -> FastAPI:
         pasarela,
         BloqueoReembolsoPostgresql(adaptadores.motor),
     )
+    enviar_avisos = ServicioEnviarAvisos(
+        crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
+        mensajeria=adaptadores.servicio_mensajeria,
+    )
+    entregar_boletas = ServicioEntregarBoletas(
+        crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
+        generador_codigos=adaptadores.generador_codigos,
+        generador_qr=adaptadores.generador_qr,
+        enviar_avisos=enviar_avisos,
+    )
     procesar_resultado = ServicioProcesarResultadoPago(
         crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
         reloj=adaptadores.reloj,
         reembolsar=reembolsar_pago.ejecutar,
+        enviar_avisos=enviar_avisos,
+        entregar_boletas=entregar_boletas,
     )
     pagar_reserva = ServicioPagarReserva(
         crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
@@ -88,16 +100,6 @@ def crear_app() -> FastAPI:
     vencer_reservas = ServicioVencerReservas(
         crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
         reloj=adaptadores.reloj,
-    )
-    enviar_avisos = ServicioEnviarAvisos(
-        crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
-        mensajeria=adaptadores.servicio_mensajeria,
-    )
-    entregar_boletas = ServicioEntregarBoletas(
-        crear_unidad_de_trabajo=adaptadores.crear_unidad_de_trabajo,
-        generador_codigos=adaptadores.generador_codigos,
-        generador_qr=adaptadores.generador_qr,
-        enviar_avisos=enviar_avisos,
     )
     tarea_emisiones = TareaEntregarBoletas(entregar_boletas)
     tarea_avisos = TareaEnviarAvisos(enviar_avisos)
