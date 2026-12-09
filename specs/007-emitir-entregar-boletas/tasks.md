@@ -286,7 +286,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: `MENSAJERIA` con `MensajeriaConsola`, y `MENSAJERIA_FALLA` comentada.
 
-- [ ] T-34 Componer la emisión y el envío de avisos
+- [x] T-34 Componer la emisión y el envío de avisos
       Archivos: `src/main.py`
       Escenarios: 1–14
       Depende de: T-17, T-18, T-28, T-30, T-31, T-32
