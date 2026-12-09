@@ -228,7 +228,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: las operaciones de T-14 sobre el adaptador que crea el #341. Se integra junto con T-14.
 
-- [ ] T-27 Tomar y registrar avisos en PostgreSQL
+- [x] T-27 Tomar y registrar avisos en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_notificaciones_postgresql.py`
       Escenarios: 4, 7–9, 12
       Depende de: T-15
