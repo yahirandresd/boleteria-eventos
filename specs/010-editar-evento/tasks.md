@@ -1,6 +1,6 @@
 # Tareas: 010 Editar evento en borrador
 
-Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. `yahirandresd` coordina y desarrolla T-01 y T-03 a T-19 (4 h); `SotoCarlos12` desarrolla T-02 (0,25 h). Suman 4,25 h, frente a las 3 h estimadas para CU-10 en el issue #11: la diferencia son las tareas que comparten con el registro (CU-01) las validaciones del evento, la lectura de fecha y hora, y la lectura de las filas de localidades, como pide el plan, para no duplicarlas.
+Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. `yahirandresd` coordina y desarrolla T-01, T-03 a T-17 y T-19 (3,4 h); `SotoCarlos12` desarrolla T-02 y T-18 (0,85 h). Suman 4,25 h, frente a las 3 h estimadas para CU-10 en el issue #11: la diferencia son las tareas que comparten con el registro (CU-01) las validaciones del evento, la lectura de fecha y hora, y la lectura de las filas de localidades, como pide el plan, para no duplicarlas.
 
 **Dependencias externas.** T-15 y T-16 esperan la sesión y la lista de borradores de CU-12 (`SesionOrganizador` en su T-18, `ConsultarBorradores` en su T-10 y T-12, y la lista en su T-21). Lo demás se puede hacer ya.
 
@@ -142,6 +142,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Escenarios: 1–16
       Depende de: T-09, T-13, T-16, T-17
       Estimación: 0,6 h
+      Responsable: `SotoCarlos12`
       Nota: sigue la «Validación prevista» del plan: reloj controlable en 2026-12-10 10:00, un borrador por escenario, y en PostgreSQL la fila del evento y sus localidades antes y después. Escenarios 5 y 15 con el reloj en 2026-12-21 09:00. Escenario 16 sin cookie y con una cookie alterada. Incluye la regresión del registro (CU-01).
 
 - [ ] T-19 Cerrar el escenario pendiente de CU-02
