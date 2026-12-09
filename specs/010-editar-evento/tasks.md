@@ -26,7 +26,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,25 h
       Nota: saca de `Evento.crear` a una operación propia las reglas de al menos una localidad, nombres sin repetir (S-13) e inicio posterior a `ahora` (S-14), con los mismos mensajes de `ErrorRegistroEvento`. `crear` se comporta igual que antes.
 
-- [ ] T-03 Editar un evento en borrador
+- [x] T-03 Editar un evento en borrador
       Archivos: `src/hexagono/dominio/evento.py`
       Escenarios: 1–5, 7, 9, 10, 12, 13, 15
       Depende de: T-01, T-02
