@@ -75,7 +75,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `Boleta` con identificador, reserva, código, QR, valor y estado. Una operación arma el juego completo: una boleta por cupo pagado. Con descuento, la primera vale `valor de la reserva − precio × (cantidad − 1)` y las demás el precio de la localidad (20000 y 40000 en el escenario 2).
 
-- [ ] T-08 Definir la solicitud de entrega de boletas
+- [x] T-08 Definir la solicitud de entrega de boletas
       Archivos: `src/hexagono/puertos/entrada/solicitud_entrega_boletas.py`
       Escenarios: 1, 4, 13, 14
       Depende de: ninguna
