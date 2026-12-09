@@ -112,7 +112,7 @@ Algunas tareas cambian archivos que también cambian CU-09 y CU-12 (`evento.py`,
       Estimación: 0,25 h
       Nota: el mismo formulario de filas de localidades del registro, lleno con los datos actuales, con la plantilla base. Muestra el resultado o el rechazo y conserva lo que escribió el organizador. Si el evento no está disponible, muestra «El evento no está disponible para editar» sin formulario.
 
-- [ ] T-15 Conectar la edición con sesión
+- [x] T-15 Conectar la edición con sesión
       Archivos: `src/adaptadores/entrada/web/edicion_evento.py`
       Escenarios: 1–16
       Depende de: T-06, T-12, T-14, `SesionOrganizador` y `ConsultarBorradores` de CU-12
