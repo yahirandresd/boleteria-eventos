@@ -1,6 +1,6 @@
 # Guion de validación manual · CU-07 Emitir y entregar boletas
 
-Estado: **ejecución parcial registrada**. Los escenarios 6, 10 y 11 y el cotejo de sus QR constan en la [evidencia de Yahir](#evidencia-de-yahir). Las variantes de los escenarios 1–5, 7–9 y 12–14 constan en la [evidencia de Carlos](#evidencia-de-carlos), con sus respectivos entornos y alcances. Este guion cubre [T-35 #470](https://github.com/yahirandresd/boleteria-eventos/issues/470), la [especificación](spec.md) y la validación prevista en el [plan](plan.md).
+Estado: **validación completada con evidencia de los 14 escenarios**. Los escenarios 6, 10 y 11 y el cotejo de QR de los recorridos viables constan en la [evidencia de Yahir](#evidencia-de-yahir). Las variantes de los escenarios 1–5, 7–9 y 12–14 constan en la [evidencia de Carlos](#evidencia-de-carlos), incluida la [confirmación final en main](#confirmación-final-en-main). Este guion cubre [T-35 #470](https://github.com/yahirandresd/boleteria-eventos/issues/470), la [especificación](spec.md) y la validación prevista en el [plan](plan.md).
 
 Carlos ejecuta los escenarios 1–5, 7–9 y 12–14. Yahir ejecuta 6, 10 y 11, y coteja los QR con sus códigos. Coordinar con Jesús la recuperación tras reinicio y comparar la evidencia con el [PR #345 de CU-06](https://github.com/yahirandresd/boleteria-eventos/pull/345).
 
@@ -267,7 +267,7 @@ En cada pago viable se observó, antes del ciclo, una reserva pagada con el pago
 | 3 | `03` | Confirmación a las 10:11, HTTP 204, con un cupo libre. Se registró un reembolso y el pago quedó `reembolsado`. Se envió un aviso de `compra_incumplible`. Cero solicitudes de emisión, cero boletas y cero avisos o mensajes de entrega. |
 | 4 | `04` | Tres confirmaciones a las 10:05, 10:06 y 10:07, todas HTTP 204. Quedaron las boletas 7 y 8, un aviso de entrega con 1 intento y un mensaje. Una cuarta confirmación a las 10:08, después del ciclo, dejó iguales las filas y el conteo de mensajes. |
 
-Los escenarios 1–4 quedan registrados para el recorrido de `main` con recuperación periódica. Queda pendiente repetir los pasos que dependen de la invocación inmediata de Pago al integrar el [PR #478](https://github.com/yahirandresd/boleteria-eventos/pull/478). Los escenarios adicionales se registran a continuación.
+Esta primera ejecución registró los escenarios 1–4 con recuperación periódica. Tras integrar la invocación inmediata de Pago en el [PR #478](https://github.com/yahirandresd/boleteria-eventos/pull/478), los escenarios 1, 2 y 4 se repitieron en el [cotejo integrado](#cotejo-de-qr-en-la-revisión-integrada). El escenario 3 se repitió en la [confirmación final](#confirmación-final-en-main).
 
 #### Colisiones y reintentos de mensajería
 
@@ -276,10 +276,10 @@ Ejecución manual con Python 3.12.16 y PostgreSQL 18.4, sobre el commit `f901e67
 | Escenario | Acción y resultado observado |
 |---|---|
 | 5 | La segunda boleta recibió el código duplicado y se obtuvo otro. La compra dejó dos boletas emitidas, un aviso `enviada` con 1 intento y un mensaje con los dos adjuntos persistidos. |
-| 7 | Con `MENSAJERIA_FALLA=si`, la confirmación devolvió HTTP 204. Pago `aprobado`, reserva `pagada`, dos boletas emitidas y un aviso `pendiente` con 1 intento. Cero mensajes de entrega escritos. Falta consultar las boletas desde CU-11. |
+| 7 | Con `MENSAJERIA_FALLA=si`, la confirmación devolvió HTTP 204. Pago `aprobado`, reserva `pagada`, dos boletas emitidas y un aviso `pendiente` con 1 intento. Cero mensajes de entrega escritos. La consulta de CU-11 se verificó en el [cotejo integrado](#cotejo-de-qr-en-la-revisión-integrada). |
 | 8a | Con una falla previa, se reinició conservando la base y la hora de prueba, con la mensajería funcional. El aviso pasó a `enviada` con 2 intentos. Se escribió un mensaje y los adjuntos coincidieron con los QR persistidos. Se conservaron los identificadores y códigos de ambas boletas. |
 | 8b | Con la falla activa, el siguiente ciclo dejó el aviso `pendiente` con 2 intentos y cero mensajes. Se conservaron las mismas dos boletas. |
-| 9 | El aviso pasó de `pendiente` con 4 intentos a `atencion_manual` con 5. Tras otro ciclo de 30 segundos, siguió en 5 sin escribir mensajes. El pago siguió aprobado y la reserva pagada, con las mismas dos boletas. Falta consultarlas desde CU-11. |
+| 9 | El aviso pasó de `pendiente` con 4 intentos a `atencion_manual` con 5. Tras otro ciclo de 30 segundos, siguió en 5 sin escribir mensajes. El pago siguió aprobado y la reserva pagada, con las mismas dos boletas. La consulta de CU-11 se verificó en la [confirmación final](#confirmación-final-en-main). |
 | 13 | Los tres intentos de la segunda boleta chocaron con un código existente. La respuesta HTTP fue 204, con pago aprobado, reserva pagada, solicitud pendiente y cero boletas, avisos o mensajes de entrega. Se reinició con la misma base, el reloj a las 10:05 y el generador real. El ciclo completó la solicitud, emitió dos boletas distintas y dejó un solo aviso `enviada` con 1 intento y un mensaje. |
 
 #### Cancelación y concurrencia
@@ -292,4 +292,18 @@ Ejecución manual con los servicios de `main` en `006b7be1fab10954613a0e33344da6
 | Escenario 14 | Antes de cancelar había un pago aprobado, una reserva pagada, una solicitud pendiente y cero boletas o avisos. Después de cancelar, la recuperación dejó la solicitud `descartada`, cero boletas y cero avisos o mensajes de entrega. El único mensaje fue el aviso de cancelación, sin adjuntos. |
 | Dos envíos simultáneos | Las dos ejecuciones leyeron el mismo aviso pendiente antes de competir por su bloqueo, con conexiones independientes. Quedó un aviso `enviada` con 2 intentos, uno previo y uno nuevo. Se escribió una sola línea con dos adjuntos y se conservaron las mismas dos boletas. |
 
-Para cerrar T-35 quedan el cotejo de los QR de los escenarios 5 y 13, la consulta de CU-11 en el escenario 9 y la confirmación del recorrido completo en la revisión integrada. Los QR de 1, 2, 4, 7 y 8a y la consulta de CU-11 del escenario 7 constan en la [evidencia de Yahir](#cotejo-de-qr-en-la-revisión-integrada). La prueba coordinada de interrupción tras confirmar Pago y dos recuperaciones está documentada por Jesús en el [PR #345](https://github.com/yahirandresd/boleteria-eventos/pull/345).
+La prueba coordinada de interrupción tras confirmar Pago y dos recuperaciones está documentada por Jesús en el [PR #345](https://github.com/yahirandresd/boleteria-eventos/pull/345).
+
+#### Confirmación final en main
+
+Se usó `main` (`a4a89d0`), Python 3.12.16, PostgreSQL 18.4 temporal, reloj controlable, `PasarelaDiferida` y `MensajeriaArchivo`. Los pagos se iniciaron por HTTP y se aprobaron con `POST /confirmaciones-pago`. Los escenarios de colisión sustituyeron el generador de códigos temporalmente en la copia de validación. Los PNG se leyeron con ZXing (`zxing-cpp` 3.2.1).
+
+| Escenario | Evidencia en la aplicación integrada |
+|---|---|
+| 3 | A las 10:11 se aprobó el pago de la reserva vencida. General tenía aforo 2 y otra reserva vigente ocupaba un cupo. La confirmación devolvió HTTP 204, se aplicó una sola devolución y se envió el aviso de compra incumplible. No se creó solicitud de emisión ni boletas. |
+| 5 | El primer código de la segunda boleta coincidió con el de una boleta emitida para otra compra. Se descartó en favor del siguiente código. Tres confirmaciones devolvieron HTTP 204 y dejaron las mismas dos boletas, un aviso con un intento y un mensaje. Los dos QR decodificaron su propio código y coincidieron con los adjuntos del mensaje. |
+| 8b | Con el fallo de mensajería activo, el ciclo pasó de uno a dos intentos y el aviso siguió `pendiente`. Las dos boletas conservaron sus identificadores y códigos, y no se escribieron mensajes. |
+| 9 | Se preparó el aviso en `pendiente` con cuatro intentos y se mantuvo el fallo de mensajería. El ciclo real lo dejó en `atencion_manual` con cinco intentos. Se conservó ese estado tras reiniciar y el comprador consultó por HTTP 200 la reserva pagada con sus dos códigos y el Base64 de ambos QR. Los QR coincidieron con PostgreSQL y no se escribió ningún mensaje de entrega. Esta prueba confirma también la [evidencia de consulta de CU-11](../011-consultar-estado-reserva/validacion.md#repetición-en-main). |
+| 12 | Se canceló desde la web con dos boletas emitidas y una entrega `pendiente` con un intento. Tras el ciclo, la entrega siguió `descartada` con el mismo intento. El comprador recibió solo el aviso de cancelación, sin adjuntos. |
+| 13 | El generador devolvió tres códigos ocupados para la segunda boleta. La aprobación devolvió HTTP 204. Quedaron pago aprobado, reserva pagada, solicitud `pendiente` y cero boletas, avisos o mensajes de entrega. Se reinició con la misma base, reloj a las 10:05, generador real y mensajería funcional. El ciclo de arranque completó la solicitud, emitió dos boletas y envió un solo mensaje con un intento. Los dos códigos eran nuevos, cada QR decodificó su propio código y ambos PNG coincidieron con los adjuntos. Una nueva confirmación conservó esas filas y el único mensaje. |
+| 14 | La colisión dejó una solicitud `pendiente` y cero boletas. Se canceló desde la web antes del siguiente ciclo. La recuperación dejó la solicitud `descartada` y cero boletas o avisos de entrega. El único mensaje fue el aviso de cancelación, sin adjuntos. |
