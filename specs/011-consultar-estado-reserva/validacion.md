@@ -27,4 +27,23 @@ En el commit `737d972` de `main`, con Python 3.12.16 y PostgreSQL 18.4 aislado, 
 
 Para los escenarios 7 y 9 de CU-07, se partió de dos reservas con pagos pendientes y se enviaron dos confirmaciones reales a `POST /confirmaciones-pago`. Ambas devolvieron HTTP 204, completaron su solicitud de emisión y crearon dos boletas. Con `MensajeriaArchivo` y `MENSAJERIA_FALLA=si`, la primera entrega quedó `pendiente` con 1 intento y la segunda llegó a `atencion_manual` con 5 después de invocar cuatro reintentos del servicio. El archivo de mensajería no se creó. En las dos reservas, `POST /consulta-reserva` devolvió los dos códigos y el Base64 de los QR tal como quedaron en PostgreSQL.
 
-El resto de los antecedentes, incluidos los pagos empatados, los reembolsos y la reserva anulada, se cargaron como datos de prueba. La [T-10 #337](https://github.com/yahirandresd/boleteria-eventos/issues/337) sigue abierta para registrar el empate por el flujo de Pago y comprobar los antecedentes restantes desde los flujos integrados, incluida la cancelación web de CU-09.
+## Empates registrados por el flujo de Pago
+
+Sobre `main` en `737d972`, con Python 3.12.16 y PostgreSQL 18.4 temporal, se repitieron las 15 variantes de consulta. Para los escenarios 8 y 9 se cargaron reservas sin pagos y se mantuvo fijo el reloj controlable a las 10:05 del 10 de diciembre de 2026, hora de Colombia. En cada reserva se inició un pago mediante `POST /pago` con la pasarela diferida, se confirmó su rechazo en `POST /confirmaciones-pago` y se inició un segundo pago en la misma hora.
+
+- **8:** PostgreSQL registró los intentos 1 y 2 con la misma hora de creación. La consulta mostró el segundo como pendiente, con la reserva vigente y sin boletas.
+- **9:** PostgreSQL volvió a registrar los intentos 1 y 2 con la misma hora. Se confirmó la aprobación del segundo y la consulta lo mostró como aprobado, con la reserva pagada y las dos boletas. Los códigos y el Base64 de los QR coincidieron con las filas persistidas. En ambas consultas quedó fuera el estado rechazado del primer intento.
+- Se compararon las filas de reservas, pagos, boletas y notificaciones antes y después de las consultas y quedaron iguales.
+
+## Reembolso por aprobación tardía sin cupo
+
+Escenario 11 ejecutado en `main` (`f17317b`), con PostgreSQL 18.4 aislado y Python 3.12.16. Se inició el pago por `POST /pago` a las 10:05. Después se preparó una reserva de control que ocupó uno de los dos cupos de General. A las 10:11 se ejecutó la tarea de vencimiento y se envió la aprobación por `POST /confirmaciones-pago` (HTTP 204).
+
+Se usó una variante local de la pasarela diferida que hace fallar el primer reembolso y delega en la pasarela simulada del proyecto cuando se habilita la recuperación. Con la falla activa, el primer intento dejó el pago en `reembolso_pendiente`. Después se habilitó la devolución y se invocó directamente la tarea real de reintentos.
+
+| Momento | PostgreSQL | Resultado de la consulta HTTP |
+|---|---|---|
+| Después del fallo | `reembolso_pendiente`, 1 intento, 0 devoluciones, reserva vencida y 0 boletas. | Mostró «Reembolso en trámite», reserva vencida y ninguna boleta. |
+| Después del reintento | `reembolsado`, 2 intentos, 1 devolución, reserva vencida y 0 boletas. El pago conservó el consecutivo 1. | Mostró «reembolsado», reserva vencida y ninguna boleta. |
+
+Las dos consultas devolvieron HTTP 200 y dejaron sin cambios las filas de reservas, pagos, boletas, notificaciones, solicitudes de emisión y devoluciones. La [T-10 #337](https://github.com/yahirandresd/boleteria-eventos/issues/337) sigue abierta para comprobar la variante de la reserva anulada desde la cancelación web de CU-09.
