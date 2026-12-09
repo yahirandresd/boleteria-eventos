@@ -8,9 +8,47 @@ Carlos ejecuta los escenarios 1–5, 7–9 y 12–14. Yahir ejecuta 6, 10 y 11, 
 
 1. Usar una copia de demostración de PostgreSQL 18 con el esquema de la revisión a validar. Apuntar `DATABASE_URL` exclusivamente a esa copia. Anotar el commit, el adaptador de mensajería y las opciones del reloj y la pasarela.
 2. Confirmar que la composición de CU-06 invoca los puertos de emisión y avisos, y que CU-07 tiene configurados el QR, la mensajería y el ciclo de recuperación (T-33 y T-34). Para los pasos de compra incumplible, consulta o cancelación, usar también la versión integrada de CU-06, CU-11 o CU-09 que corresponda.
-3. Usar el reloj controlable y la pasarela diferida de demostración. Preparar una variante por ejecución para que un ciclo periódico no procese avisos o solicitudes de otros escenarios. Arrancar el reloj antes de la hora de confirmación. Para volver a una hora anterior, reiniciar el reloj de la copia de demostración; no cambiar la hora del equipo.
+3. Usar el reloj controlable y la pasarela diferida de demostración. Preparar una variante por ejecución para que un ciclo periódico no procese avisos o solicitudes de otros escenarios. Inicializa el reloj de la copia con la fecha del escenario antes de arrancar, como se indica a continuación.
 4. Para comprobar cantidades enviadas, usar un registro de consola o un `mensajes.jsonl` independiente por ejecución. Guardar los conteos antes y después de cada acción. Para revisar el estado de un único intento de envío, medir antes de que entre el siguiente ciclo.
 5. Los cambios de configuración y los dobles de los escenarios 5, 11 y 13 viven en la copia de validación. Si se usa una pausa para observar un instante exacto, se configura en el entorno local y se anota en la evidencia.
+
+### Inicializar el reloj al arrancar o reiniciar
+
+`RelojControlable` mantiene la hora en memoria. Si se crea sin fecha de inicio, toma la hora del sistema. El formulario `/demostracion/reloj` solo puede adelantarlo. Para arrancar en una fecha de prueba, selecciona por configuración una variante temporal de ese mismo reloj. Desde la raíz del repositorio y con el entorno del proyecto activo, ejecuta en PowerShell:
+
+```powershell
+$relojPrueba = Join-Path $env:TEMP ('boleteria-cu07-reloj-' + [Guid]::NewGuid())
+New-Item -ItemType Directory -Path $relojPrueba | Out-Null
+@'
+from datetime import datetime
+from os import environ
+
+from adaptadores.salida.reloj.reloj_controlable import RelojControlable
+
+
+class RelojValidacionCu07(RelojControlable):
+    def __init__(self) -> None:
+        inicio = datetime.fromisoformat(environ["CU07_RELOJ_INICIO"])
+        super().__init__(inicio=inicio)
+'@ | Set-Content -LiteralPath (Join-Path $relojPrueba 'reloj_validacion_cu07.py') -Encoding utf8
+
+$relojAnterior = $env:RELOJ
+$rutaAnterior = $env:PYTHONPATH
+$inicioAnterior = $env:CU07_RELOJ_INICIO
+try {
+    $env:RELOJ = 'reloj_validacion_cu07.RelojValidacionCu07'
+    $env:PYTHONPATH = (@($relojPrueba, $rutaAnterior) | Where-Object { $_ }) -join [IO.Path]::PathSeparator
+    $env:CU07_RELOJ_INICIO = '2026-12-10T10:00:00-05:00'
+    python -m uvicorn main:app --app-dir src
+} finally {
+    $env:RELOJ = $relojAnterior
+    $env:PYTHONPATH = $rutaAnterior
+    $env:CU07_RELOJ_INICIO = $inicioAnterior
+    Remove-Item -LiteralPath (Join-Path $relojPrueba 'reloj_validacion_cu07.py')
+}
+```
+
+Comprueba la hora en `/demostracion/reloj` antes de confirmar el pago. Para repetir una variante, detén la aplicación, prepara sus datos y elige la hora inicial antes de arrancarla. Para `13r`, conserva la misma base y reinicia con `CU07_RELOJ_INICIO` igual a la hora de interrupción, por ejemplo `2026-12-10T10:05:00-05:00`. Así el ciclo de recuperación arranca en la hora esperada, incluso antes de abrir el formulario del reloj.
 
 ## Datos de partida
 
@@ -129,7 +167,7 @@ Para el QR, guardar el PNG que resulta de decodificar el Base64 puro de cada bol
 | 9 | Mantener la falla hasta el cuarto intento, registrar ese estado y ejecutar un quinto. Observar otro ciclo y consultar CU-11. | `atencion_manual` con 5 intentos. El ciclo adicional deja el contador en 5. Se conservan el pago aprobado, la reserva pagada y las 2 boletas consultables. |
 | 10 | Confirmar `10a` con mensajería de consola. Cambiar solo `MENSAJERIA` a la clase de archivo, reiniciar y confirmar `10b`. | Una entrega en consola para la primera variante y una línea con códigos y adjuntos en `mensajes.jsonl` para la segunda. Registrar el cambio de configuración y comprobar con `git status --short -- src` que el código permanece igual. |
 | 11 | En una copia aislada, agregar un adaptador de demostración que implemente `ServicioMensajeria` y seleccionarlo por configuración. Confirmar otra compra viable. | Una entrega por el adaptador nuevo. En la comparación de Git con el commit de partida, cero archivos modificados en `src/hexagono/`. |
-| 12 | Dejar un aviso de entrega pendiente con 1 intento fallido. Cancelar por CU-09 y ejecutar un ciclo de avisos con mensajería funcional. | No hay mensaje de entrega para esa reserva. Registrar la anulación y el estado del aviso de entrega aparte de cualquier aviso de cancelación. |
+| 12 | Dejar un aviso de entrega pendiente con 1 intento fallido. Cancelar por CU-09 y ejecutar un ciclo de avisos con mensajería funcional. | La reserva queda anulada, la notificación de tipo `entrega` queda en `descartada` con el mismo contador y la mensajería no recibe ninguna entrega para esa reserva. Registrar por separado cualquier aviso de cancelación. |
 | 13 | Configurar la secuencia libre, `C`, `C`, `C`. Confirmar a las 10:05 y tomar la evidencia antes del siguiente ciclo. Habilitar códigos libres de nuevo y retomar. | Antes del reintento: pago aprobado, reserva pagada, emisión pendiente, cero boletas, cero notificaciones de entrega y cero mensajes de entrega. Después: solicitud completada, 2 boletas y un solo mensaje con notificación `enviada` y 1 intento. |
 | 14 | Repetir la primera mitad del 13. Antes de recuperar, cancelar el evento por CU-09. Ejecutar después el ciclo de emisión. | La solicitud deja de estar pendiente. Cero boletas y cero notificaciones o mensajes de entrega. Registrar por separado cualquier aviso de cancelación. |
 
@@ -137,7 +175,7 @@ Para el QR, guardar el PNG que resulta de decodificar el Base64 puro de cada bol
 
 | Comprobación | Pasos | Evidencia esperada |
 |---|---|---|
-| Reinicio con emisión pendiente (#345) | En `13r`, detener la aplicación justo después de confirmar la transacción de Pago y antes de invocar la emisión. Consultar la base con el proceso parado y volver a arrancar con la misma base y configuración. Esperar el ciclo o invocar la tarea periódica una vez. | Antes del reinicio: pago aprobado, reserva pagada, solicitud pendiente, cero boletas y cero avisos de entrega. Después: solicitud completada, exactamente 2 boletas y una entrega. |
+| Reinicio con emisión pendiente (#345) | En `13r`, detener la aplicación justo después de confirmar la transacción de Pago y antes de invocar la emisión. Consultar la base con el proceso parado y volver a arrancar con la misma base y la hora de interrupción configurada en el reloj de validación. Esperar el ciclo o invocar la tarea periódica una vez. | Antes del reinicio: pago aprobado, reserva pagada, solicitud pendiente, cero boletas y cero avisos de entrega. Después: solicitud completada, exactamente 2 boletas y una entrega. |
 | Dos recuperaciones simultáneas | En una ejecución fresca del 13 o `13r`, mantener pendiente la misma solicitud. Con códigos libres, lanzar dos llamadas simultáneas a la tarea de emisión contra la misma base. | Dos ejecuciones observadas. En PostgreSQL, una solicitud completada, 2 boletas y una sola notificación de entrega. |
 | Dos envíos simultáneos | Preparar una entrega pendiente con 1 intento previo por falla. Con mensajería funcional, lanzar dos llamadas simultáneas a la tarea de avisos con el mismo archivo de salida. Esperar ambas. | Se agrega una sola línea al archivo y el contador aumenta en 1. Se conservan las mismas boletas. |
 
