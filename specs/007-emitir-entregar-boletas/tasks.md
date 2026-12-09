@@ -123,7 +123,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: agregar el juego de una reserva, decir si un código ya existe y `listar_vigentes_por_reserva(identificador_reserva) -> list[Boleta]` (emitidas y no anuladas; la usan CU-09 y CU-11). Se integra junto con T-25.
 
-- [ ] T-14 Retomar y cerrar las solicitudes de emisión
+- [x] T-14 Retomar y cerrar las solicitudes de emisión
       Archivos: `src/hexagono/puertos/salida/repositorio_solicitudes_emision.py`
       Escenarios: 4, 13, 14
       Depende de: `RepositorioSolicitudesEmision` del PR #341
