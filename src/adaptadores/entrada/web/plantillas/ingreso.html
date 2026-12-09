@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_macros.html" import mensaje, flecha %}
+{% set seccion = "organizador" %}
+
+{#  CU-12 T-19. Contexto que espera (la ruta es CU-12 T-20):
+      solicitud: lo que envió el organizador (SolicitudIngreso: usuario, contrasena). Solo se devuelve el usuario.
+      error:     mensaje de ErrorIngreso, el mismo para todos los casos (escenario 2)
+    La contraseña nunca se devuelve: su campo siempre llega vacío.
+    Sin required a propósito: un usuario o una contraseña vacíos también llegan al núcleo,
+    que responde con el mismo mensaje del escenario 2.
+    El ojo del campo solo cambia el tipo del campo en el navegador (onclick, sin librerías ni archivos JS); no envía nada.
+    Los estilos propios de esta pantalla van en el bloque <style> de abajo, con el prefijo «ingreso-». #}
+
+{% block titulo %}Ingresar como organizador{% endblock %}
+
+{% block escena %}
+<div class="ingreso-cabeza">
+    <span class="chip">Organizador</span>
+    <h1>Ingresar</h1>
+    <p class="bajada">Administra los eventos culturales de la universidad.</p>
+    {% if error is defined and error %}
+    {{ mensaje("error", "No se pudo ingresar", error, "alert") }}
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block contenido %}
+<style>
+    .ingreso-cabeza { display: grid; justify-items: center; text-align: center; }
+    .ingreso-cabeza h1 { max-width: none; }
+    .ingreso-cabeza .bajada { margin-inline: auto; }
+    .ingreso-cabeza .mensaje { width: 100%; max-width: 28rem; text-align: left; }
+    .ingreso { max-width: 28rem; margin: 0 auto; }
+    .ingreso-clave { position: relative; }
+    .ingreso-clave input { padding-right: 3.5rem; }
+    .ingreso-clave input::-ms-reveal { display: none; }
+    .ingreso-ver {
+      position: absolute; top: 50%; right: .375rem; transform: translateY(-50%);
+      display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
+      border: 0; border-radius: 999px; background: transparent; color: var(--tinta-2); cursor: pointer;
+      transition: background-color .3s var(--curva), color .3s var(--curva);
+    }
+    .ingreso-ver:hover { background: rgba(20, 32, 28, .06); color: var(--tinta); }
+    .ingreso-ver:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+    .ingreso-ver svg { width: 1.25rem; height: 1.25rem; }
+    .ingreso-ver .ingreso-ocultar, .ingreso-ver[aria-pressed="true"] .ingreso-mostrar { display: none; }
+    .ingreso-ver[aria-pressed="true"] .ingreso-ocultar { display: block; }
+    .ingreso-nota { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); text-align: center; font-size: var(--t-xs); color: var(--tinta-2); }
+</style>
+{% set datos = solicitud if solicitud is defined and solicitud else {} %}
+{% set usuario = datos.usuario | default('', true) %}
+<section class="panel aparece ingreso" aria-labelledby="titulo-ingreso">
+    <form method="post" action="/ingreso" class="panel-in formulario">
+        <div class="panel-cabeza"><h2 id="titulo-ingreso">Tu cuenta</h2><p class="sub">Usuario y contraseña del organizador.</p></div>
+        <div class="campo">
+            <label for="usuario">Usuario</label>
+            <input id="usuario" name="usuario" value="{{ usuario }}" autocomplete="username" autocapitalize="none" spellcheck="false"{% if not usuario %} autofocus{% endif %}>
+        </div>
+        <div class="campo">
+            <label for="contrasena">Contraseña</label>
+            <div class="ingreso-clave">
+                <input id="contrasena" name="contrasena" type="password" value="" autocomplete="current-password"{% if usuario %} autofocus{% endif %}>
+                <button type="button" class="ingreso-ver" aria-controls="contrasena" aria-pressed="false" aria-label="Mostrar contraseña" title="Mostrar contraseña"
+                        onclick="const c = document.getElementById('contrasena'); const ver = c.type === 'password'; c.type = ver ? 'text' : 'password'; this.setAttribute('aria-pressed', ver); this.setAttribute('aria-label', ver ? 'Ocultar contraseña' : 'Mostrar contraseña'); this.title = this.getAttribute('aria-label'); c.focus();">
+                    <svg class="ingreso-mostrar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1.75 10S4.75 4.25 10 4.25 18.25 10 18.25 10 15.25 15.75 10 15.75 1.75 10 1.75 10Z"/><circle cx="10" cy="10" r="2.5"/></svg>
+                    <svg class="ingreso-ocultar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.2 4.45A8.4 8.4 0 0 1 10 4.25C15.25 4.25 18.25 10 18.25 10a14.4 14.4 0 0 1-2.1 2.85M5.4 5.4C3 6.95 1.75 10 1.75 10S4.75 15.75 10 15.75c1.7 0 3.15-.6 4.35-1.4"/><path d="M8.25 8.25a2.5 2.5 0 0 0 3.5 3.5M2.5 2.5l15 15"/></svg>
+                </button>
+            </div>
+            <span class="ayuda">La sesión dura 8 horas desde que ingresas.</span>
+        </div>
+        <button type="submit" class="boton ancho con-flecha">Ingresar {{ flecha() }}</button>
+        <p class="ingreso-nota">¿Vas a comprar boletas? No necesitas cuenta: ve a la <a href="{{ url_for('cartelera') }}">cartelera</a>.</p>
+    </form>
+</section>
+{% endblock %}
