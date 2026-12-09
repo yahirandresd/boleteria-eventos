@@ -24,7 +24,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: `ErrorIngreso` con un solo mensaje, «El usuario o la contraseña no son correctos», para no revelar cuál de los dos datos falló.
 
-- [ ] T-02 Modelar al organizador
+- [x] T-02 Modelar al organizador
       Archivos: `src/hexagono/dominio/organizador.py`
       Escenarios: 1–3
       Depende de: ninguna
