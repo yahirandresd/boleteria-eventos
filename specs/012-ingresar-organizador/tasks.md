@@ -177,6 +177,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Depende de: T-18
       Estimación: 0,1 h
       Nota: `GET` y `POST` exigen sesión. Paga DT-08 junto con T-22.
+      Avance: el router ya revisa la sesión si la recibe (PR #502); se marca y se cierra cuando T-26 (#430) se la pase desde main.py.
 
 - [ ] T-24 Proteger el reloj de demostración
       Archivos: `src/adaptadores/entrada/web/demostracion.py`
