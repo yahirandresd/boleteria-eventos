@@ -187,7 +187,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
 
 ## Etapa 4: composición
 
-- [ ] T-25 Leer y validar la clave de sesión
+- [x] T-25 Leer y validar la clave de sesión
       Archivos: `src/configuracion/adaptadores.py`
       Escenarios: 1–9
       Depende de: T-14, T-15
