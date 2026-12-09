@@ -22,7 +22,7 @@ Base: [especificación](spec.md) y [plan aprobado](plan.md). Responsable: **Soto
       Archivos: `src/hexagono/aplicacion/servicio_consultar_reserva.py`
       Escenarios: 1–11. Verificar el documento antes de leer pagos o boletas. Calcular la vigencia con `Reloj`, conservar el estado de las reservas pagadas o anuladas y presentar el último intento por separado. Leer las boletas emitidas que sigan vigentes sin consultar la mensajería. Rechazar datos ausentes o sin coincidencia con un resultado sin datos privados.
       Depende de: T-03, T-04 y el contrato de lectura de boletas de CU-07.
-- [ ] T-06 Consultar el último intento en PostgreSQL (0,5 h)
+- [x] T-06 Consultar el último intento en PostgreSQL (0,5 h)
       Archivos: `src/hexagono/puertos/salida/repositorio_pagos.py`, `src/adaptadores/salida/persistencia/repositorio_pagos_postgresql.py`
       Escenarios: 1–3, 7–9 y 11. Filtrar por reserva y tomar el primer resultado por creación descendente y consecutivo descendente. Verificar el contrato con los datos de Pago y el tratamiento histórico acordado en el plan.
       Depende de: T-04 y del consecutivo persistido en el flujo de Pago ([#346](https://github.com/yahirandresd/boleteria-eventos/issues/346)), incluida la restricción única por reserva y número de intento.

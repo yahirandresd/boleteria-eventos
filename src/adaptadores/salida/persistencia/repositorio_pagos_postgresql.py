@@ -56,6 +56,15 @@ class RepositorioPagosPostgresql(RepositorioPagos):
         ).one_or_none()
         return self._crear_pago(fila)
 
+    def obtener_ultimo_intento(self, identificador_reserva: str) -> Pago | None:
+        fila = self._conexion.execute(
+            select(_pagos)
+            .where(_pagos.c.identificador_reserva == identificador_reserva)
+            .order_by(_pagos.c.creacion.desc(), _pagos.c.numero_intento.desc())
+            .limit(1)
+        ).one_or_none()
+        return self._crear_pago(fila)
+
     def listar_referencias_reembolso_pendiente(self) -> list[str]:
         filas = self._conexion.execute(
             select(_pagos.c.referencia)
