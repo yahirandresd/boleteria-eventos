@@ -1,15 +1,15 @@
 # Tareas: 012 Ingresar como organizador
 
-Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. El reparto del issue #13 se ajusta para equilibrar la carga: `yahirandresd` coordina CU-12 y desarrolla T-05, T-06, T-08, T-10 a T-12, T-14 a T-17 y T-20 a T-28; `SotoCarlos12` desarrolla T-01 a T-04, T-07, T-09, T-13, T-18, T-19 y T-29; `jesucr1st0` hace la revisión técnica.
+Base: [especificación](spec.md) y [plan aprobado](plan.md). Todas las tareas son de la iteración 2. El reparto del issue #13 se ajusta para equilibrar la carga: `yahirandresd` coordina CU-12 y desarrolla T-05, T-06, T-08, T-10 a T-12 y T-14 a T-28; `SotoCarlos12` desarrolla T-01 a T-04, T-07, T-09, T-13, T-18 y T-29; `jesucr1st0` hace la revisión técnica.
 
 | Responsable | Issue #13 | Este desglose |
 |---|---|---|
-| `yahirandresd` | 2,5 h | 3,55 h |
-| `SotoCarlos12` | 1 h | 2,45 h |
+| `yahirandresd` | 2,5 h | 3,8 h |
+| `SotoCarlos12` | 1 h | 2,2 h |
 | `jesucr1st0` | 0,5 h | 0,5 h (revisión técnica del plan y de este desglose, sin tarea propia) |
 | **Total** | **4 h** | **6,5 h** |
 
-La diferencia frente al reparto inicial viene del desglose aprobado. La redistribución de T-01 a T-04, T-07, T-09, T-13, T-18 y T-19 traslada 1,45 h a Carlos y deja a Yahir la coordinación y las tareas de integración de CU-12. Algo más de 1 h corresponde a la lista de borradores (`ConsultarBorradores`: T-09 a T-12, T-16 y T-21), que también usa CU-10. Las tareas de seguridad (T-14, T-18 y T-25) se estiman aparte.
+La diferencia frente al reparto inicial viene del desglose aprobado. La redistribución de T-01 a T-04, T-07, T-09, T-13 y T-18 traslada 1,2 h a Carlos y deja a Yahir la coordinación, las plantillas y las tareas de integración de CU-12. Algo más de 1 h corresponde a la lista de borradores (`ConsultarBorradores`: T-09 a T-12, T-16 y T-21), que también usa CU-10. Las tareas de seguridad (T-14, T-18 y T-25) se estiman aparte.
 
 Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, web del organizador, composición y validación. Algunas cambian archivos que también cambian CU-09 y CU-10 (`repositorio_eventos.py`, `repositorio_eventos_postgresql.py`, `esquema.sql`, `cargar_demostracion.py` y `main.py`); conviene no tenerlas abiertas a la vez.
 
