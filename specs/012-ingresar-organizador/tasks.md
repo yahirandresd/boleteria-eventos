@@ -91,7 +91,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,1 h
       Nota: operación `listar_borradores`, sin bloqueo. Se integra junto con T-16.
 
-- [ ] T-12 Implementar la consulta de borradores
+- [x] T-12 Implementar la consulta de borradores
       Archivos: `src/hexagono/aplicacion/servicio_consultar_borradores.py`
       Escenarios: 1, 4
       Depende de: T-10, T-11
