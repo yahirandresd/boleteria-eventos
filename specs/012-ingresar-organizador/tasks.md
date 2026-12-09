@@ -157,7 +157,7 @@ Las tareas siguen las capas de adentro hacia afuera: núcleo, infraestructura, w
       Estimación: 0,25 h
       Nota: `GET /ingreso`, `POST /ingreso` (crea la sesión y lleva a la publicación de eventos) y `POST /salida`.
 
-- [ ] T-21 Listar los borradores en la publicación de eventos
+- [x] T-21 Listar los borradores en la publicación de eventos
       Archivos: `src/adaptadores/entrada/web/plantillas/publicacion_evento.html`
       Escenarios: 1, 4, 8
       Depende de: T-09
