@@ -1,5 +1,6 @@
-from sqlalchemy import Connection, column, table, update
+from sqlalchemy import Connection, Row, and_, column, select, table, update
 from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.sql.elements import ColumnElement
 
 from hexagono.dominio.notificacion import Notificacion
 from hexagono.puertos.salida.repositorio_notificaciones import RepositorioNotificaciones
@@ -58,4 +59,75 @@ class RepositorioNotificacionesPostgresql(RepositorioNotificaciones):
                 _notificaciones.c.estado == "pendiente",
             )
             .values(contenido="La compra no se pudo completar. Tu reembolso ya se confirmó.")
+        )
+
+    def listar_pendientes_por_reserva(self, identificador_reserva: str) -> list[Notificacion]:
+        filas = self._conexion.execute(
+            select(_notificaciones)
+            .where(
+                _notificaciones.c.identificador_reserva == identificador_reserva,
+                _notificaciones.c.estado == "pendiente",
+            )
+            .order_by(_notificaciones.c.identificador)
+        )
+        return [self._crear_notificacion(fila) for fila in filas]
+
+    def listar_pendientes(self) -> list[Notificacion]:
+        filas = self._conexion.execute(
+            select(_notificaciones)
+            .where(_notificaciones.c.estado == "pendiente")
+            .order_by(_notificaciones.c.identificador)
+        )
+        return [self._crear_notificacion(fila) for fila in filas]
+
+    def tomar_pendiente(self, notificacion: Notificacion) -> Notificacion | None:
+        fila = self._conexion.execute(
+            select(_notificaciones)
+            .where(
+                and_(
+                    self._identidad(notificacion),
+                    _notificaciones.c.estado == "pendiente",
+                )
+            )
+            .order_by(_notificaciones.c.identificador)
+            .limit(1)
+            .with_for_update(skip_locked=True)
+        ).one_or_none()
+        if fila is None:
+            return None
+        return self._crear_notificacion(fila)
+
+    def registrar_intento(self, notificacion: Notificacion) -> None:
+        self._conexion.execute(
+            update(_notificaciones)
+            .where(
+                and_(
+                    self._identidad(notificacion),
+                    _notificaciones.c.estado == "pendiente",
+                )
+            )
+            .values(estado=notificacion.estado, intentos=notificacion.intentos)
+        )
+
+    @staticmethod
+    def _identidad(notificacion: Notificacion) -> ColumnElement[bool]:
+        identidad = [_notificaciones.c.tipo == notificacion.tipo]
+        if notificacion.tipo == "compra_incumplible":
+            identidad.append(_notificaciones.c.referencia_pago == notificacion.referencia_pago)
+        else:
+            identidad.append(
+                _notificaciones.c.identificador_reserva == notificacion.identificador_reserva
+            )
+        return and_(*identidad)
+
+    @staticmethod
+    def _crear_notificacion(fila: Row) -> Notificacion:
+        return Notificacion(
+            tipo=fila.tipo,
+            identificador_reserva=fila.identificador_reserva,
+            destinatario=fila.destinatario,
+            contenido=fila.contenido,
+            referencia_pago=fila.referencia_pago,
+            estado=fila.estado,
+            intentos=fila.intentos,
         )

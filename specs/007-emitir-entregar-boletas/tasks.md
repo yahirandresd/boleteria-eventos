@@ -51,7 +51,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `yahirandresd`
       Nota: recibe un código y devuelve el PNG del QR en Base64 puro.
 
-- [ ] T-05 Definir el error de la emisión
+- [x] T-05 Definir el error de la emisión
       Archivos: `src/hexagono/errores/error_emision.py`
       Escenarios: 13
       Depende de: ninguna
@@ -75,7 +75,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `Boleta` con identificador, reserva, código, QR, valor y estado. Una operación arma el juego completo: una boleta por cupo pagado. Con descuento, la primera vale `valor de la reserva − precio × (cantidad − 1)` y las demás el precio de la localidad (20000 y 40000 en el escenario 2).
 
-- [ ] T-08 Definir la solicitud de entrega de boletas
+- [x] T-08 Definir la solicitud de entrega de boletas
       Archivos: `src/hexagono/puertos/entrada/solicitud_entrega_boletas.py`
       Escenarios: 1, 4, 13, 14
       Depende de: ninguna
@@ -83,7 +83,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: el identificador de la reserva.
 
-- [ ] T-09 Definir el resultado de la entrega de boletas
+- [x] T-09 Definir el resultado de la entrega de boletas
       Archivos: `src/hexagono/puertos/entrada/resultado_entrega_boletas.py`
       Escenarios: 1, 4, 13, 14
       Depende de: ninguna
@@ -99,7 +99,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: `emitir(solicitud)` y `procesar_pendientes()`.
 
-- [ ] T-11 Definir la solicitud de envío de avisos
+- [x] T-11 Definir la solicitud de envío de avisos
       Archivos: `src/hexagono/puertos/entrada/solicitud_envio_avisos.py`
       Escenarios: 1, 7
       Depende de: ninguna
@@ -131,7 +131,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: agrega listar las pendientes, leer una con su estado y marcarla `completada` o `descartada`. `registrar_pendiente` ya lo trae el #341. Se integra junto con T-26.
 
-- [ ] T-15 Listar, tomar y registrar los avisos pendientes
+- [x] T-15 Listar, tomar y registrar los avisos pendientes
       Archivos: `src/hexagono/puertos/salida/repositorio_notificaciones.py`
       Escenarios: 4, 7–9, 12
       Depende de: ninguna
@@ -204,7 +204,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Estimación: 0,1 h
       Responsable: `yahirandresd`
 
-- [ ] T-24 Crear la tabla de boletas
+- [x] T-24 Crear la tabla de boletas
       Archivos: `src/datos/esquema.sql`
       Escenarios: 1, 5, 6
       Depende de: ninguna
@@ -228,7 +228,7 @@ Algunas tareas cambian archivos que también cambian CU-06, CU-09, CU-10 y CU-12
       Responsable: `SotoCarlos12`
       Nota: las operaciones de T-14 sobre el adaptador que crea el #341. Se integra junto con T-14.
 
-- [ ] T-27 Tomar y registrar avisos en PostgreSQL
+- [x] T-27 Tomar y registrar avisos en PostgreSQL
       Archivos: `src/adaptadores/salida/persistencia/repositorio_notificaciones_postgresql.py`
       Escenarios: 4, 7–9, 12
       Depende de: T-15
