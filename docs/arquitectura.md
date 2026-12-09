@@ -1,6 +1,6 @@
 # Documento de arquitectura: Sistema de boletería para los eventos culturales
 
-> Versión 0.1 | Estado: borrador de la semana 0 para revisión del equipo. Según la guía del curso, este documento lo completa la persona; el agente solo resume lo que ya existe.
+> Corte de entrega del 9 de diciembre de 2026. El documento enlaza las decisiones, las vistas y la evidencia del sistema al cierre de la iteración 2.
 
 Este documento es el mapa del proyecto. Enlaza a los demás archivos y no los copia. Su estructura es una adaptación de arc42.
 
@@ -11,6 +11,8 @@ El sistema permite publicar eventos culturales y reservar, pagar y recibir bolet
 Detalle: [Visión](vision.md)
 
 Funcionalidades: [catálogo de casos de uso](drivers.md#1-casos-de-uso-y-casos-de-uso-primarios) (CU-01 a CU-12).
+
+Al cierre de la iteración 2, la aplicación compone el procesamiento de resultados de pago, la emisión de boletas, la cancelación con reembolsos, la edición de borradores, la consulta de reservas y el ingreso del organizador. La evidencia manual de los seis casos está enlazada en el [acta de cierre](ceremonias/iteracion-02/acta-cierre.md#evidencia-integrada). La [vista de desarrollo](vistas/03-desarrollo.md) identifica sus puertos y adaptadores.
 
 ## 2. Restricciones
 
@@ -121,7 +123,7 @@ Los riesgos R-01 a R-06 están en [vision.md](vision.md#6-supuestos-y-riesgos-in
 | DT-05 | Una notificación que agota sus intentos requiere atención manual | ADR-010 | El comprador no recibe el mensaje | Puede ver sus boletas al consultar la reserva (CU-11) |
 | DT-06 | El esquema no tiene migraciones | ADR-011 | Cambiarlo obliga a recrear la base | Se acepta durante el proyecto |
 | DT-07 | El reloj controlable no se conserva al reiniciar | ADR-008 | Solo afecta la demostración | Se acepta |
-| DT-08 | Las pantallas de registrar y publicar eventos funcionan sin sesión en la iteración 1 | ADR-009, [plan de CU-01](../specs/001-registrar-evento/plan.md), [plan de CU-02](../specs/002-publicar-evento/plan.md) | Cualquiera podría registrar un evento y ponerlo a la venta | Se paga en la iteración 2 con CU-12 |
+| DT-08 | Las pantallas de registrar y publicar eventos funcionaban sin sesión en la iteración 1 | ADR-009, [plan de CU-01](../specs/001-registrar-evento/plan.md), [plan de CU-02](../specs/002-publicar-evento/plan.md) | Cualquiera podía registrar un evento y ponerlo a la venta | Resuelta en la iteración 2. La [validación de CU-12](../specs/012-ingresar-organizador/validacion.md) comprobó el rechazo de los GET y POST de ambas rutas sin sesión válida. |
 
 ## 10. Glosario
 

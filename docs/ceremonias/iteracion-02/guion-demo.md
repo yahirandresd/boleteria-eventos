@@ -1,6 +1,6 @@
 # Guion de la demo · Iteración 2
 
-Se proponen 10 minutos dentro de la revisión. La fecha y la hora quedan por confirmar con el docente.
+Sustentación el 10 de diciembre de 2026 a las 4:00 p. m., hora de Colombia. Se proponen 10 minutos para la demostración dentro de la revisión.
 
 Se muestra un mismo evento desde el borrador hasta la cancelación. La persona que presenta conserva la sesión de organizador en un navegador y usa una ventana privada para el recorrido de compra.
 

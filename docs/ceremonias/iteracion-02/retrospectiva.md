@@ -18,7 +18,7 @@
 
 | Tema | Propuesta | Qué falta confirmar |
 |---|---|---|
-| Demostración | Usar el recorrido del guion integrado y repartir la presentación entre los integrantes en el orden de la demo. [Guion de demostración](guion-demo.md) | Yahir coordina la confirmación de fecha y hora con el docente. El equipo acuerda quién muestra cada tramo. |
+| Demostración | Usar el recorrido del guion integrado y repartir la presentación entre los integrantes en el orden de la demo. [Guion de demostración](guion-demo.md) | Sustentación confirmada para el 10 de diciembre a las 4:00 p. m., hora de Colombia. El equipo acuerda quién muestra cada tramo. |
 | Validaciones compartidas | Desde el desglose, indicar quién verifica cada escenario, enlazar la tarea que lo bloquea y definir qué evidencia se necesita para darlo por cumplido. Por ejemplo, la consulta de CU-11 tras anular una reserva dependía del montaje de la cancelación de CU-09. | Adoptar o ajustar la práctica durante la retrospectiva y registrar responsable, fecha o hito y evidencia esperada. |
 | Reparto de roles | Verificar si el docente ya avaló la distribución de cinco roles entre los tres integrantes y registrar la respuesta. [Roles del equipo](../../equipo/roles.md) | Yahir confirma si ya se recibió la respuesta o lleva la consulta al docente. |
 
