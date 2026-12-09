@@ -1,17 +1,21 @@
 # Vista de procesos
 
-Esta vista describe la ejecución concurrente de la aplicación web y la tarea de vencimiento. Se basa en los casos [CU-04 Reservar boletas](../../specs/004-reservar-boletas/spec.md) y [CU-08 Vencer reservas](../../specs/008-vencer-reservas/spec.md).
+El proceso web atiende solicitudes HTTP mientras ejecuta ciclos periódicos de vencimiento, recuperación de emisiones, envío de avisos y reintento de reembolsos. Los servicios conservan el estado de cada operación en PostgreSQL.
 
 ```mermaid
 flowchart LR
-    B["Navegador"] -->|POST /reserva| W
+    B["Navegador"] -->|HTTP| W
+    C["Confirmación simulada"] -->|POST /confirmaciones-pago| W
     subgraph P["Proceso web"]
-        W["Adaptador web"] --> R["Servicio ReservarBoletas"]
-        L["Ciclo de vida de FastAPI"] --> T["Tarea periódica"]
-        T --> V["Servicio VencerReservas"]
+        W["Adaptador web"] --> S["Reserva, pago y cancelación"]
+        L["Ciclo de vida de FastAPI"] --> V["Vencimiento"]
+        L --> R["Reintento de reembolsos"]
+        L --> E["Recuperación de emisiones y envío de avisos"]
     end
-    R -->|Transacción de reserva| DB["PostgreSQL"]
-    V -->|Transacción de vencimiento| DB
+    S --> DB["PostgreSQL"]
+    V --> DB
+    R --> DB
+    E --> DB
 ```
 
 ## Peticiones de reserva y concurrencia
@@ -20,17 +24,28 @@ El adaptador web invoca el servicio de reserva. El servicio valida los datos y c
 
 Si dos peticiones intentan reservar para el mismo evento, la segunda espera a que la primera libere el bloqueo. Con el aislamiento READ COMMITTED, la consulta de reservas posterior al bloqueo ve los cambios ya confirmados. Esto permite decidir quién obtiene la última boleta sin venderla dos veces. Las peticiones para eventos distintos bloquean filas distintas.
 
-## Vencimiento en segundo plano
+## Trabajo periódico
 
-FastAPI inicia la tarea periódica durante el arranque. La tarea ejecuta una primera revisión y espera hasta 30 segundos después de cada intento antes de iniciar el siguiente. Ejecuta el trabajo de base de datos en un hilo para evitar bloquear el bucle asíncrono. Si una revisión falla, registra el error y vuelve a intentarlo en el siguiente ciclo. Durante el apagado la aplicación señala la detención y espera a que termine la tarea.
+FastAPI inicia tres ciclos concurrentes durante el arranque. Uno vence reservas, otro reintenta reembolsos y el tercero recupera emisiones y luego procesa los avisos pendientes. Cada ciclo ejecuta una primera pasada, delega las operaciones bloqueantes a hilos y espera 30 segundos entre pasadas. Si una tarea falla, registra el error y vuelve a ejecutarla en la siguiente pasada. Al apagar, FastAPI señala la detención y espera a que finalicen los ciclos.
 
-En cada revisión, el servicio abre su propia transacción, consulta el mismo puerto Reloj que usa el servicio de reserva y cambia a vencidas las reservas vigentes cuya hora de vencimiento ya se alcanzó. El cálculo de cupo ya excluye una reserva cuya vigencia terminó aunque la tarea periódica todavía no haya actualizado su estado.
+| Tarea | Qué recupera o actualiza |
+|---|---|
+| [Vencimiento de reservas](escenarios/esc-05-vencer-reservas.md) | Usa el mismo puerto Reloj que la reserva y actualiza las reservas vigentes cuyo plazo terminó. El cálculo de cupo ya excluye una reserva expirada aunque todavía no se haya actualizado su estado. |
+| [Recuperación de emisiones](escenarios/esc-04-emitir-boletas.md) | Retoma solicitudes de emisión persistidas como pendientes. Confirma las boletas y el aviso de entrega en una transacción. Si la compra fue anulada antes de emitir, descarta la solicitud. |
+| [Envío de avisos](escenarios/esc-04-emitir-boletas.md) | Envía los avisos pendientes con la mensajería configurada. Tras cinco intentos fallidos, el aviso queda en atención manual. Una entrega descartada queda fuera de los reintentos. |
+| [Reintento de reembolsos](escenarios/esc-03-resultado-pago.md) | Retoma pagos en `reembolso_pendiente` y solicita la devolución por la pasarela original, con la misma referencia. Guarda la confirmación al completarse la devolución. |
 
 ## Pago de una reserva (CU-05)
 
 La web recibe el pago en `POST /pago`. `PagarReserva` guarda el intento como pendiente y confirma la primera transacción antes de llamar a la pasarela. Un índice único parcial impide dos intentos pendientes para la misma reserva. La llamada a la pasarela ocurre fuera de esa transacción. Si la pasarela deja el pago pendiente o no responde en diez segundos, la aplicación informa al comprador que debe esperar.
 
-`ProcesarResultadoPago` aplica una aprobación o un rechazo inmediato en una segunda transacción. Bloquea la fila del evento y vuelve a consultar el pago por referencia para evitar aplicar el resultado dos veces. Si la aprobación llega cuando la reserva ya venció o el evento ya inició, el pago queda pendiente. El [diagrama ESC-02](escenarios/esc-02-pagar-reserva.md) detalla esta secuencia. La [validación de CU-05](../../specs/005-pagar-reserva/validacion.md) registra los trece escenarios ejecutados.
+El [diagrama ESC-02](escenarios/esc-02-pagar-reserva.md) detalla el inicio del pago. La respuesta inmediata y el `POST /confirmaciones-pago` comparten `ProcesarResultadoPago`. [Validación de CU-05](../../specs/005-pagar-reserva/validacion.md)
+
+## Confirmación de pago, emisión y cancelación
+
+`ProcesarResultadoPago` bloquea la fila del evento y relee el pago y la reserva antes de aplicar una aprobación. Una compra viable actualiza el pago y la reserva y persiste la solicitud de emisión en la misma transacción. La aplicación intenta emitir después de confirmar esa transacción. Si una aprobación tardía ya no se puede cumplir, guarda el reembolso pendiente y su aviso antes de intentar la devolución. [ESC-03 · Resultado del pago](escenarios/esc-03-resultado-pago.md)
+
+La cancelación usa el mismo bloqueo del evento. Actualiza el evento, anula las reservas y boletas que correspondan y deja registrados los reembolsos y avisos pendientes. Después de confirmar la transacción, solicita las devoluciones e intenta enviar los avisos. Los ciclos periódicos retoman el trabajo pendiente. [ESC-06 · Cancelar evento](escenarios/esc-06-cancelar-evento.md)
 
 ## Referencias
 

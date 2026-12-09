@@ -11,13 +11,13 @@
 | **CU-03** | Consultar cartelera | Comprador | No | Consulta de eventos publicados y su cupo disponible | [specs/003](../specs/003-consultar-cartelera/spec.md) |
 | **CU-04** | Reservar boletas | Comprador | Sí | Razón de ser del sistema; compite por el cupo (EAC-03) y consulta el SIA | [specs/004](../specs/004-reservar-boletas/spec.md) |
 | **CU-05** | Pagar reserva | Comprador | Sí | Integración externa con riesgo técnico; pasarela intercambiable (EAC-01) | [specs/005](../specs/005-pagar-reserva/spec.md) |
-| **CU-06** | Procesar resultado del pago | Pasarela de pago | Sí | Complejidad: confirmaciones tardías, repetidas y reembolsos (EAC-04) | Pendiente |
-| **CU-07** | Emitir y entregar boletas | Sistema | Sí | Integración con mensajería intercambiable (EAC-02) y códigos seguros (EAC-06) | Pendiente |
+| **CU-06** | Procesar resultado del pago | Pasarela de pago | Sí | Complejidad: confirmaciones tardías, repetidas y reembolsos (EAC-04) | [specs/006](../specs/006-procesar-resultado-pago/spec.md) |
+| **CU-07** | Emitir y entregar boletas | Sistema | Sí | Integración con mensajería intercambiable (EAC-02) y códigos seguros (EAC-06) | [specs/007](../specs/007-emitir-entregar-boletas/spec.md) |
 | **CU-08** | Vencer reservas | Sistema (tiempo) | Sí | Depende del reloj como puerto (EAC-05) y libera cupo | [specs/008](../specs/008-vencer-reservas/spec.md) |
-| **CU-09** | Cancelar evento | Organizador | Sí | Afecta reservas, reembolsos y notificaciones a la vez | Pendiente |
-| **CU-10** | Editar evento en borrador | Organizador | No | Edición del evento y sus localidades mientras esté en borrador | Pendiente |
-| **CU-11** | Consultar estado de la reserva | Comprador | No | Consulta; permite saber si el pago sigue pendiente | Pendiente |
-| **CU-12** | Ingresar como organizador | Organizador | No | Autenticación estándar (S-01) | Pendiente |
+| **CU-09** | Cancelar evento | Organizador | Sí | Afecta reservas, reembolsos y notificaciones a la vez | [specs/009](../specs/009-cancelar-evento/spec.md) |
+| **CU-10** | Editar evento en borrador | Organizador | No | Edición del evento y sus localidades mientras esté en borrador | [specs/010](../specs/010-editar-evento/spec.md) |
+| **CU-11** | Consultar estado de la reserva | Comprador | No | Consulta; permite saber si el pago sigue pendiente | [specs/011](../specs/011-consultar-estado-reserva/spec.md) |
+| **CU-12** | Ingresar como organizador | Organizador | No | Autenticación estándar (S-01) | [specs/012](../specs/012-ingresar-organizador/spec.md) |
 
 Cada caso de uso se especifica en la carpeta de `specs/` con su mismo número (CU-04 → `specs/004-...`).
 
@@ -181,8 +181,8 @@ Las dependencias definen el orden dentro del backlog: CU-01, CU-02 y CU-03 habil
 |----|-----------|--------|----------------------|------------------------|
 | **ESC-01** | Reservar boletas | CU-04 | Caso primario; cubre EAC-03 | [Diagrama de secuencia](vistas/escenarios/esc-01-reservar-boletas.md) |
 | **ESC-02** | Pagar reserva | CU-05 | Caso primario; cubre EAC-01 | [Diagrama de secuencia](vistas/escenarios/esc-02-pagar-reserva.md) |
-| **ESC-03** | Procesar resultado del pago | CU-06 | Caso primario; cubre EAC-04 | Pendiente de integración |
-| **ESC-04** | Emitir y entregar boletas | CU-07 | Caso primario; cubre EAC-02 y EAC-07 | Pendiente de integración |
+| **ESC-03** | Procesar resultado del pago | CU-06 | Caso primario; cubre EAC-04 | [Diagrama de secuencia](vistas/escenarios/esc-03-resultado-pago.md) |
+| **ESC-04** | Emitir y entregar boletas | CU-07 | Caso primario; cubre EAC-02 y EAC-07 | [Diagrama de secuencia](vistas/escenarios/esc-04-emitir-boletas.md) |
 | **ESC-05** | Vencer reservas | CU-08 | Caso primario; cubre EAC-05 | [Diagrama de secuencia](vistas/escenarios/esc-05-vencer-reservas.md) |
 | **ESC-06** | Cancelar evento | CU-09 | Caso primario; reembolsos y notificaciones | [Diagrama de secuencia](vistas/escenarios/esc-06-cancelar-evento.md) |
 
