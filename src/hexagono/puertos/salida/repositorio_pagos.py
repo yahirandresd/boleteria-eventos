@@ -23,6 +23,11 @@ class RepositorioPagos(ABC):
         raise NotImplementedError
 
     @abstractmethod
+    def listar_referencias_reembolso_pendiente(self) -> list[str]:
+        """Lista referencias que pueden recuperarse tras un reinicio."""
+        raise NotImplementedError
+
+    @abstractmethod
     def listar_por_evento(self, identificador_evento: str) -> list[Pago]:
         """Lista los pagos aprobados y pendientes de las reservas del evento."""
         raise NotImplementedError

@@ -105,3 +105,8 @@ CREATE TABLE solicitudes_emision (
     FOREIGN KEY (identificador_reserva, referencia_pago)
         REFERENCES pagos (identificador_reserva, referencia)
 );
+
+-- Cada fila representa una devolución aplicada por las pasarelas de demostración.
+CREATE TABLE reembolsos_simulados (
+    referencia TEXT PRIMARY KEY REFERENCES pagos (referencia)
+);

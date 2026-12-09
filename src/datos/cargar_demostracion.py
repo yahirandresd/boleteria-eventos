@@ -122,7 +122,8 @@ RESERVAS = [
 
 _solicitudes_emision = table("solicitudes_emision", column("identificador_reserva"))
 _notificaciones = table("notificaciones", column("identificador_reserva"))
-_pagos = table("pagos", column("identificador_reserva"))
+_reembolsos_simulados = table("reembolsos_simulados", column("referencia"))
+_pagos = table("pagos", column("identificador_reserva"), column("referencia"))
 _eventos = table("eventos", column("identificador"), column("nombre"), column("lugar"), column("inicio"), column("estado"))
 _localidades = table(
     "localidades",
@@ -181,6 +182,13 @@ def borrar_demostracion(conexion: Connection) -> None:
     if esquema.has_table("notificaciones"):
         conexion.execute(
             delete(_notificaciones).where(_notificaciones.c.identificador_reserva.in_(reservas_demo))
+        )
+    if esquema.has_table("reembolsos_simulados"):
+        pagos_demo = _pagos.select().with_only_columns(_pagos.c.referencia).where(
+            _pagos.c.identificador_reserva.in_(reservas_demo)
+        )
+        conexion.execute(
+            delete(_reembolsos_simulados).where(_reembolsos_simulados.c.referencia.in_(pagos_demo))
         )
     if esquema.has_table("pagos"):
         conexion.execute(delete(_pagos).where(_pagos.c.identificador_reserva.in_(reservas_demo)))

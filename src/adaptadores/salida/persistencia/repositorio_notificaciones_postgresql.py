@@ -48,3 +48,14 @@ class RepositorioNotificacionesPostgresql(RepositorioNotificaciones):
             )
             .values(estado="descartada")
         )
+
+    def confirmar_reembolso_en_aviso_pendiente(self, referencia_pago: str) -> None:
+        self._conexion.execute(
+            update(_notificaciones)
+            .where(
+                _notificaciones.c.tipo == "compra_incumplible",
+                _notificaciones.c.referencia_pago == referencia_pago,
+                _notificaciones.c.estado == "pendiente",
+            )
+            .values(contenido="La compra no se pudo completar. Tu reembolso ya se confirmó.")
+        )
