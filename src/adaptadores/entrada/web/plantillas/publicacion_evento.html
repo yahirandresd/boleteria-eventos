@@ -46,9 +46,11 @@
     <a class="boton claro" href="/registro-evento">Registrar un evento</a>
     {% else %}
     <a class="boton sobre-campo con-flecha" href="/registro-evento">Registrar un evento {{ flecha() }}</a>
+    <a class="boton claro" href="/cartelera">Ver eventos publicados</a>
     {% endif %}
     {# usuario_sesion: el usuario de SesionOrganizador; lo pasa la ruta desde CU-12 T-22. Sin él no se muestra la salida. #}
     {% if usuario_sesion is defined and usuario_sesion %}
+    <a class="boton claro" href="/cancelacion-evento">Cancelar un evento</a>
     <form method="post" action="/salida" class="publicacion-salida">
         <button type="submit" class="boton claro">Cerrar sesión</button>
     </form>
